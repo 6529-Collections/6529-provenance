@@ -55,6 +55,11 @@ transactions are in [deployments.md](docs/deployments.md).
 - Versions are published in numbered releases, each with a manifest of its files. A release can
   span several transactions.
 - Schemas, record types and canonical forms are registered by name, such as `PUBLIC_ENTITY_V1`.
+- The draft record profile in
+  [6529-provenance-app](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/README.md)
+  defines nine record families. They line up with CIDOC CRM and Linked Art, and carry accession
+  numbers, Getty ULAN and Wikidata IDs and EDTF dates
+  ([museum standards](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/museum-standards.md)).
 - Everything is readable from contract state, and every stored field is also emitted in an event,
   so an indexer can rebuild the registry from logs.
 - With the same owner, salt and build, a registry gets the same address on every chain that has
