@@ -17,10 +17,15 @@ mutation campaign and their reasons are in
 
 Do not open a public issue for a vulnerability.
 
-Send the report privately to the owner, `@punk6529`, by direct message on 6529.io. This is the
-route 6529 Desktop uses too. GitHub's private vulnerability reporting works only on public
-repositories, so it becomes the route once this repository is public. Keep the details out of
-public channels, waves included.
+Report it privately, by either route:
+
+- GitHub's private vulnerability reporting: the repository's Security tab, then
+  [Report a vulnerability](https://github.com/6529-Collections/6529-provenance/security/advisories/new).
+  GitHub offers the form on public repositories only.
+- A direct message to the owner, `@punk6529`, on 6529.io. It works whether or not the form does,
+  and it is the route 6529 Desktop uses too.
+
+Keep the details out of public channels, waves included.
 
 Include the affected file and function, the impact and its preconditions, a proof of concept
 where you can, and the commit you tested. Never include private keys or other secrets.

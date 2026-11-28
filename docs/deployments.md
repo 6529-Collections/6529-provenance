@@ -2,8 +2,12 @@
 
 Release `v1.0.0-beta.1` runs on one Sepolia registry, which holds the 6529 Network Museum's
 publication catalog as records of the draft provenance profile. No registry runs on Ethereum
-mainnet, and nothing here is audited. [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain)
-reads this registry and shows it as a Sepolia test preview.
+mainnet, and nothing here is audited.
+
+Demo status, 28 November 2026: [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain)
+is a Sepolia test preview. It still reads the earlier test registry
+[`0xFF4d…6B5e`](#earlier-test-registries) until the website update that points it at this
+registry ships.
 
 The content the registry points to is pinned on one service, 6529's IPFS node. The registry's
 hashes check a copy found anywhere else, but no copy is held outside 6529 yet, so the content stays
@@ -21,11 +25,19 @@ fetchable only while that service keeps it.
 | Salt | `keccak256("6529networkmuseum.sepolia.v1.0.0-beta.1")`, `0x7038f91757408bbaa52ffd97b547f9c7df871b95ba52ff0e32e4355af040374a` |
 | Deployer | `0x26A3f4505145b5E6164260cc868e50ddd9863697`, a shared 6529 test key with no power over the registry |
 
-The deployment ran [`Deploy.s.sol`](../script/Deploy.s.sol) with every approval taken from the
-release record, not from the RPC endpoint: chain ID 11155111, the predicted address, the runtime
-code hash and the owner Safe. At the deployment block the registry's code hashed to the value
-above and its `owner()` was the Safe. `supportsInterface` answers true for `0x01ffc9a7` (ERC-165)
-and `0xbaf53c64` (`IProvenanceRegistry`), and false for `0xffffffff`.
+The chain shows the deployment's inputs and result: the CREATE2 factory received this salt, the
+tag's creation code and the Safe as owner, and the registry is at the address they predict. At
+the deployment block the registry's code hashed to the value above and its `owner()` was the
+Safe. `supportsInterface` answers true for `0x01ffc9a7` (ERC-165) and `0xbaf53c64`
+(`IProvenanceRegistry`), and false for `0xffffffff`.
+
+How the deployment was run is the operator's statement, in the release record
+[`sepolia-v1.0.0-beta.1.json`](../deployments/sepolia-v1.0.0-beta.1.json), and the chain cannot
+confirm it. By that record, [`Deploy.s.sol`](../script/Deploy.s.sol) ran with all four approvals
+set and `PROVENANCE_TEST_NETWORK` unset: chain ID 11155111, the predicted address, the runtime
+code hash and the owner Safe. The deployment was sent with `--skip-simulation`
+([deploying.md](deploying.md#4-deploy) gives the reason), from a commit of the earlier development
+repository whose `src/` and snapshots are identical to the tag.
 
 ### What it holds
 
@@ -79,8 +91,9 @@ CID was checked against the one computed from the bytes.
 | Safe: records 587 to 589, seal release 1 | `0xb7df18319462b2b895938f12971e8af9fca0ab58879fbf667c6c0795a67f9d6a` | 3,285,451 |
 
 552,885,001 gas in all, the deployment included, in Sepolia blocks 12,229,904 to 12,230,010. Two
-of the Safe's owners signed each Safe transaction and the deployer key submitted it. The whole
-sequence was first run through `eth_simulateV1` on Sepolia.
+of the Safe's owners signed each Safe transaction and the deployer key submitted it. Before the
+owners signed, the registrations, the release and its 589 records were run through
+`eth_simulateV1` on Sepolia as calls from the Safe's address, by the operator's record.
 
 ### How to check it
 

@@ -775,13 +775,14 @@ class DcoTest(unittest.TestCase):
             ["git", *args], cwd=self.repo, capture_output=True, text=True, check=True, env=env
         ).stdout.strip()
 
-    def commit(self, message, name="Ada", email="ada@example.org"):
+    def commit(self, message, name="Ada", email="ada@example.org", committer=None):
+        committer_name, committer_email = committer or (name, email)
         env = dict(
             os.environ,
             GIT_AUTHOR_NAME=name,
             GIT_AUTHOR_EMAIL=email,
-            GIT_COMMITTER_NAME=name,
-            GIT_COMMITTER_EMAIL=email,
+            GIT_COMMITTER_NAME=committer_name,
+            GIT_COMMITTER_EMAIL=committer_email,
         )
         self.git("commit", "--allow-empty", "-q", "-m", message, env=env)
         return self.git("rev-parse", "HEAD")
@@ -798,9 +799,9 @@ class DcoTest(unittest.TestCase):
         os.chdir(self.cwd)
         self.tmp.cleanup()
 
-    def run_check(self):
+    def run_check(self, *extra):
         with contextlib.redirect_stdout(io.StringIO()) as out:
-            code = check_dco.main(["--base", self.base, "--head", "HEAD"])
+            code = check_dco.main(["--base", self.base, "--head", "HEAD", *extra])
         return code, out.getvalue()
 
     def test_signed_off_commits_pass(self):
@@ -816,9 +817,45 @@ class DcoTest(unittest.TestCase):
         self.commit("foreign\n\nSigned-off-by: Eve <eve@example.org>")
         code, out = self.run_check()
         self.assertEqual(code, 1)
-        self.assertIn("no Signed-off-by line", out)
-        self.assertIn("signed off by eve@example.org, not by the author or committer", out)
+        self.assertIn("no Signed-off-by trailer", out)
+        self.assertIn("signed off by eve@example.org, not by the author", out)
         self.assertIn("3 commits checked, 2 without", out)
+
+    def test_a_sign_off_outside_the_trailer_block_fails(self):
+        self.commit("quoted\n\nSigned-off-by: Ada <ada@example.org>\n\nA paragraph after it.")
+        code, out = self.run_check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("no Signed-off-by trailer", out)
+
+    def test_a_sign_off_without_an_email_fails(self):
+        self.commit("bare\n\nSigned-off-by: Ada")
+        code, out = self.run_check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("no Signed-off-by trailer of the form Name <email>", out)
+
+    def test_the_committer_sign_off_does_not_stand_for_the_author(self):
+        self.commit("applied\n\nSigned-off-by: Bob <bob@example.org>", committer=("Bob", "bob@example.org"))
+        code, out = self.run_check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("signed off by bob@example.org, not by the author", out)
+
+    def test_bot_commits_count_unless_the_pull_request_is_the_bots(self):
+        bot = ("dependabot[bot]", "49699333+dependabot[bot]@users.noreply.github.com")
+        self.commit("bump\n\nSigned-off-by: dependabot[bot] <support@github.com>", *bot)
+        code, out = self.run_check()
+        self.assertEqual(code, 1, out)
+        code, out = self.run_check("--pr-author", "ada")
+        self.assertEqual(code, 1, out)
+        code, out = self.run_check("--pr-author", "dependabot[bot]")
+        self.assertEqual(code, 0, out)
+        self.assertIn("a bot account; not counted", out)
+
+    def test_a_bot_pull_request_does_not_exempt_other_authors(self):
+        self.commit("bump", "dependabot[bot]", "49699333+dependabot[bot]@users.noreply.github.com")
+        self.commit("pushed onto the bot's branch")
+        code, out = self.run_check("--pr-author", "dependabot[bot]")
+        self.assertEqual(code, 1, out)
+        self.assertIn("2 commits checked, 1 without", out)
 
     def test_merges_and_bot_commits_are_not_counted(self):
         self.git("checkout", "-q", "-b", "side")
@@ -834,9 +871,9 @@ class DcoTest(unittest.TestCase):
         )
         self.git("merge", "-q", "--no-ff", "-m", "merge without sign-off", "side", env=env)
         self.commit("bump", name="dependabot[bot]", email="49699333+dependabot[bot]@users.noreply.github.com")
-        code, out = self.run_check()
+        code, out = self.run_check("--pr-author", "dependabot[bot]")
         self.assertEqual(code, 0, out)
-        self.assertIn("a bot account; not checked", out)
+        self.assertIn("a bot account; not counted", out)
         self.assertIn("3 commits checked, 0 without", out)
 
 
@@ -891,6 +928,29 @@ class CoverageTest(unittest.TestCase):
     def test_missing_row_is_an_error(self):
         with self.assertRaises(ValueError):
             check_coverage.parse_total("no table")
+
+
+class ReleaseRecordTest(unittest.TestCase):
+    """Each release record in deployments/ agrees with itself."""
+
+    ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+    def test_totals_and_approvals_agree(self):
+        records = sorted((self.ROOT / "deployments").glob("*.json"))
+        self.assertTrue(records)
+        for path in records:
+            with self.subTest(path.name):
+                r = json.loads(path.read_text(encoding="utf-8"))
+                steps = r["safeTransactions"]["steps"]
+                self.assertEqual(sum(s["gasUsed"] for s in steps), r["safeTransactions"]["gasUsedTotal"])
+                self.assertEqual(
+                    r["safeTransactions"]["gasUsedTotal"] + r["deployment"]["gasUsed"], r["gasUsedWithDeployment"]
+                )
+                blocks = [r["deployment"]["block"]] + [s["block"] for s in steps]
+                self.assertEqual(blocks, sorted(blocks))
+                self.assertEqual(len({s["transaction"] for s in steps}), len(steps))
+                self.assertEqual(r["deployment"]["approvals"]["PROVENANCE_EXPECTED_RUNTIME_HASH"], r["contract"]["runtimeCodeHash"])
+                self.assertEqual(r["deployment"]["approvals"]["PROVENANCE_EXPECTED_ADDRESS"], r["registry"])
 
 
 if __name__ == "__main__":

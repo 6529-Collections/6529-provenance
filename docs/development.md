@@ -11,6 +11,7 @@ checks below; [CONTRIBUTING.md](../CONTRIBUTING.md) has the rest of the workflow
 | `src/` | The contract, its interface and the `SSTORE2` library. [src/README.md](../src/README.md) is the code map. |
 | `test/` | Foundry tests, with the subdirectories `invariant/`, `symbolic/`, `medusa/`, `fork/`, `examples/`, `utils/`, `fixtures/` and `snapshots/`. [testing.md](testing.md) describes each layer. |
 | `script/` | `Deploy.s.sol`, the deployment script, and `GasBench.s.sol`, the gas benchmark. |
+| `deployments/` | The release record of each registry deployed from a release, as its operator wrote it: approvals, transactions and gas. [deployments.md](deployments.md) describes each registry. |
 | `tools/` | Python checkers and generators, standard library only except `make_vectors.py` and the Slither runs in `check_slither.py` and `check_mutants.py`. |
 | `halmos.toml`, `medusa.json` | Settings for Halmos and Medusa; [testing.md](testing.md) has the commands. |
 | `docs/` | Everything else; [docs/README.md](README.md) is the index. |
@@ -24,7 +25,7 @@ about 60 lines between them. They are written here so that an auditor reads ever
 | Tool | Version | Why |
 | --- | --- | --- |
 | Foundry | 1.7.1 | The version CI installs. The checkers call `forge`, and `check_snapshots.py` also `cast`, both from PATH. |
-| solc | 0.8.37, pinned, `auto_detect_solc = false` | The compiler 6529's other Foundry repositories pin. `IProvenanceRegistry.sol` and `IERC165.sol` declare `^0.8.4`, the first version with custom errors, so other projects can import them; CI compiles them on 0.8.4. |
+| solc | 0.8.37, pinned, `auto_detect_solc = false` | The compiler 6529's other Foundry repositories pin. `IProvenanceRegistry.sol` and `IERC165.sol` declare `^0.8.4`, the first version with custom errors, so other projects can import them. CI compiles them on 0.8.4, in the step `Interface compiles on solc 0.8.4` of `.github/workflows/ci.yml`, which also gives the command. |
 | EVM version | `cancun` | PUSH0 and MCOPY only. Chains that run Cancun run this bytecode unchanged, so one build gives one CREATE2 address everywhere. |
 | Optimizer | on, 200 runs; `via_ir` off | The legacy pipeline keeps the bytecode close to the source for review |
 | Metadata | `bytecode_hash = "ipfs"`, CBOR metadata on | Sourcify reports an exact match only when the bytecode carries the metadata hash |
@@ -74,7 +75,7 @@ Medusa, Halmos, the Safe fork test and the mutation campaign.
 | `check_snapshots.py` | The ABI, storage layout or runtime code hash differs from `test/snapshots/`, or the runtime code is over 24,000 bytes. After an agreed change, `python tools/check_snapshots.py --update` rewrites the snapshots. |
 | `check_writing.py --strict ...` | A page breaks a strict rule of [WRITING.md](WRITING.md#the-check): a word fault such as a banned word, or a structural fault such as an opening that describes the page |
 | `check_slither.py` | Slither reports a High or Medium finding without a row in [security/slither-triage.md](security/slither-triage.md) |
-| `check_dco.py` | A commit of the pull request, other than a merge or a bot's commit, has no `Signed-off-by:` line with its author's or committer's email. CI runs it as the `DCO` job. |
+| `check_dco.py` | A commit of the pull request, other than a merge, has no `Signed-off-by:` trailer with its author's email. Dependabot's pull requests are exempt. CI runs it as the `DCO` job. |
 
 ## Code size
 

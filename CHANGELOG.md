@@ -3,6 +3,19 @@
 `ProvenanceRegistry` is pre-audit. It is deployed only on Sepolia, as test registries
 ([deployments.md](docs/deployments.md)); no release is deployed on Ethereum mainnet.
 
+## Unreleased
+
+No change to the contract; the runtime code hash stays `0xcb3d…1bd5`.
+
+- `tools/check_dco.py` reads sign-offs as Git trailers, requires one by each commit's author, and
+  exempts a bot's commits only in a pull request that GitHub says the bot opened.
+- `deployments/sepolia-v1.0.0-beta.1.json`: the release record of the Sepolia Museum registry.
+  [deployments.md](docs/deployments.md) separates what the chain shows from the operator's account
+  of the deployment, and states which registry the 6529.io preview reads.
+- Docs: three execution-gas figures remeasured, the history page's sources linked to public
+  copies, the Nightly figures marked as from the earlier development repository, and both
+  private reporting routes in SECURITY.md.
+
 ## 1.0.0-beta.1 (2026-11-28)
 
 The first public release, for testing by the 6529 community on Sepolia. Runtime code hash

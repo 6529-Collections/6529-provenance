@@ -26,7 +26,7 @@ ends use, and the draft record profile, are reviewed in
 | [docs/deployments.md](docs/deployments.md) | The Sepolia registry with its address, code hash, source verification, transactions and gas, and the earlier test registries |
 | [docs/security/audit-scope.md](docs/security/audit-scope.md) | What an audit would cover, the known issues, and [where to look first](docs/security/audit-scope.md#where-to-look-first) |
 | [docs/integrators.md](docs/integrators.md) | ERC-165, reads from state, [rebuilding from logs](docs/integrators.md#rebuild-from-logs), and [verifying a record](docs/integrators.md#verify-a-record) |
-| [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) | A preview that reads the Sepolia Museum registry from a browser and checks each record against the chain before showing it |
+| [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) | A preview that reads a Sepolia Museum registry from a browser and checks each record against the chain before showing it. [deployments.md](docs/deployments.md) says which registry. |
 | [CONTRIBUTING.md](CONTRIBUTING.md), [.github/workflows](.github/workflows) | Sign-off, review and merge rules, and what CI runs on each pull request |
 
 ## Run it

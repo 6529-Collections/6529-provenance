@@ -90,8 +90,9 @@ bounds:
 The proofs compute their expected values with branch-free helpers (`_and`, `_or`, `_pick`).
 Halmos splits the paths at every jump on a symbolic value, and `&&`, `||` and `?:` compile to
 jumps. Written with them, `check_UnchangedRuleIsExact` did not finish in 40 minutes. In the
-nightly run of 28 November 2026 (Halmos 0.3.3), on the code of this release, all 20 proofs passed
-in 29 minutes. `check_UnchangedRuleIsExact` took 23 of those minutes, over 14,635 paths.
+nightly run of 28 November 2026 (Halmos 0.3.3), all 20 proofs passed in 29 minutes. That run was
+in the earlier development repository, which is private, on Solidity identical to this
+release. `check_UnchangedRuleIsExact` took 23 of those minutes, over 14,635 paths.
 
 ## Second fuzzer
 
@@ -158,7 +159,9 @@ demand:
 | Safe on a mainnet fork | `SafeRelease.t.sol` against the `FORK_RPC_URL` secret |
 | Mutation campaign | One runner per mutator, then `check_mutants.py` over the joined logs; see [Mutation campaign](#mutation-campaign) |
 
-The run of 23 November 2026 passed all 20 jobs. The six scheduled runs before it failed:
+The nightly runs named in [Symbolic proofs](#symbolic-proofs), below and in
+[Mutation campaign](#mutation-campaign), those of 28 November 2026 included, ran in the earlier
+development repository, which is private. The run of 23 November 2026 passed all 20 jobs. The six scheduled runs before it failed:
 
 | Date | Failed jobs | Cause | Fixed by |
 | --- | --- | --- | --- |
@@ -252,8 +255,9 @@ through `check_mutants.py` and never through `slither-mutate` directly.
 An earlier run on the same code caught 1,568 of 1,741 mutants. Of the 173 survivors, 3 were gaps
 in the tests, all in `findCurrent`: a start at the latest version by its number, and a window past
 65,535 versions read with a 16-bit counter. `test_FindCurrent_StartsAtTheLatestVersionByNumber`
-and `test_FindCurrentReadsPast16Bits` now catch them. The nightly run of 28 November 2026, on the code of this release, compiled 1,741
-mutants and caught 1,571. Its 170 survivors are equivalent or unreachable, in 132 triage rows.
+and `test_FindCurrentReadsPast16Bits` now catch them. The nightly run of 28 November 2026, in the
+earlier development repository on Solidity identical to this release, compiled 1,741 mutants and
+caught 1,571. Its 170 survivors are equivalent or unreachable, in 132 triage rows.
 
 On 16 November 2026, 1,551 mutants compiled and the suite caught 1,369. The 182 survivors were
 read one by one. 24 changed a result a caller can see, and each got a test. Re-run against the

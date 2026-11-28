@@ -1,0 +1,169 @@
+{
+  "$comment": "Release record of the Sepolia registry of ProvenanceRegistry v1.0.0-beta.1, kept as the operator wrote it on 28 November 2026. Chain facts in it can be checked against Sepolia; the process facts are the operator's statement. docs/deployments.md describes the registry.",
+  "chainId": 11155111,
+  "chain": "Sepolia",
+  "contract": {
+    "release": "v1.0.0-beta.1",
+    "repository": "6529-Collections/6529-provenance",
+    "tagCommit": "3f7ccb21c79cc9604b155802ce9df5b2f0581fb1",
+    "builtFrom": "A commit of the earlier development repository whose src/ and test/snapshots/ are identical to this tag. The deployed runtime code hash equals test/snapshots/ProvenanceRegistry.code.json at the tag.",
+    "runtimeCodeHash": "0xcb3d55665a7e9385d97c0bcbf69f0b0b8f8aaa0285aeadb19dfaa5f2705a1bd5",
+    "runtimeBytes": 23406,
+    "interfaceId": "0xbaf53c64"
+  },
+  "profile": {
+    "version": "PRV_PROFILE_V1.1 (draft)",
+    "repository": "6529-Collections/6529-provenance-app",
+    "tag": "v0.3.0",
+    "tagCommit": "ab4f137ec192ec92bda661e78c3214994571c8b9",
+    "registrations": "profile/profile.json at that tag: canonicalizations RFC8785_JCS, RAW_BYTES_LF and RAW_BYTES, 9 record types, 9 PRV_*_V1.1 schemas by Keccak-256 and raw CID"
+  },
+  "registry": "0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03",
+  "owner": {
+    "address": "0x87BD1Be4FbDEf9251C318b4870542217AA2AdB68",
+    "kind": "Safe v1.4.1, threshold 2 of 3 owners, all throwaway Sepolia test keys"
+  },
+  "deployment": {
+    "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+    "salt": "0x7038f91757408bbaa52ffd97b547f9c7df871b95ba52ff0e32e4355af040374a",
+    "saltPreimage": "6529networkmuseum.sepolia.v1.0.0-beta.1",
+    "predictedAddress": "0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03",
+    "deployer": "0x26A3f4505145b5E6164260cc868e50ddd9863697",
+    "approvals": {
+      "PROVENANCE_OWNER": "0x87BD1Be4FbDEf9251C318b4870542217AA2AdB68",
+      "PROVENANCE_SALT": "0x7038f91757408bbaa52ffd97b547f9c7df871b95ba52ff0e32e4355af040374a",
+      "PROVENANCE_CHAIN_ID": "11155111",
+      "PROVENANCE_EXPECTED_ADDRESS": "0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03",
+      "PROVENANCE_EXPECTED_RUNTIME_HASH": "0xcb3d55665a7e9385d97c0bcbf69f0b0b8f8aaa0285aeadb19dfaa5f2705a1bd5",
+      "PROVENANCE_TEST_NETWORK": "not set (false), so the script required all four approvals"
+    },
+    "preflight": "forge script script/Deploy.s.sol:Deploy without --broadcast against Sepolia, with the expected address set to a placeholder; it stopped at the address check and printed the predicted address, which was then approved.",
+    "command": "forge script script/Deploy.s.sol:Deploy --rpc-url <Sepolia RPC> --broadcast --sender 0x26A3f4505145b5E6164260cc868e50ddd9863697 --slow --skip-simulation --gas-estimate-multiplier 110",
+    "simulation": "The deployment itself was not simulated (--skip-simulation, see docs/deploying.md). The script printed 'predicted address' and 'deployed' at the approved address.",
+    "transaction": "0xfe8d3f60826a605d6c1c95191f20babae981ecb70f6210244e3f9fc072a7912c",
+    "block": 12229904,
+    "gasUsed": 36757278,
+    "checkedAfter": "At the deployment block: runtime code hash as above, owner() the Safe, supportsInterface true for 0x01ffc9a7 and 0xbaf53c64, false for 0xffffffff.",
+    "sourceVerification": {
+      "sourcify": "exact match",
+      "blockscout": "verified",
+      "etherscan": "not verified yet"
+    }
+  },
+  "release1": {
+    "records": 589,
+    "sealed": true,
+    "manifestCid": "bafkreify54kj6vsc2c4kediv4ryl2orwu24zxywr7mu3qddm7nt7jxdqxe",
+    "manifestKeccak256": "0x49d1323892f77fbb89f38a6680a36f567dd6b7b28fc949a42fa9f4d17087ba81",
+    "manifestBytes": 169902,
+    "rootCid": "bafkreigocjegxscyuusqjsk53nfo6ae4ngiwucukgvhg2dnaiabe2pj2rm",
+    "rootCidIs": "the file index of the catalog's 702 files",
+    "sourceCommit": "6529-Collections/6529networkmuseum 92966f2836ebf2af06edfe0fe2cff25041307c92 (catalog 6529NM-PUBCAT-92966f2)",
+    "declarationCid": "bafkreiakdts4sxvdxlta6eu5xo3om2aaosufg57grv2vuajomop2raonpi",
+    "predecessor": "0xFF4d580292E85A9532E7653fadFD53F97cdA6B5e",
+    "simulation": "Before signing, the registrations, openRelease, the 589 publishes and the seal were run through eth_simulateV1 on Sepolia as calls from the Safe's address; all succeeded."
+  },
+  "safeTransactions": {
+    "signing": "Two of the Safe's three owners signed each Safe transaction (MultiSendCallOnly batches); the deployer key submitted each one.",
+    "steps": [
+      {
+        "step": "3 canonicalizations, 9 record types, 9 schemas",
+        "transaction": "0x3a5bc0a3477497c6dc71b7873047c778e9b9f7217cb41b59c1ca4535b4200852",
+        "block": 12229988,
+        "gasUsed": 13560006
+      },
+      {
+        "step": "open release 1, records 1 to 43",
+        "transaction": "0xfce22cc988aa6f0a4c4c33878ca19e7ed75745f0b264686f3ee3fcc0e9b9b03c",
+        "block": 12229989,
+        "gasUsed": 35866163
+      },
+      {
+        "step": "records 44 to 86",
+        "transaction": "0x206512315a40bd6539d595b90e125d96bcb65bee192c7ea4121f7dd0619cb703",
+        "block": 12229991,
+        "gasUsed": 35320829
+      },
+      {
+        "step": "records 87 to 124",
+        "transaction": "0x6699f60ada13ca76e814cc66d2b196c23dd061fb0cfc8639c21a74afc7b9fed5",
+        "block": 12229992,
+        "gasUsed": 35774742
+      },
+      {
+        "step": "records 125 to 163",
+        "transaction": "0xbf1e953ca6c0590c5c3b53a06a888ea7f4a5a7d16b499558c3063faeab810fc3",
+        "block": 12229993,
+        "gasUsed": 35468825
+      },
+      {
+        "step": "records 164 to 208",
+        "transaction": "0x4412a335d2c42c054de6f64a6e904fa2fa3d2fddbfdf129721b927324cff3718",
+        "block": 12229994,
+        "gasUsed": 35802750
+      },
+      {
+        "step": "records 209 to 253",
+        "transaction": "0x6e471b553ee30df591844754e7011754edaab5d1226fb5d26054a9121c081f2c",
+        "block": 12229996,
+        "gasUsed": 35802702
+      },
+      {
+        "step": "records 254 to 298",
+        "transaction": "0xc8021b35fdafa20136ec2f6e519377028d8212c349fa5c5fdb24b9c43012eda2",
+        "block": 12229998,
+        "gasUsed": 35802666
+      },
+      {
+        "step": "records 299 to 343",
+        "transaction": "0xba60410d0408ec679242eb91778000ca0fb2b4f4a4390deee94e7af65a1e3780",
+        "block": 12229999,
+        "gasUsed": 35802534
+      },
+      {
+        "step": "records 344 to 388",
+        "transaction": "0x4b4a28d4527a92e158e68b813aed0ab16e399d8d510b7984438ea9203892ad8e",
+        "block": 12230001,
+        "gasUsed": 35811098
+      },
+      {
+        "step": "records 389 to 428",
+        "transaction": "0xc8cc139c8c685ab5c29b40de9f5e3bb226f0eb9c3b8aa151f352d0308992f1ac",
+        "block": 12230003,
+        "gasUsed": 35382103
+      },
+      {
+        "step": "records 429 to 465",
+        "transaction": "0x8f7bbe2e950e08f5cde4d0aae919c2c35e5d33b3eeb64e8cb2436eed6da71476",
+        "block": 12230004,
+        "gasUsed": 35424529
+      },
+      {
+        "step": "records 466 to 505",
+        "transaction": "0x3ea65e9d946d23d35265e2db6c1799ec532dc01fa131e3fd3d63a940fc44fa54",
+        "block": 12230006,
+        "gasUsed": 36036291
+      },
+      {
+        "step": "records 506 to 545",
+        "transaction": "0xdfaadaff4150ffc49975cd160529a7df490cf44fb510a2b3d5d71b8478fc00ba",
+        "block": 12230007,
+        "gasUsed": 35372291
+      },
+      {
+        "step": "records 546 to 586",
+        "transaction": "0x29150130cce7f7e4670142b7c4e5fec2a0aeae5aa9d5cd3fc8a8672549725665",
+        "block": 12230009,
+        "gasUsed": 35614743
+      },
+      {
+        "step": "records 587 to 589, seal release 1",
+        "transaction": "0xb7df18319462b2b895938f12971e8af9fca0ab58879fbf667c6c0795a67f9d6a",
+        "block": 12230010,
+        "gasUsed": 3285451
+      }
+    ],
+    "gasUsedTotal": 516127723
+  },
+  "gasUsedWithDeployment": 552885001
+}
