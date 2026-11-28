@@ -44,6 +44,11 @@ repository whose `src/` and snapshots are identical to the tag.
   `RAW_BYTES`, 9 record types, and the 9 `PRV_*_V1.1` schemas. Each schema is registered by the
   Keccak-256 and raw CID of its RFC 8785 document, as the profile's `profile.json` lists them. No
   schema document is stored on-chain.
+- The 9 `PRV_*_V1.2` schemas of profile draft V1.2, registered the same way on 28 November 2026, so
+  the registry can take V1.2 records; `schemaCount` is now 18. Each schema's ID, digest,
+  canonicalization and CID equals the toolkit's
+  [`profile.json`](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/profile.json).
+  The registry declaration still names `PRV_PROFILE_V1.1`, the version of the records it holds.
 - Release 1, sealed with 589 records: the registry declaration (`PRV_REGISTRY`), 146 entities, 233
   relations, 186 documents, 11 observations, 8 rights statements and 4 decisions. They are the
   Museum's catalog `6529NM-PUBCAT-92966f2` from Museum commit `92966f2`: its 402 JSON records and
@@ -62,7 +67,7 @@ repository whose `src/` and snapshots are identical to the tag.
   larger files, 2400 px WebP images of 1.3 MB to 2.2 MB, are chunked, which is why their CIDs need
   the index.
 
-6529's IPFS service pins every CID the registry holds: the 589 record payloads, the manifest, the 9
+6529's IPFS service pins every CID the registry holds: the 589 record payloads, the manifest, the 18
 schema documents, the 3 canonicalization pages, the file index and its 702 files. Each was added
 through `https://api-ipfs.6529.io/api/v0/add` as raw blocks with a 1 MiB chunker, and each returned
 CID was checked against the one computed from the bytes.
@@ -88,9 +93,12 @@ CID was checked against the one computed from the bytes.
 | Safe: records 506 to 545 | `0xdfaadaff4150ffc49975cd160529a7df490cf44fb510a2b3d5d71b8478fc00ba` | 35,372,291 |
 | Safe: records 546 to 586 | `0x29150130cce7f7e4670142b7c4e5fec2a0aeae5aa9d5cd3fc8a8672549725665` | 35,614,743 |
 | Safe: records 587 to 589, seal release 1 | `0xb7df18319462b2b895938f12971e8af9fca0ab58879fbf667c6c0795a67f9d6a` | 3,285,451 |
+| Safe: 9 V1.2 schemas, block 12,233,078 | `0x6ef864f3df70dc22d76b76abc61ff769f482347e61959edbaa16db182ffd7d2f` | 8,175,156 |
 
-552,885,001 gas in all, the deployment included, in Sepolia blocks 12,229,904 to 12,230,010. Two
-of the Safe's owners signed each Safe transaction and the deployer key submitted it. Before the
+The deployment and release 1 used 552,885,001 gas in all, in Sepolia blocks 12,229,904 to
+12,230,010. The V1.2 registration followed in block 12,233,078: nine `registerSchema` calls in one
+Safe transaction through MultiSendCallOnly, at Safe nonce 52. Two of the Safe's owners signed each
+Safe transaction and the deployer key submitted it. Before the
 owners signed, the registrations, the release and its 589 records were run through
 `eth_simulateV1` on Sepolia as calls from the Safe's address, by the operator's record.
 
@@ -101,7 +109,8 @@ version's CID, and recompute Keccak-256 and the raw CID of its RFC 8785 bytes
 ([integrators.md](integrators.md#verify-a-record)). Then check the payload with the profile's
 checker. On 28 November 2026 all 589 matched, together with the code hash and the counts: 3
 canonicalizations, 9 record types, 9 schemas, 589 subjects, 1 release, 589 sequences. Every payload
-also passed the profile checker under V1.1. The tooling that built the batches is not in this
+also passed the profile checker under V1.1. The V1.2 registration raised the schema count to 18 and
+changed nothing else. The tooling that built the batches is not in this
 repository.
 
 ## Earlier test registries

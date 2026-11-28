@@ -45,3 +45,4 @@ Each fact has one owner page. Other pages link to it instead of repeating it.
 | The code size ceiling and its margin | [development.md](development.md#code-size) |
 | Where the contract departs from the design record | [specification.md](specification.md#differences-from-the-scope-document) |
 | A reading order for a reviewer | [REVIEWING.md](../REVIEWING.md) |
+| How records line up with museum standards | [museum-standards.md](museum-standards.md), the same page as the toolkit's `profile/docs/museum-standards.md` |
