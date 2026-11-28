@@ -1,53 +1,64 @@
 # 6529 Provenance
 
-`ProvenanceRegistry` puts a museum's curatorial record on Ethereum. What the institution holds,
-what it says about each work, and every change it makes to those statements live on a public
-chain. Its hashes, versions and history do not depend on the institution's website, on 6529, or
-on any service staying online. The content those hashes name is another matter: on IPFS it stays
-fetchable only while someone keeps a copy. Arweave has no delete, so content stored there cannot
-be taken down, by the institution or anyone else; it stays fetchable while the Arweave network
-keeps serving it. A superseded version stays readable, and a takedown stays on the record with its
-time and the digest of its stated reason.
+NFTs made digital art permanent. The knowledge around the art has not been: which collection holds
+a work, who made it, what it is about and where it came from. That knowledge lives on museum
+websites, in artists' catalogs and on platform profiles, and those disappear. 6529 Provenance puts
+it on Ethereum the way most NFTs keep the work itself, with hashes and history on-chain and files
+on IPFS or Arweave. The record lasts as long as the art does.
 
-Nobody grants access. Any museum, collection or archive can deploy its own registry. Anyone can
-read every record from an Ethereum node, fetch the content from IPFS or Arweave, and check it
-against the hash the institution published.
+A museum, a collection or an artist deploys a registry of its own. A museum keeps its collection,
+wall texts and decisions there. An artist keeps a catalogue raisonné, and a collector keeps the
+provenance of the works they hold. The registry belongs to whoever deploys it: no platform hosts
+it, and nobody has to grant access.
 
-The institution keeps the authority to curate. Only its owner account, normally a Safe, and the
-publisher keys the owner authorizes can write. Each record is a series of versions, and each
-version commits to its content by hash and says where the content is stored.
+Anyone can read the record straight from Ethereum, without asking its owner or relying on 6529. A
+wallet or marketplace can show a museum's label beside the token, and a researcher can download a
+whole catalog with its history. Every statement carries the account that made it and its date. A
+correction is kept beside the statement it replaces, so a reader sees what changed and when.
 
-The record is as trustworthy as the owner's key management. A deletion removes a version's
-content locations from state, but the publishing transaction stays in Ethereum's history.
-[SECURITY.md](SECURITY.md#known-limits) lists every limit.
+The owner decides what the record says. Only the owner account, normally a Safe for an
+institution, and the publisher keys it authorizes can write. The contract holds no money, calls no
+other contract and cannot be upgraded, so the rules a reader checks today are the rules it runs.
 
-**Status: release `v1.0.0-beta.1`, pre-audit, not deployed on Ethereum mainnet.** One Sepolia
-test registry runs it and holds the 6529 Network Museum's publication catalog as records of the
-draft provenance profile ([deployments](docs/deployments.md)).
-[6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) shows the catalog as a
-preview on the Sepolia test network ([which registry it reads](docs/deployments.md)); it is not the
-Museum's record. Read [SECURITY.md](SECURITY.md) before
-you rely on any of it.
+## See it
 
-## What it does
+The 6529 Network Museum's catalog is the first record: 589 records on the Sepolia test network.
+[6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) shows it, and your
+browser checks each record against the chain, and each image against its hash, before showing it.
+The verify script in
+[6529-provenance-app](https://github.com/6529-Collections/6529-provenance-app#check-the-live-release-yourself)
+checks the whole release, all 589 records and 702 files, from the chain and IPFS.
 
-- Publishes versions in numbered releases, each with a manifest of its files. A release can span
-  several transactions; [publishing.md](docs/publishing.md#batch-size) gives how many records fit
-  in one.
-- Keeps every version: content hash, schema, locations, an optional title of up to 128 bytes,
-  the publishing account and the time.
-- Names schemas, record types and canonical forms by registered literals, such as
-  `PUBLIC_ENTITY_V1`, and can store schema documents on-chain.
-- Keeps its records, releases, registrations and deletion, publisher and owner logs in state
-  with read functions, and emits every stored field in events, so an indexer can also rebuild
-  the whole registry from logs. A few facts are in the logs only, such as ownership nominations
-  and the order of writes within one block ([integrators.md](docs/integrators.md#what-needs-the-logs)).
-- Deploys through the CREATE2 deployer at `0x4e59b44847b379578588920cA78FbF26c0B4956C`. With the
-  same owner, salt and build, a registry gets the same address on every chain where that deployer
-  exists and the address is unused ([deploying.md](docs/deploying.md)).
+**Status:** release `v1.0.0-beta.1` runs on Sepolia only, while the community tests it. It has not
+been audited, and no audit is planned: it holds no money, each registry has one owner, and an owner
+who finds a flaw moves to a fixed registry ([SECURITY.md](SECURITY.md)). The registry and its
+transactions are in [deployments.md](docs/deployments.md).
 
-It has no function that receives or moves ether or tokens, makes no call to another contract, and cannot be upgraded. [design.md](docs/design.md)
-explains each choice, and ends with a comparison with the Ethereum Attestation Service.
+## Limits
+
+- Whoever holds the owner's keys controls the record.
+- Files on IPFS stay available while someone keeps a copy, and files on Arweave while the Arweave
+  network serves them. Their hashes stay on Ethereum either way, so a copy found later can still be
+  checked.
+- A deletion clears a version's file locations. Its hash, its date, and the deletion with the hash
+  of its stated reason stay on the record.
+- A match shows that the owner published those bytes. It does not show that what they say is true.
+
+[SECURITY.md](SECURITY.md#known-limits) has the full list.
+
+## How it works
+
+- Each record is a series of versions. A version commits to its content by hash, names its schema
+  and file locations, and keeps the account that published it and the time.
+- Versions are published in numbered releases, each with a manifest of its files. A release can
+  span several transactions.
+- Schemas, record types and canonical forms are registered by name, such as `PUBLIC_ENTITY_V1`.
+- Everything is readable from contract state, and every stored field is also emitted in an event,
+  so an indexer can rebuild the registry from logs.
+- With the same owner, salt and build, a registry gets the same address on every chain that has
+  the standard CREATE2 deployer.
+
+[design.md](docs/design.md) gives the reason for each choice.
 
 ## Documentation
 

@@ -18,6 +18,9 @@ No change to the contract; the runtime code hash stays `0xcb3d…1bd5`.
   passed all 21 jobs.
 - CONTRIBUTING.md describes the two rule sets on `main`: required checks that nobody can bypass,
   and a review rule set that maintainers can bypass while the team has one active reviewer.
+- README.md opens with what the registry gives museums, collections and artists. No audit is
+  planned; SECURITY.md gives the reasons, and `docs/security/audit-scope.md` is now
+  [review-scope.md](docs/security/review-scope.md).
 
 ## 1.0.0-beta.1 (2026-11-28)
 

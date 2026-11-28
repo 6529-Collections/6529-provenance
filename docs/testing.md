@@ -323,6 +323,6 @@ The prefix-only comparison of a 36-byte CID survived that check at first.
   on 28 November 2026, it made 3.1 million calls and all four properties held. Its harness runs
   under Forge on every pull request, at 64 runs of 64 calls.
 - Coverage runs nightly, not on each pull request ([Coverage](#coverage)).
-- The contract has had no external audit ([SECURITY.md](../SECURITY.md)).
+- The contract has not been audited, and no audit is planned ([SECURITY.md](../SECURITY.md)).
 - The CID check is structural only (rule CID-2). Whether a CID matches its content is for the
   publisher's tooling to check, and that tooling is not in this repository.
