@@ -21,6 +21,21 @@ The owner decides what the record says. Only the owner account, normally a Safe 
 institution, and the publisher keys it authorizes can write. The contract has no function that takes or
 sends money, calls no other contract and cannot be upgraded, so the rules a reader checks today are the rules it runs.
 
+## Museum standards
+
+6529 Provenance supports several widely used
+[museum cataloging conventions](docs/museum-standards.md), all of them optional. For artists, it
+supports [Getty ULAN](https://www.getty.edu/research/tools/vocabularies/ulan/) and
+[Wikidata](https://www.wikidata.org/) IDs, which help readers find the same person across museum
+and library collections. For works, it supports both accession numbers and on-chain token
+identifiers, so a single record can link to your catalog and the blockchain.
+
+Dates can use the Library of Congress’s [EDTF](https://www.loc.gov/standards/datetime/) format to
+capture descriptions such as “about 1960” or “spring 2021.” Work types, materials and roles can use
+terms from the [Getty Art & Architecture Thesaurus](https://www.getty.edu/research/tools/vocabularies/aat/).
+These shared conventions make it easier to connect records with Getty and Wikidata and to export
+them using [CIDOC CRM](https://cidoc-crm.org/) or [Linked Art](https://linked.art/).
+
 ## See it
 
 The 6529 Network Museum's catalog is the first record: 589 records on the Sepolia test network.

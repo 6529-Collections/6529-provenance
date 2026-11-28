@@ -1,5 +1,5 @@
 {
-  "$comment": "Release record of the Sepolia registry of ProvenanceRegistry v1.0.0-beta.1, kept as the operator wrote it on 28 November 2026. Chain facts in it can be checked against Sepolia; the process facts are the operator's statement. docs/deployments.md describes the registry.",
+  "$comment": "Release record of the Sepolia registry of ProvenanceRegistry v1.0.0-beta.1, kept as the operator wrote it on 28 November 2026; profileRegistrations records a later registration on the same day. Chain facts in it can be checked against Sepolia; the process facts are the operator's statement. docs/deployments.md describes the registry.",
   "chainId": 11155111,
   "chain": "Sepolia",
   "contract": {
@@ -165,5 +165,23 @@
     ],
     "gasUsedTotal": 516127723
   },
-  "gasUsedWithDeployment": 552885001
+  "gasUsedWithDeployment": 552885001,
+  "profileRegistrations": [
+    {
+      "profile": "PRV_PROFILE_V1.2 (draft)",
+      "step": "9 PRV_*_V1.2 schemas, by Keccak-256 and raw CID",
+      "transaction": "0x6ef864f3df70dc22d76b76abc61ff769f482347e61959edbaa16db182ffd7d2f",
+      "block": 12233078,
+      "time": "2026-11-28T23:17:36Z",
+      "gasUsed": 8175156,
+      "safeNonce": 52,
+      "signing": "Two of the Safe's three owners signed one Safe transaction, a MultiSendCallOnly batch of nine registerSchema calls; the deployer key submitted it.",
+      "toolkit": {
+        "repository": "6529-Collections/6529-provenance-app",
+        "commit": "21992c1745ab4f90a8b108364af55524d96cc3cd",
+        "registrations": "profile/profile.json at that commit: the nine PRV_*_V1.2 schemas' IDs, digests, canonicalization and CIDs"
+      },
+      "schemaCountAfter": 18
+    }
+  ]
 }

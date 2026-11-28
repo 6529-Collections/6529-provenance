@@ -25,6 +25,14 @@ No change to the contract; the runtime code hash stays `0xcb3d…1bd5`.
 - `tools/check_writing.py` has five strict structural rules: `opening-caveat`, `slogan-opener`,
   `pointer-ending`, `disclaimer-pile` and `negative-close`. [WRITING.md](docs/WRITING.md#the-check)
   describes each. An irregular past tense, such as "made", now counts as a verb in an opening.
+- README.md's Museum standards section, in 6529's wording, and
+  [docs/museum-standards.md](docs/museum-standards.md): what CIDOC CRM, Linked Art, the Getty
+  vocabularies, Wikidata, LIDO, Spectrum, PREMIS, IIIF, EDTF and Dublin Core are, who maintains and
+  uses each, and how a record uses it, with the toolkit's optional exports. The toolkit keeps the
+  same page.
+- [deployments.md](docs/deployments.md) and the release record list the registration of profile
+  draft V1.2's nine schemas on the Sepolia Museum registry, in transaction
+  `0x6ef864f3df70dc22d76b76abc61ff769f482347e61959edbaa16db182ffd7d2f`.
 
 ## 1.0.0-beta.1 (2026-11-28)
 

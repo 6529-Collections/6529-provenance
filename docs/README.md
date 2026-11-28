@@ -16,6 +16,7 @@
 | Know how planned Ethereum changes affect the registry, and the rules for contracts built now | [ethereum-roadmap.md](ethereum-roadmap.md) |
 | Read the design record written before the code | [history/SCOPE.md](history/SCOPE.md) |
 | Know which releases exist and what changed | [CHANGELOG.md](../CHANGELOG.md) |
+| See how records line up with CIDOC CRM, Linked Art, LIDO, Spectrum, PREMIS and IIIF | [museum-standards.md](museum-standards.md) |
 
 ## Where each fact lives
 
@@ -44,3 +45,4 @@ Each fact has one owner page. Other pages link to it instead of repeating it.
 | The code size ceiling and its margin | [development.md](development.md#code-size) |
 | Where the contract departs from the design record | [specification.md](specification.md#differences-from-the-scope-document) |
 | A reading order for a reviewer | [REVIEWING.md](../REVIEWING.md) |
+| How records line up with museum standards | [museum-standards.md](museum-standards.md), the same page as the toolkit's `profile/docs/museum-standards.md` |
