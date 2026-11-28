@@ -1,0 +1,94 @@
+# Development
+
+The repository builds one contract, `ProvenanceRegistry`, with a pinned compiler and pinned
+settings, so the same source always gives the same bytecode. Every pull request has to pass the
+checks below; [CONTRIBUTING.md](../CONTRIBUTING.md) has the rest of the workflow.
+
+## Layout
+
+| Path | What it holds |
+| --- | --- |
+| `src/` | The contract, its interface and the `SSTORE2` library. [src/README.md](../src/README.md) is the code map. |
+| `test/` | Foundry tests, with the subdirectories `invariant/`, `symbolic/`, `medusa/`, `fork/`, `examples/`, `utils/`, `fixtures/` and `snapshots/`. [testing.md](testing.md) describes each layer. |
+| `script/` | `Deploy.s.sol`, the deployment script, and `GasBench.s.sol`, the gas benchmark. |
+| `tools/` | Python checkers and generators, standard library only except `make_vectors.py` and the Slither runs in `check_slither.py` and `check_mutants.py`. |
+| `halmos.toml`, `medusa.json` | Settings for Halmos and Medusa; [testing.md](testing.md) has the commands. |
+| `docs/` | Everything else; [docs/README.md](README.md) is the index. |
+| `lib/forge-std` | forge-std v1.17.0, the only dependency, as a git submodule. |
+
+The contract has no other dependency. Two-step ownership and the data-contract library are
+about 60 lines between them. They are written here so that an auditor reads every line that runs.
+
+## Toolchain
+
+| Tool | Version | Why |
+| --- | --- | --- |
+| Foundry | 1.7.1 | The version CI installs. The checkers call `forge`, and `check_snapshots.py` also `cast`, both from PATH. |
+| solc | 0.8.37, pinned, `auto_detect_solc = false` | The compiler 6529's other Foundry repositories pin. `IProvenanceRegistry.sol` and `IERC165.sol` declare `^0.8.4`, the first version with custom errors, so other projects can import them; CI compiles them on 0.8.4. |
+| EVM version | `cancun` | PUSH0 and MCOPY only. Chains that run Cancun run this bytecode unchanged, so one build gives one CREATE2 address everywhere. |
+| Optimizer | on, 200 runs; `via_ir` off | The legacy pipeline keeps the bytecode close to the source for review |
+| Metadata | `bytecode_hash = "ipfs"`, CBOR metadata on | Sourcify reports an exact match only when the bytecode carries the metadata hash |
+| Python | 3.10 or later; CI uses 3.12.13 | The checkers in `tools/` |
+| Slither | 0.11.6, in `requirements-tools.in`, installed with hashes from `requirements-tools.txt` | Static analysis in CI, and `slither-mutate` for the mutation campaign |
+| Halmos | 0.3.3, in `requirements-symbolic.in` | Symbolic proofs, nightly |
+| Medusa | 1.5.1 | The second fuzzer, nightly |
+
+The deployed bytecode depends on all of the compiler settings above and on every byte of the
+source, comments included, through the metadata hash. Changing any of them changes the CREATE2
+address.
+
+## Checks
+
+CI runs each of these on every pull request. Run them before you push:
+
+```bash
+forge fmt --check
+forge build
+forge lint --deny notes
+forge test
+python tools/check_natspec.py
+python tools/check_links.py
+python tools/check_rules.py
+python tools/check_snapshots.py
+python tools/check_writing.py --strict banned,emdash,exclaim,emoji,ids,process,glossary,opening,defensive-heading,mind-reading,self-reference,what-why
+python -m unittest tools.test_tools
+python tools/check_slither.py
+python tools/check_dco.py --base origin/main --head HEAD
+```
+
+`check_slither.py` needs Slither. Install it with `python -m pip install -r requirements-tools.in`.
+CI installs `requirements-tools.txt`, the same packages locked with hashes for Linux and Python
+3.12.
+
+The [nightly workflow](testing.md#nightly-campaigns) runs the long campaigns: deep fuzzing,
+Medusa, Halmos, the Safe fork test and the mutation campaign.
+
+| Check | Fails when |
+| --- | --- |
+| `forge fmt --check` | A file is not formatted |
+| `forge lint --deny notes` | `src/` or `script/` has a lint finding. Without `--deny notes`, Forge 1.7.1 reports findings and exits 0. Tests are not linted; they build inputs with deliberate casts. |
+| `forge test` | A test fails, including a gas ceiling in `Gas.t.sol` |
+| `check_natspec.py` | An external function, event or error under `src/` lacks a `@notice`, a `@param` or a `@return` |
+| `check_links.py` | A relative link or `#anchor` in a Markdown file does not resolve |
+| `check_rules.py` | A rule in the [specification](specification.md) names no test, or names a test function or file that does not exist, or an invariant has no `invariant_` function |
+| `check_snapshots.py` | The ABI, storage layout or runtime code hash differs from `test/snapshots/`, or the runtime code is over 24,000 bytes. After an agreed change, `python tools/check_snapshots.py --update` rewrites the snapshots. |
+| `check_writing.py --strict ...` | A page breaks a strict rule of [WRITING.md](WRITING.md#the-check): a word fault such as a banned word, or a structural fault such as an opening that describes the page |
+| `check_slither.py` | Slither reports a High or Medium finding without a row in [security/slither-triage.md](security/slither-triage.md) |
+| `check_dco.py` | A commit of the pull request, other than a merge or a bot's commit, has no `Signed-off-by:` line with its author's or committer's email. CI runs it as the `DCO` job. |
+
+## Code size
+
+EIP-170 limits runtime code to 24,576 bytes on every chain that has not adopted EIP-7954, and
+the registry builds for Cancun so that it deploys on all of them. `check_snapshots.py` fails above
+24,000 bytes, which keeps 576 bytes for a fix found late, such as in the audit. `findCurrent`
+alone added 462 bytes. `python tools/check_snapshots.py` prints the current size and the room left
+under 24,000. Raising the ceiling needs the reason in the pull request, as a gas ceiling does.
+
+## Storage layout
+
+`forge inspect ProvenanceRegistry storageLayout` prints the layout.
+[`test/snapshots/ProvenanceRegistry.storage.json`](../test/snapshots/ProvenanceRegistry.storage.json)
+holds it with every stored struct's members, and `check_snapshots.py` fails when the build
+differs. `SSTORE2.t.sol` writes the length of `_canonicalizationIds` at slot 16 to test rule
+REG-6. If a change to the state variables moves that slot, the test fails, so it cannot pass while
+it tests the wrong slot.

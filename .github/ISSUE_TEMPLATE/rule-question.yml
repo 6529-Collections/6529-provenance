@@ -1,0 +1,23 @@
+name: Rule question
+description: Ask what a rule in the specification means, or why the contract does something.
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        A vulnerability goes to private reporting, not here. See SECURITY.md. To propose a
+        change to a rule, use the rule change template instead.
+  - type: input
+    id: rule
+    attributes:
+      label: Rule or page
+      description: The specification rule ID (for example PUB-7), or the file and line.
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What you read, what you expected, and what is unclear.
+    validations:
+      required: true

@@ -1,0 +1,35 @@
+name: Rule change
+description: Propose a change to the contract's behavior, storage layout, events or errors.
+labels: [rule-change]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Deployed registries cannot be upgraded, so a rule change means a new registry for every
+        institution that wants it. The maintainers agree on the change here before any pull
+        request.
+  - type: input
+    id: rules
+    attributes:
+      label: Rules affected
+      description: Specification rule IDs, or "new rule".
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What an institution or reader cannot do today, with an example.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: The proposed rule
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: Cost and security impact
+      description: Gas, storage, and what an attacker could do differently.

@@ -1,0 +1,66 @@
+# Changelog
+
+`ProvenanceRegistry` is pre-audit. It is deployed only on Sepolia, as test registries
+([deployments.md](docs/deployments.md)); no release is deployed on Ethereum mainnet.
+
+## 1.0.0-beta.1 (2026-11-28)
+
+The first public release, for testing by the 6529 community on Sepolia. Runtime code hash
+`0xcb3d55665a7e9385d97c0bcbf69f0b0b8f8aaa0285aeadb19dfaa5f2705a1bd5`, 23,406 bytes; interface ID
+of `IProvenanceRegistry` `0xbaf53c64`. The Sepolia Museum registry
+`0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03` runs this build.
+
+### Contract
+
+- `ProvenanceRegistry`: versioned records about subjects, published in numbered releases that are
+  opened, filled and sealed with an exact record count. Each version commits to its content by
+  hash and names where the content is stored: a CIDv1, an Arweave ID, or both.
+- Registered literals for schemas, record types and canonicalizations, permanent once registered.
+  Schema documents can be stored on-chain in data contracts.
+- One owner, normally a Safe, with two-step ownership transfer and no renounce. The owner
+  authorizes publisher keys; only the owner deletes, freezes and names a successor.
+- Deletion of one version, a range or a whole subject. A deletion clears the content locations
+  and label from state, keeps the hash and lineage, and appends a record with its time and the
+  digest of its reason. Only the owner can publish to a deleted subject again.
+- `findCurrent` finds the current version within a window the caller sets, with a resume point,
+  so a reader's cost stays bounded after many deletions.
+- Freeze ends registrations, key changes and publishing. Deletion, ownership transfer and one
+  successor declaration still work.
+- Every stored field is in state with a read function and in an event, so a reader needs no
+  logs and an indexer can rebuild the registry from logs alone.
+- Limits: release, sequence and version counts stop at 2^32 - 1 with `RegistryFull`, and the
+  release holding the last sequence can still be sealed. Index reads past the end revert with
+  `IndexOutOfRange(index, count)`.
+- ERC-165 `supportsInterface` for `IERC165` and `IProvenanceRegistry`.
+- `IProvenanceRegistry.sol` and `IERC165.sol` declare `^0.8.4`, so other projects can import them;
+  the registry compiles with solc 0.8.37, Cancun, optimizer 200 runs.
+- No proxy, no `delegatecall`, no `selfdestruct`, no payable function and no call to another
+  contract, apart from creating schema data contracts.
+
+### Deployment
+
+- `script/Deploy.s.sol` deploys through the canonical CREATE2 deployer. Before it broadcasts, it
+  checks five values against the release record: the chain ID, the deployer's code hash, the
+  predicted address, the runtime code hash and the owner. Afterwards it checks the deployed code
+  and owner. `PROVENANCE_TEST_NETWORK=true` relaxes the approvals on Sepolia, Hoodi and local
+  Anvil only.
+
+### Assurance
+
+- A unit test for every specification rule, property tests, and a stateful invariant suite with a
+  reference indexer that rebuilds the registry from logs.
+- Halmos proofs within stated bounds, and a Medusa campaign against its own model of the rules.
+- A test of releases through a Safe on a mainnet fork, gas ceilings, and a mutation campaign with
+  every surviving mutant triaged.
+- Checks on every pull request: every rule names tests that exist (`tools/check_rules.py`). The
+  ABI, storage layout and runtime code match committed snapshots, and the code stays under 24,000
+  bytes (`tools/check_snapshots.py`). NatSpec, links, Slither triage and the writing guide are
+  checked, and every commit needs a DCO sign-off (`tools/check_dco.py`). The nightly run adds the
+  coverage gate and the mutation campaign.
+
+### Documentation
+
+- `docs/specification.md` (every rule with its tests), `docs/design.md`, `docs/integrators.md`,
+  `docs/publishing.md`, `docs/deploying.md`, `docs/gas.md`, `docs/testing.md`,
+  `docs/ethereum-roadmap.md`, `docs/security/audit-scope.md`, `SECURITY.md` and
+  `docs/history/SCOPE.md`, the design record written before the code.

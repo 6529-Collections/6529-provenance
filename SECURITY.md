@@ -1,0 +1,117 @@
+# Security
+
+`ProvenanceRegistry` has no function that receives or moves ether or tokens. Ether or tokens can still reach its address without a call to it, by a token transfer or a `SELFDESTRUCT`, and nothing can move them out. It protects the integrity of an institution's
+record: every version shown was published by the institution, no function rewrites history, and
+a reader can check content against its hash.
+
+The contract has not had an external audit and is not deployed on Ethereum mainnet. The only
+deployments are test registries on Sepolia ([deployments.md](docs/deployments.md)). Do not rely
+on it for a public record until an audit report is published in this repository.
+[docs/security/audit-scope.md](docs/security/audit-scope.md) defines what the audit covers.
+Static analysis findings and their reasons are in
+[docs/security/slither-triage.md](docs/security/slither-triage.md). Surviving mutants of the
+mutation campaign and their reasons are in
+[docs/security/mutation-triage.md](docs/security/mutation-triage.md).
+
+## Report a vulnerability
+
+Do not open a public issue for a vulnerability.
+
+Send the report privately to the owner, `@punk6529`, by direct message on 6529.io. This is the
+route 6529 Desktop uses too. GitHub's private vulnerability reporting works only on public
+repositories, so it becomes the route once this repository is public. Keep the details out of
+public channels, waves included.
+
+Include the affected file and function, the impact and its preconditions, a proof of concept
+where you can, and the commit you tested. Never include private keys or other secrets.
+
+In scope: Solidity under `src/`, the deployment script under `script/`, and the CI workflow.
+
+## What the registry protects, and how
+
+| Threat | What stops it | Limit |
+| --- | --- | --- |
+| An outsider publishes, deletes or registers | Every write checks the caller: owner, or owner and publisher keys (rules REL-1, REG-1, DEL-1, AUT-3). The invariant suite tries every write as an unauthorized account. | None known inside the contract. |
+| A stolen publisher key publishes false records | The owner revokes the key with `setPublisher(key, false)`. Every version keeps its `publisher`, and the publisher log keeps each grant and revocation with its time. The owner can delete those versions. A key cannot restore a subject the owner deleted (DEL-6). | The key publishes freely until revoked, including new versions over deleted versions of a subject that is not itself deleted. Versions it wrote stay in the chain's history even after deletion. |
+| A stolen publisher key gets in the way of the owner's releases | The owner can seal any open release (REL-7) and revoke the key with `setPublisher(key, false)`. | Until the key is revoked, it can open a release again as soon as the owner seals one. It can also add to or seal the owner's open release. The owner has to notice and act. |
+| A stolen or misused owner account | Nothing in the contract. The owner can publish, delete, register names, manage keys, freeze and hand over ownership. | Whoever controls the owner account controls the registry. Use a Safe with a threshold and independent signers. |
+| A registered name is taken with the wrong schema | Only the owner registers (REG-1); registrations are permanent (REG-3). | A wrong registration by the owner cannot be corrected; register a new literal, such as `_V2`. |
+| History is rewritten | No function edits a version. Lineage survives deletion (DEL-2, INV-3). There is no upgrade path, proxy or self-destruct. | Deletion clears a version's CID, Arweave ID and label from state. |
+| A replayed or reordered batch adds versions | `expectedVersion` must equal the subject's version count (PUB-5). | A batch built from a stale count reverts; tooling must rebuild it. |
+| A reader is shown altered content | The reader hashes the bytes and compares them with the version's digest ([integrators.md](docs/integrators.md#verify-a-record)). | The contract does not check that a CID matches the digest (CID-2). |
+
+## Known limits
+
+- Deletion is not erasure. `deleteVersion`, `deleteVersions` and `deleteSubject` remove a
+  version's CID, Arweave ID and label from contract state. A 36-byte CID's 4-byte prefix stays;
+  it names only the CID's version, codec and hash function. The publishing transaction, its
+  event and its calldata stay in Ethereum's history on archive nodes. Content on Arweave cannot
+  be removed, and copies pinned by others stay where they are. Take a version hashed with SHA-256
+  over the same bytes as its raw CID, whose multihash is SHA-256 too. Its CID is `0x01551220`
+  followed by the retained digest, so state alone gives it back. A deletion also leaves the
+  version's release unchanged, so its manifest and file index can still list the CID and label
+  ([publishing.md](docs/publishing.md#delete-a-version-or-a-subject)).
+- Ordinary nodes can stop serving old logs. Execution clients can already drop pre-Merge history,
+  and history expiry ([EIP-4444](https://eips.ethereum.org/EIPS/eip-4444)) lets them stop serving
+  older receipts, and so event logs. When and how far is client policy, not a protocol rule;
+  [ethereum-roadmap.md](docs/ethereum-roadmap.md#history-expiry-and-rebuilding-from-logs) records
+  its status when it was written. The registry keeps the facts a reader needs to check a record in
+  state, including the deletion, publisher and owner logs, so those reads do not depend on old
+  logs. Ownership nominations and the order of writes within one block are in the logs only
+  ([integrators.md](docs/integrators.md#what-needs-the-logs)). Rebuilding from logs
+  does, and needs an archive node or a log provider.
+- The contract checks form and authority only. It checks who calls and the form of each input. It
+  does not check that a CID names the content with the given digest, that content is pinned, that
+  JSON follows its schema, or that what a record says is true.
+- Labels are not checked as UTF-8. A label is any bytes up to 128 long; display code must
+  handle invalid UTF-8.
+- `effectiveAt` is the institution's assertion. It is not checked against block time or other
+  versions.
+- `deleteSubject` reads versions from the newest down to the oldest live one. Its cost grows
+  with the live versions and with the deleted versions above the oldest live one. One call
+  handles a bounded history under the transaction gas cap. A longer or sparse history is deleted
+  in ranges with `deleteVersions`, sized by the caller; once every version is deleted,
+  `deleteSubject` reads none. [gas.md](docs/gas.md#execution-only) gives the measured costs and
+  the history sizes they allow.
+- Deleting every version is not deleting the subject. Until `deleteSubject` is called, the
+  content is gone but `subject(subjectId).deleted` stays false and no `SubjectDeleted` event is
+  emitted. `current` reverts with `NoCurrentVersion`, not `SubjectIsDeleted`.
+- Publisher keys survive an ownership transfer. `acceptOwnership` changes the owner and
+  nothing else, so every key the previous owner authorized can still open releases, publish and
+  seal. Revoke each key with `setPublisher(key, false)` before the handover, or have the new
+  owner do it at once; [publishing.md](docs/publishing.md#move-ownership-to-another-safe) gives
+  the steps. After a freeze no key can be revoked, and none can publish: `isPublisher` can
+  still answer true for a key that has no remaining power.
+- `current` reads every deleted version above the newest live one. The owner can delete a
+  run of versions at the top of a subject's history. Every call to `current` then reads each of
+  them, about 2,562 gas a version ([gas.md](docs/gas.md#execution-only)). A contract that calls
+  `current` on-chain pays that on every call. Publishing a corrected version on top brings the
+  cost back to one read; after a freeze that is not possible. `findCurrent` gives the same answer
+  in windows whose size the caller sets, so each call has a bounded cost (DEL-9).
+- A sealed release proves its count, not its contents. `sealRelease` checks the number of
+  versions, and any publisher key can add to an open release, so a sealed release can differ from
+  its manifest. A reader who needs the release to match its manifest checks it
+  ([integrators.md](docs/integrators.md#check-a-release-against-its-manifest)).
+- Releases are serial, and every publisher key can act on the open release. While a release is
+  open no other can open, so a key that opens one first makes the owner's `openRelease` revert
+  with `ReleaseStillOpen`. Any key can also add versions to the owner's open release, or seal it
+  before the owner's last `publish` (REL-7). The release then records the key as `sealedBy` and
+  holds fewer versions than its manifest lists. The owner seals a release a key holds open, and
+  `setPublisher(key, false)` ends all of it. A release sent in one Safe transaction runs open,
+  publish and seal in one transaction, so no key can act between its calls. A key that acts
+  before the transaction lands, such as by opening a release first, makes it revert whole, with
+  nothing published. For a release over several transactions,
+  [publishing.md](docs/publishing.md#batch-size) gives the steps.
+- Freezing is permanent. `freeze` and `declareSuccessor` cannot be undone. Deletion, ownership
+  transfer and a first `declareSuccessor` still work afterwards.
+- A takedown holds against publisher keys only at the subject level. After `deleteSubject`, only
+  the owner can publish to the subject again (DEL-6). After `deleteVersion` or `deleteVersions`
+  on a subject that is not deleted, a publisher key can publish a new version, including the
+  removed content. For a takedown, use `deleteSubject`, or revoke the keys first.
+- A successor is the owner's word, and it is written once. `declareSuccessor` checks only that
+  the address holds code and is not the registry itself. It does not check that the successor is
+  a registry, who owns it, or that it continues the same record. Check the successor's owner and
+  history before following it.
+- The contract has had no external audit, and nothing runs on mainnet. The only deployments are
+  the Sepolia test registries.
+  [docs/testing.md](docs/testing.md#what-is-not-tested) lists what the tests do not cover.

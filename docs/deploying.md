@@ -1,0 +1,217 @@
+# Deploying a registry
+
+Each institution deploys its own registry, once. The constructor sets one thing, the owner,
+which is normally your institution's Safe. The owner does everything else afterwards, from
+registrations to releases. Deployment goes through a CREATE2 deployer, so you choose the address
+before you deploy and can deploy at the same address on another chain.
+
+The same address on two chains is the same bytecode and constructor argument, not the same
+institution. Anyone can replay the deployment on another chain, and the registry there is owned by
+whatever account holds the owner's address on that chain, possibly none. Readers identify a
+registry by chain ID and address, and check that its owner is the institution's deployed Safe on
+that chain ([integrators.md](integrators.md#check-an-address)).
+
+The steps below were run against a local Anvil node with the Osaka hardfork, and on Sepolia for
+the test registries in [deployments.md](deployments.md).
+
+## Before you start
+
+- Foundry 1.7.1 (`foundryup --install 1.7.1`) and a clone of this repository at a tagged commit.
+  The address depends on the exact bytecode, which depends on the source, the compiler version
+  and the settings in `foundry.toml`. Build from the same commit on every machine that predicts
+  or checks the address.
+- The owner's address. A Safe works on any chain where it is deployed at the same address. The
+  script stops with `OwnerHasNoCode` for an address without code, which catches a typo or a
+  personal key. The check cannot tell a Safe from a key delegated with EIP-7702, which also has
+  code.
+- The values you approve before deploying, each set as an environment variable. The script
+  checks all of them before it sends anything, and stops with `MissingApproval(name)` when one is
+  not set:
+
+  | Variable | Value |
+  | --- | --- |
+  | `PROVENANCE_CHAIN_ID` | The chain to deploy on; `WrongChain` otherwise |
+  | `PROVENANCE_EXPECTED_ADDRESS` | The registry address from step 1; `PredictionMismatch` otherwise |
+  | `PROVENANCE_EXPECTED_RUNTIME_HASH` | `runtimeCodeHash` in the tag's [`test/snapshots/ProvenanceRegistry.code.json`](../test/snapshots/ProvenanceRegistry.code.json); `RuntimeMismatch` when your build differs |
+
+  The script also checks that the CREATE2 deployer's code is the canonical one
+  (`DeployerCodeMismatch` otherwise). Only on a test network, set `PROVENANCE_TEST_NETWORK=true`:
+  the three values become optional, and the owner can be an address without code. The script
+  accepts the flag on Sepolia (chain ID 11155111), Hoodi (560048) and a local Anvil node (31337),
+  and stops with `NotATestNetwork(chainId)` on any other chain, mainnet included. Anvil takes a
+  fork's chain ID from the forked chain, so a fork of mainnet is chain 1 unless you start Anvil
+  with `--chain-id 31337`.
+- An RPC endpoint for the target chain.
+- A deployer account with enough ether for the transaction's gas limit at its maximum fee per
+  gas. A node rejects a transaction whose sender cannot pay for the whole limit. Deployment used
+  5,190,600 gas under the Osaka rules and 36,757,278 on Sepolia, which runs Glamsterdam
+  ([gas.md](gas.md)). The limit Forge sets is higher, by 10% with the flags in step 4. The
+  deployer has no power over the registry after the transaction, so any funded account works.
+  Keep its key in Foundry's keystore (`cast wallet import deployer --interactive`), never in a
+  shell variable or file.
+
+## 1. Choose a salt
+
+The registry deploys through the CREATE2 deployer at
+`0x4e59b44847b379578588920cA78FbF26c0B4956C`. Its address is fixed by the bytecode, the owner
+and a 32-byte salt. Print the init code hash for your owner:
+
+```bash
+forge script script/Deploy.s.sol --sig "initCodeHash(address)" $OWNER
+```
+
+The hash is the last line of the output, under `== Return ==`. To get an address that starts
+with `6529`, mine a salt:
+
+```bash
+cast create2 --starts-with 6529 --init-code-hash $INIT_CODE_HASH
+```
+
+For a test owner, `cast create2` found a salt in 22 ms on a 48-thread machine and printed the
+address and the salt. Each extra hex character multiplies the search by 16. Check the
+prediction with the script:
+
+```bash
+forge script script/Deploy.s.sol --sig "predict(address,bytes32)" $OWNER $SALT
+```
+
+## 2. Check the owner
+
+The registry gives the owner every power: publishing, deleting, registering names, managing keys
+and freezing. Before you deploy, confirm the owner address is the Safe you intend, with the owners
+and threshold you intend:
+
+```bash
+cast call $OWNER "getOwners()(address[])" --rpc-url $RPC_URL
+```
+
+```bash
+cast call $OWNER "getThreshold()(uint256)" --rpc-url $RPC_URL
+```
+
+`getOwners` and `getThreshold` are Safe's own read functions. If a call reverts, or returns
+owners or a threshold you did not expect, the address is not that Safe. Stop there. The deploy
+script's check that the owner has code does not replace this step, because an EOA delegated with
+EIP-7702 has code too.
+
+## 3. Simulate
+
+Set the five values first. `OWNER` is the Safe you checked in step 2, and `SALT` and `ADDRESS` are
+the salt and address `cast create2` printed in step 1. `CHAIN_ID` comes from your institution's
+reviewed release record, not from the endpoint: `11155111` for Sepolia, `1` for Ethereum mainnet.
+An approval read from the RPC you are about to check would approve whatever chain that RPC
+serves. The runtime hash comes from the tag you build:
+
+```bash
+CHAIN_ID=11155111
+RUNTIME_HASH=$(jq -r .runtimeCodeHash test/snapshots/ProvenanceRegistry.code.json)
+```
+
+Then compare the chain the endpoint serves with the one you approved, and stop if they differ. The
+command fails with a non-zero status, so a script run with `set -e` stops there:
+
+```bash
+test "$(cast chain-id --rpc-url $RPC_URL)" = "$CHAIN_ID" || { echo "wrong chain: stop"; false; }
+```
+
+The script makes the same comparison before it broadcasts, and stops with
+`WrongChain(expected, actual)`.
+
+Then pass them to the script and simulate:
+
+```bash
+export PROVENANCE_OWNER=$OWNER PROVENANCE_SALT=$SALT PROVENANCE_CHAIN_ID=$CHAIN_ID
+export PROVENANCE_EXPECTED_ADDRESS=$ADDRESS PROVENANCE_EXPECTED_RUNTIME_HASH=$RUNTIME_HASH
+forge script script/Deploy.s.sol --rpc-url $RPC_URL
+```
+
+Without `--broadcast`, Forge only simulates. The script prints the chain ID, the build's runtime
+code hash and the predicted address. It stops with `PredictionMismatch(expected, predicted)` if
+the address differs from `PROVENANCE_EXPECTED_ADDRESS`, and with `RuntimeMismatch` if the build's
+code differs from `PROVENANCE_EXPECTED_RUNTIME_HASH`. Either means a different commit, compiler
+setting, owner or salt; find out which before you go on.
+
+## 4. Deploy
+
+```bash
+forge script script/Deploy.s.sol --rpc-url $RPC_URL --account deployer --broadcast --verify
+```
+
+The environment from step 3 still holds the approved values.
+
+`--verify` needs `ETHERSCAN_API_KEY` set. Without it, leave the flag out and verify afterwards
+with `forge verify-contract`. Sourcify (`--verifier sourcify`) and Blockscout need no key. For
+Blockscout on Sepolia:
+
+```bash
+forge verify-contract --chain 11155111 --verifier blockscout --verifier-url https://eth-sepolia.blockscout.com/api/ --constructor-args $(cast abi-encode "constructor(address)" $OWNER) $ADDRESS src/ProvenanceRegistry.sol:ProvenanceRegistry
+```
+
+On a chain that runs Glamsterdam, add `--skip-simulation --gas-estimate-multiplier 110`. Foundry
+1.7.1 simulates the Osaka rules and sets a gas limit of about 7 million, which runs out under
+Glamsterdam's state gas. With these flags the limit comes from the chain's `eth_estimateGas`. The
+first Sepolia attempt ran out of gas without them
+([deployments.md](deployments.md#earlier-test-registries)).
+
+After deploying, the script checks that the new registry's code hash is the build's and that its
+owner is the one you set. If a registry already exists at the predicted address with the same
+code and owner, the script prints `already deployed; nothing to do` and sends nothing. If the
+code there differs, it stops with `ExistingDeploymentHasOtherCode`. If the owner differs, it stops
+with `ExistingDeploymentHasOtherOwner`.
+
+To deploy on another chain at the same address, run the same commands with that chain's RPC
+endpoint and chain ID. The CREATE2 deployer must exist there with its canonical code; the script
+stops with `DeployerCodeMismatch` if it does not.
+
+## 5. Check the deployment
+
+Check the mined transaction, then the code and owner at the block it was mined in, so every check
+reads the same state. Forge records the transaction hash in
+`broadcast/Deploy.s.sol/$CHAIN_ID/run-latest.json`:
+
+```bash
+TX=$(jq -r '.receipts[0].transactionHash' broadcast/Deploy.s.sol/$CHAIN_ID/run-latest.json)
+cast receipt $TX --rpc-url $RPC_URL
+```
+
+The receipt's `status` must be 1. Take its `blockNumber` as `BLOCK` and read the registry there:
+
+```bash
+cast call $ADDRESS "owner()(address)" --block $BLOCK --rpc-url $RPC_URL
+```
+
+It prints the owner, which must be `$OWNER`. Then check the code:
+
+```bash
+cast codehash $ADDRESS --block $BLOCK --rpc-url $RPC_URL
+```
+
+Run the same reads through a second endpoint or an explorer you did not use to deploy, so one RPC
+cannot answer for itself. Record the chain ID, address, transaction hash, block, owner and code
+hash in the release record.
+
+The code hash must equal `runtimeCodeHash` in
+[`test/snapshots/ProvenanceRegistry.code.json`](../test/snapshots/ProvenanceRegistry.code.json) at
+the commit you deployed from. `python tools/check_snapshots.py` fails when the build's code no
+longer matches that file, so the recorded hash is the hash of the committed source.
+
+Then check that each explorer you verified on shows the source. The build keeps the compiler's
+metadata hash, so Sourcify can report an exact match. For the Sepolia registries it did, and
+Blockscout shows them verified. None of them has been verified on Etherscan
+([deployments.md](deployments.md)).
+
+## 6. Register names, from the Safe
+
+Before the first release, the owner registers the canonicalizations, record types and schemas
+your records use. For records hashed as RFC 8785 canonical JSON, send these calls from the Safe:
+
+1. `registerCanonicalization("RFC8785_JCS", specCid)`, where `specCid` points to a document
+   describing your canonical form, or is empty.
+2. `registerRecordType(literal)` for each record type.
+3. `registerSchema(literal, documentHash, cid, document)` for each schema. Passing the document
+   bytes stores them on-chain. A 21,984-byte schema took about 4.9 million gas
+   ([gas.md](gas.md)).
+
+A registration cannot be changed or removed, so check every literal and hash before the Safe
+signs. These calls can go in your first release's Safe transaction
+([publishing.md](publishing.md#what-one-release-contains)).

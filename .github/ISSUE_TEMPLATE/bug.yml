@@ -1,0 +1,27 @@
+name: Bug
+description: The contract, a test, a checker or a page does not do what the specification or docs say.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: A vulnerability goes to private reporting, not here. See SECURITY.md.
+  - type: input
+    id: rule
+    attributes:
+      label: Rule or page
+      description: The specification rule ID (for example DEL-5), or the file and line.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it says
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happens
+      description: Steps or a failing test, and the commit you used.
+    validations:
+      required: true

@@ -1,0 +1,157 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  docs:
+    name: Docs and tools
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.13"
+
+      - name: Tool unit tests
+        run: python -m unittest tools.test_tools
+
+      - name: Markdown links
+        run: python tools/check_links.py
+
+      - name: Every rule names tests that exist
+        run: python tools/check_rules.py
+
+      - name: Writing
+        # The rules that are never right in this repository; docs/WRITING.md has the rest.
+        run: python tools/check_writing.py --strict banned,emdash,exclaim,emoji,ids,process,glossary,opening,defensive-heading,mind-reading,self-reference,what-why
+
+  dco:
+    # The required "DCO" status check: every commit of a pull request is signed off by its author
+    # or committer. It replaces the DCO GitHub app. On a push to main there is nothing to check.
+    name: DCO
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.13"
+
+      - name: Every commit is signed off
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python tools/check_dco.py --base "$BASE_SHA" --head "$HEAD_SHA"
+
+  contracts:
+    name: Build, lint and test (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: unit, fuzz, vectors and gas
+            filter: --no-match-test ^invariant_
+          - name: invariants
+            filter: --match-test ^invariant_
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: true
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.13"
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.7.1
+
+      - name: Format
+        run: forge fmt --check
+
+      - name: Build
+        run: forge build
+
+      - name: Interface compiles on solc 0.8.4
+        # The interfaces float from 0.8.4, the first version with custom errors, so projects on
+        # any 0.8 compiler from there can import them. The registry itself stays on 0.8.37.
+        run: |
+          dir=$(mktemp -d)
+          cp src/IProvenanceRegistry.sol src/IERC165.sol "$dir"
+          forge build --root "$dir" --contracts "$dir" --use 0.8.4 --evm-version berlin
+
+      - name: ABI, storage layout and code snapshots, code size under 24,000 bytes
+        # Also fails when the runtime code passes 24,000 bytes, 576 under the EIP-170 limit;
+        # tools/check_snapshots.py gives the reason for the margin.
+        run: python tools/check_snapshots.py
+
+      - name: Lint
+        # Plain `forge lint` exits 0 on findings; --deny notes makes any finding fail the step.
+        run: forge lint --deny notes
+
+      - name: NatSpec
+        run: python tools/check_natspec.py
+
+      - name: Test
+        env:
+          FILTER: ${{ matrix.filter }}
+        # FILTER is fixed in this file; word splitting is intended.
+        run: forge test $FILTER
+
+  static-analysis:
+    name: Static analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: true
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.13"
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.7.1
+
+      - name: Install Slither
+        run: python -m pip install --disable-pip-version-check --require-hashes -r requirements-tools.txt
+
+      - name: Slither
+        # Fails on any High or Medium finding without a row in docs/security/slither-triage.md.
+        run: python tools/check_slither.py

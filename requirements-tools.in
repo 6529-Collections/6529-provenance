@@ -1,0 +1,5 @@
+# Python packages for tools/check_slither.py and tools/make_vectors.py. The other checkers use the
+# standard library only.
+slither-analyzer==0.11.6
+rfc8785==0.1.4
+pycryptodome==3.24.1

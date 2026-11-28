@@ -1,0 +1,71 @@
+# ProvenanceRegistry: Foundry configuration. Toolchain choices are explained in
+# docs/development.md#toolchain.
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+cache_path = "cache"
+libs = ["lib"]
+auto_detect_remappings = false
+remappings = ["forge-std/=lib/forge-std/src/"]
+solc_version = "0.8.37"
+auto_detect_solc = false
+# Cancun opcodes only (PUSH0, MCOPY). Every chain the registry is likely to be deployed on
+# runs them, so one bytecode, and one CREATE2 address, works everywhere.
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+via_ir = false
+# CBOR metadata with an IPFS hash, so Sourcify and Etherscan report an exact match.
+bytecode_hash = "ipfs"
+cbor_metadata = true
+# Tests read the committed vectors; nothing writes to disk.
+fs_permissions = [{ access = "read", path = "./test/fixtures" }]
+
+# Lint production code and scripts; tests build inputs with deliberate casts.
+[profile.default.lint]
+ignore = ["test/**/*.sol"]
+
+[profile.default.fuzz]
+runs = 512
+
+[profile.default.invariant]
+runs = 256
+depth = 128
+fail_on_revert = true
+show_metrics = true
+
+# Longer campaigns, for nightly runs and before a release:
+#   FOUNDRY_PROFILE=deep forge test
+[profile.deep.fuzz]
+runs = 10000
+
+[profile.deep.invariant]
+runs = 2000
+depth = 256
+fail_on_revert = true
+show_metrics = true
+
+# Fewer cases for `forge coverage`, which instruments and re-runs every test.
+[profile.lite]
+out = "out-lite"
+cache_path = "cache-lite"
+
+[profile.lite.fuzz]
+runs = 64
+
+[profile.lite.invariant]
+runs = 16
+depth = 64
+
+# Halmos (test/symbolic/) builds with ASTs; separate directories keep Forge's cache from
+# skipping that build. halmos.toml points Halmos at out-halmos/.
+[profile.halmos]
+out = "out-halmos"
+cache_path = "cache-halmos"
+
+[fmt]
+line_length = 120
+tab_width = 4
+bracket_spacing = false

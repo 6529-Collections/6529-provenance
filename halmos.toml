@@ -1,0 +1,5 @@
+# Halmos settings for the symbolic proofs in test/symbolic/ (docs/testing.md#symbolic-proofs).
+# Run with FOUNDRY_PROFILE=halmos, which builds into out-halmos/ with ASTs.
+[global]
+forge-build-out = "out-halmos"
+loop = 140
