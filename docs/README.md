@@ -16,6 +16,7 @@
 | Know how planned Ethereum changes affect the registry, and the rules for contracts built now | [ethereum-roadmap.md](ethereum-roadmap.md) |
 | Read the design record written before the code | [history/SCOPE.md](history/SCOPE.md) |
 | Know which releases exist and what changed | [CHANGELOG.md](../CHANGELOG.md) |
+| See how your records line up with CIDOC CRM, Linked Art, LIDO, Spectrum, PREMIS and IIIF | [museum-standards.md](museum-standards.md) |
 
 ## Where each fact lives
 
