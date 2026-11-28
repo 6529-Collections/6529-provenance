@@ -775,13 +775,14 @@ class DcoTest(unittest.TestCase):
             ["git", *args], cwd=self.repo, capture_output=True, text=True, check=True, env=env
         ).stdout.strip()
 
-    def commit(self, message, name="Ada", email="ada@example.org"):
+    def commit(self, message, name="Ada", email="ada@example.org", committer=None):
+        committer_name, committer_email = committer or (name, email)
         env = dict(
             os.environ,
             GIT_AUTHOR_NAME=name,
             GIT_AUTHOR_EMAIL=email,
-            GIT_COMMITTER_NAME=name,
-            GIT_COMMITTER_EMAIL=email,
+            GIT_COMMITTER_NAME=committer_name,
+            GIT_COMMITTER_EMAIL=committer_email,
         )
         self.git("commit", "--allow-empty", "-q", "-m", message, env=env)
         return self.git("rev-parse", "HEAD")
@@ -798,9 +799,9 @@ class DcoTest(unittest.TestCase):
         os.chdir(self.cwd)
         self.tmp.cleanup()
 
-    def run_check(self):
+    def run_check(self, *extra):
         with contextlib.redirect_stdout(io.StringIO()) as out:
-            code = check_dco.main(["--base", self.base, "--head", "HEAD"])
+            code = check_dco.main(["--base", self.base, "--head", "HEAD", *extra])
         return code, out.getvalue()
 
     def test_signed_off_commits_pass(self):
@@ -816,9 +817,39 @@ class DcoTest(unittest.TestCase):
         self.commit("foreign\n\nSigned-off-by: Eve <eve@example.org>")
         code, out = self.run_check()
         self.assertEqual(code, 1)
-        self.assertIn("no Signed-off-by line", out)
-        self.assertIn("signed off by eve@example.org, not by the author or committer", out)
+        self.assertIn("no Signed-off-by trailer", out)
+        self.assertIn("signed off by eve@example.org, not by the author", out)
         self.assertIn("3 commits checked, 2 without", out)
+
+    def test_a_sign_off_outside_the_trailer_block_fails(self):
+        self.commit("quoted\n\nSigned-off-by: Ada <ada@example.org>\n\nA paragraph after it.")
+        code, out = self.run_check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("no Signed-off-by trailer", out)
+
+    def test_the_committer_sign_off_does_not_stand_for_the_author(self):
+        self.commit("applied\n\nSigned-off-by: Bob <bob@example.org>", committer=("Bob", "bob@example.org"))
+        code, out = self.run_check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("signed off by bob@example.org, not by the author", out)
+
+    def test_bot_commits_count_unless_the_pull_request_is_the_bots(self):
+        bot = ("dependabot[bot]", "49699333+dependabot[bot]@users.noreply.github.com")
+        self.commit("bump\n\nSigned-off-by: dependabot[bot] <support@github.com>", *bot)
+        code, out = self.run_check()
+        self.assertEqual(code, 1, out)
+        code, out = self.run_check("--pr-author", "ada")
+        self.assertEqual(code, 1, out)
+        code, out = self.run_check("--pr-author", "dependabot[bot]")
+        self.assertEqual(code, 0, out)
+        self.assertIn("a bot account; not counted", out)
+
+    def test_a_bot_pull_request_does_not_exempt_other_authors(self):
+        self.commit("bump", "dependabot[bot]", "49699333+dependabot[bot]@users.noreply.github.com")
+        self.commit("pushed onto the bot's branch")
+        code, out = self.run_check("--pr-author", "dependabot[bot]")
+        self.assertEqual(code, 1, out)
+        self.assertIn("2 commits checked, 1 without", out)
 
     def test_merges_and_bot_commits_are_not_counted(self):
         self.git("checkout", "-q", "-b", "side")
@@ -834,9 +865,9 @@ class DcoTest(unittest.TestCase):
         )
         self.git("merge", "-q", "--no-ff", "-m", "merge without sign-off", "side", env=env)
         self.commit("bump", name="dependabot[bot]", email="49699333+dependabot[bot]@users.noreply.github.com")
-        code, out = self.run_check()
+        code, out = self.run_check("--pr-author", "dependabot[bot]")
         self.assertEqual(code, 0, out)
-        self.assertIn("a bot account; not checked", out)
+        self.assertIn("a bot account; not counted", out)
         self.assertIn("3 commits checked, 0 without", out)
 
 

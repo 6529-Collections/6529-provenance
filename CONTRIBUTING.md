@@ -35,26 +35,37 @@ first with `git config --get user.name` and `git config --get user.email`. Never
 another person.
 
 The DCO check is the CI job named `DCO`, which runs
-[`tools/check_dco.py`](tools/check_dco.py); it replaced the DCO GitHub app, which never reported a
-status here. It fails a pull request with any commit, other than a merge, whose `Signed-off-by:`
-line does not carry the email of its author or committer. Commits by GitHub bot accounts, such as
-Dependabot, are listed but not counted, because a bot cannot certify the DCO; a maintainer reviews
-them. To fix earlier commits on your branch, run `git rebase --signoff main` and force-push your
-branch.
+[`tools/check_dco.py`](tools/check_dco.py) in place of the DCO GitHub app. It fails a pull request
+with any commit, other than a merge, that lacks a `Signed-off-by:` trailer with its author's email.
+Git decides what counts as a trailer: the sign-off has to be in the block of trailers at the end of
+the message, where `git commit -s` puts it. A bot cannot certify the DCO, so the commits of a
+pull request that Dependabot opens are listed but not counted, and a maintainer reviews them. The
+check takes the pull request's author from GitHub, not from the commits, so a commit cannot claim
+that exemption by its author name or email. Run the same check before you push:
+
+```bash
+python tools/check_dco.py --base origin/main --head HEAD
+```
+
+To add a missing sign-off to the commits on your branch, run `git rebase --signoff main` and
+force-push your branch.
 
 ## How a change is merged
 
 - `main` takes changes only through pull requests. Nobody pushes to it directly, and its history
   is never rewritten.
-- A pull request needs the CI checks and the DCO check to pass, every review conversation
-  resolved, and an approval from the
-  [maintainers](https://github.com/orgs/6529-Collections/teams/6529provenance-maintainers). A
-  push after the approval needs a new one.
-- A maintainer merges, with a squash merge.
-- GitHub does not let the author of a pull request approve it. A maintainer's own pull request
-  is merged with the maintainers team's bypass of the approval rule, after CI and the review bots
-  pass, and each such merge shows as a bypass in the rule history. Pull requests from anyone else
-  need a maintainer's approval.
+- A pull request needs the required CI checks, the DCO check among them, to pass on a branch that
+  is up to date with `main`. It also needs every review conversation resolved and one approval
+  from a member of the `6529provenance-maintainers` team. A push after the approval needs a new
+  one.
+- Only maintainers merge, with a squash merge.
+- GitHub does not let the author of a pull request approve it, and the team has one active
+  reviewer today. The rule set on `main` lets the maintainers team merge a pull request without
+  the approval. GitHub applies that bypass to the whole rule set, the required checks included, so
+  a maintainer merges only after every check passes, and each such merge shows as a bypass in the
+  rule history. Pull requests from anyone else need a maintainer's approval.
+- For a question about a change, open an issue or comment on the pull request; the maintainers
+  read both.
 - Release tags (`v*`) are created by maintainers and never moved or deleted. A registry deployed
   from a release runs that tag's runtime code hash, which
   [deployments.md](docs/deployments.md) records.

@@ -43,8 +43,11 @@ jobs:
         run: python tools/check_writing.py --strict banned,emdash,exclaim,emoji,ids,process,glossary,opening,defensive-heading,mind-reading,self-reference,what-why
 
   dco:
-    # The required "DCO" status check: every commit of a pull request is signed off by its author
-    # or committer. It replaces the DCO GitHub app. On a push to main there is nothing to check.
+    # The required "DCO" status check: every commit of a pull request carries a sign-off trailer by
+    # its author. It replaces the DCO GitHub app. On a push to main there is nothing to check: the
+    # commit there is the squash of a pull request this job already checked. The pull request's
+    # author login comes from GitHub's event, so a commit's own author fields cannot claim the bot
+    # exemption.
     name: DCO
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -65,7 +68,8 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: python tools/check_dco.py --base "$BASE_SHA" --head "$HEAD_SHA"
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: python tools/check_dco.py --base "$BASE_SHA" --head "$HEAD_SHA" --pr-author "$PR_AUTHOR"
 
   contracts:
     name: Build, lint and test (${{ matrix.name }})

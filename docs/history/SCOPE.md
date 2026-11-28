@@ -1,15 +1,17 @@
 # ProvenanceRegistry: scope
 
 Status: design record, written on 2026-11-15 and 2026-11-16 before the contract. It is kept as
-written. Where it and the contract differ, [specification.md](../specification.md#differences-from-the-scope-document)
+written, except that its source citations now point at public copies, and a source with no
+public copy is marked as such (28 November 2026). Where it and the contract differ, [specification.md](../specification.md#differences-from-the-scope-document)
 lists the difference and the reason, and the specification describes the contract as built.
 
 This document scopes `ProvenanceRegistry`, the contract that anchors an
 institution's public records on-chain. The 6529 Network Museum is the first
 and main deployment. Everything here is grounded in the Museum's actual
-records as of `6529-Collections/6529networkmuseum` `origin/main` `3926d78f`
-(2026-08-23) plus the unmerged Salgado accession working tree, and in the
-live site at <https://6529.io/museum/network>.
+records as of `6529-Collections/6529networkmuseum` at commit
+[`3926d78f`](https://github.com/6529-Collections/6529networkmuseum/tree/3926d78faacf67a62b8d9b48e15d26c43b52eae9) (2026-08-23), plus an accession then in
+preparation that was not public, and in the live site at
+<https://6529.io/museum/network>.
 
 Decisions already made by the owner, and not reopened here:
 
@@ -40,7 +42,7 @@ The figures below were measured from the Museum repository, not estimated.
 
 Every anchorable record is a JSON file of the form
 `{ "$schema", "envelope", "payload" }`
-([`schemas/record-envelope.schema.json`](https://github.com/6529-Collections/6529networkmuseum/blob/main/schemas/record-envelope.schema.json)).
+([`schemas/record-envelope.schema.json`](https://github.com/6529-Collections/6529networkmuseum/blob/3926d78faacf67a62b8d9b48e15d26c43b52eae9/schemas/record-envelope.schema.json)).
 For example, `records/entities/6529NM-W-0029.json` (Vera Molnár and Martin
 Grasser, *Themes and Variations #210*):
 
@@ -167,10 +169,10 @@ changes (Q3).
   visible.
 - **G3 Rebuild from either source.** The full registry can be rebuilt from
   event logs alone *and* from contract state alone, and the two must agree.
-  This is END_STATE R1, restated for this contract.
+  This restates requirement R1 of an earlier 6529 design note that is not public.
 - **G4 Self-describing meaning.** Every `schemaId`, `recordType` and
   `canonicalizationId` used by a record resolves on-chain to its literal name
-  and to the exact schema bytes, or their hash and CID (END_STATE R2).
+  and to the exact schema bytes, or their hash and CID (requirement R2 of the same note).
 - **G5 One Safe transaction per release** for ordinary releases. The genesis
   migration is the exception and takes several (§3.3).
 - **G6 Institution-neutral contract.** The contract contains no Museum
@@ -694,7 +696,8 @@ successors.
 
 ### 8.2 Toolchain (`foundry.toml`)
 
-Based on `6529Stream/foundry.toml` conventions, with versions updated:
+Based on the conventions of the `foundry.toml` in 6529's Stream repository, which is not
+public, with versions updated:
 
 | Setting | Value | Reason |
 |---|---|---|
@@ -901,17 +904,27 @@ by the owner.
 
 ## Appendix A: Sources examined
 
-- `6529NeworkMuseum` (`origin/main` `3926d78f`, plus the Salgado working tree in
-  `.salgado-pages/source`): `schemas/record-envelope.schema.json`,
-  `schemas/controlled-vocabularies.json`, `records/**`,
-  `release-artifacts/latest/record-manifest.json` (v1.1.0, 1,091 entries),
-  `release-artifacts/catalog/6529NM-PUBCAT-92966f28….json`,
-  `scripts/canonical.py`, `scripts/stream_adapter.py`,
-  `scripts/migrate_public_entities.py`, `docs/onchain-design.md`,
-  `docs/onchain-transition.md`, `specs/onchain/contract-migration-v1.md`
-  (superseded by this scope for contract design).
-- `6529Stream/foundry.toml` (conventions).
-- `6529Stream-museum/docs/END_STATE.md` R1 and R2 (background; its Stream
-  framing is superseded).
-- <https://6529.io/museum/network> (Collection, Artists, Acquisitions,
-  Research, About), checked 2026-11-15.
+Public, in `6529-Collections/6529networkmuseum` at commit [`3926d78f`](https://github.com/6529-Collections/6529networkmuseum/tree/3926d78faacf67a62b8d9b48e15d26c43b52eae9):
+
+- [`schemas/record-envelope.schema.json`](https://github.com/6529-Collections/6529networkmuseum/blob/3926d78faacf67a62b8d9b48e15d26c43b52eae9/schemas/record-envelope.schema.json)
+- [`schemas/controlled-vocabularies.json`](https://github.com/6529-Collections/6529networkmuseum/blob/3926d78faacf67a62b8d9b48e15d26c43b52eae9/schemas/controlled-vocabularies.json)
+- [`records/`](https://github.com/6529-Collections/6529networkmuseum/tree/3926d78faacf67a62b8d9b48e15d26c43b52eae9/records)
+- [`release-artifacts/latest/record-manifest.json`](https://github.com/6529-Collections/6529networkmuseum/blob/3926d78faacf67a62b8d9b48e15d26c43b52eae9/release-artifacts/latest/record-manifest.json)
+  (v1.1.0, 1,091 entries)
+- [`release-artifacts/catalog/6529NM-PUBCAT-92966f2836ebf2af06edfe0fe2cff25041307c92.json`](https://github.com/6529-Collections/6529networkmuseum/blob/3926d78faacf67a62b8d9b48e15d26c43b52eae9/release-artifacts/catalog/6529NM-PUBCAT-92966f2836ebf2af06edfe0fe2cff25041307c92.json)
+- [`scripts/canonical.py`](https://github.com/6529-Collections/6529networkmuseum/blob/3926d78faacf67a62b8d9b48e15d26c43b52eae9/scripts/canonical.py)
+- [`scripts/stream_adapter.py`](https://github.com/6529-Collections/6529networkmuseum/blob/3926d78faacf67a62b8d9b48e15d26c43b52eae9/scripts/stream_adapter.py)
+- [`scripts/migrate_public_entities.py`](https://github.com/6529-Collections/6529networkmuseum/blob/3926d78faacf67a62b8d9b48e15d26c43b52eae9/scripts/migrate_public_entities.py)
+- [`docs/onchain-design.md`](https://github.com/6529-Collections/6529networkmuseum/blob/3926d78faacf67a62b8d9b48e15d26c43b52eae9/docs/onchain-design.md) and
+  [`docs/onchain-transition.md`](https://github.com/6529-Collections/6529networkmuseum/blob/3926d78faacf67a62b8d9b48e15d26c43b52eae9/docs/onchain-transition.md)
+- [`specs/onchain/contract-migration-v1.md`](https://github.com/6529-Collections/6529networkmuseum/blob/3926d78faacf67a62b8d9b48e15d26c43b52eae9/specs/onchain/contract-migration-v1.md)
+  (superseded by this scope for contract design)
+
+Public on the web: <https://6529.io/museum/network> (Collection, Artists, Acquisitions, Research,
+About), checked 2026-11-15.
+
+Three sources are not public. None is needed to follow the design:
+
+- the Museum accession that was in preparation in November 2026;
+- the `foundry.toml` conventions of 6529's Stream repository;
+- an earlier 6529 design note, whose requirements R1 and R2 the goals G3 and G4 restate.

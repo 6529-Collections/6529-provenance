@@ -66,20 +66,19 @@ From cold storage, with the CALL itself:
 | Publish 50 new subjects with labels | 10,879,688 | 11,100,000 |
 | `openRelease` | 204,596 | 209,000 |
 | `sealRelease`, which writes `sealedBy` to a new word | 47,985 | 49,000 |
-| `deleteVersion`, with its deletion record, before refunds | 117,740 | 120,000 |
+| `deleteVersion`, with its deletion record, before refunds | 117,696 | 120,000 |
 | `deleteSubject` over 200 versions not yet deleted, per version, before refunds | 17,886 | 18,300 |
 | `deleteSubject` over 199 deleted versions above 1 live, per deleted version, fixed and live costs included | 2,763 | 2,850 |
-| `deleteSubject` after every version was deleted, for any number of versions | 66,243 | 68,000 |
+| `deleteSubject` after every version was deleted, for any number of versions | 66,221 | 68,000 |
 | `current` over 199 deleted versions above 1 live, per deleted version, fixed costs included | 2,562 | 2,620 |
 | `findCurrent` over a window of 50 deleted versions, per version read, fixed costs included | 2,514 | 2,570 |
-| `registerSchema` with a 21,984-byte document stored on-chain | 4,896,673 | 5,000,000 |
+| `registerSchema` with a 21,984-byte document stored on-chain | 4,896,632 | 5,000,000 |
 | `supportsInterface`, called from another account | 3,646 | 3,750 |
 
-The `findCurrent` row was measured on 28 November 2026, the `sealRelease` row on 26 November
-after the seal started to record `sealedBy` in a new word, and the other rows on 16 November.
-The code they ran differs from this release only in functions these rows do not call. The
-whole-transaction table was measured on 28 November 2026 on the code of this release, 23,406
-bytes of runtime code.
+Every row was measured on 28 November 2026 on the code of this release, with
+`forge test --match-path test/Gas.t.sol -vv` under Foundry 1.7.1, which prints each figure. The
+whole-transaction table was measured the same day on the same code, 23,406 bytes of runtime
+code.
 
 Most of a record's cost is new storage, at 22,100 gas per word written for the first time. A
 version writes 4 words with a 36-byte CID, and a new subject writes 2 more; the
@@ -117,7 +116,7 @@ through windows instead ([integrators.md](integrators.md#find-a-record)).
 ## Estimate: the Network Museum's first release
 
 This estimate applies the Osaka per-record figures above to the Museum's records at commit
-`3926d78f`, plus the Salgado accession in progress:
+[`3926d78f`](https://github.com/6529-Collections/6529networkmuseum/tree/3926d78faacf67a62b8d9b48e15d26c43b52eae9), plus an accession then in preparation:
 
 | Part | Count | Gas |
 | --- | ---: | ---: |

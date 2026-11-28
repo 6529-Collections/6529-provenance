@@ -24,8 +24,9 @@ content locations from state, but the publishing transaction stays in Ethereum's
 **Status: release `v1.0.0-beta.1`, pre-audit, not deployed on Ethereum mainnet.** One Sepolia
 test registry runs it and holds the 6529 Network Museum's publication catalog as records of the
 draft provenance profile ([deployments](docs/deployments.md)).
-[6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) shows it as a preview on
-the Sepolia test network; it is not the Museum's record. Read [SECURITY.md](SECURITY.md) before
+[6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) shows the catalog as a
+preview on the Sepolia test network ([which registry it reads](docs/deployments.md)); it is not the
+Museum's record. Read [SECURITY.md](SECURITY.md) before
 you rely on any of it.
 
 ## What it does
