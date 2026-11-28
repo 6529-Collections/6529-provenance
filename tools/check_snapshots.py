@@ -43,7 +43,7 @@ IERC165_FUNCTION = "supportsInterface(bytes4)"
 # EIP-170: a chain without EIP-7954 refuses to deploy runtime code over this many bytes. The
 # registry builds for Cancun, so it has to deploy on such chains.
 EIP170_LIMIT = 24_576
-# The room kept for a fix found late, such as in the audit. Adding `findCurrent` grew the code by
+# The room kept for a fix found late. Adding `findCurrent` grew the code by
 # 462 bytes, and a ceiling of 24,000 keeps room for one more change of that size. A change that
 # eats into the margin fails here, in review, and not at deployment.
 CODE_SIZE_MARGIN = 576

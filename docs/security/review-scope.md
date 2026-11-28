@@ -1,8 +1,8 @@
-# Audit scope
+# Review scope
 
-An external audit of `ProvenanceRegistry` covers five files: the contract, its two interfaces,
+A security review of `ProvenanceRegistry` covers five files: the contract, its two interfaces,
 the `SSTORE2` library and the deployment script. At release `v1.0.0-beta.1` they hold 1,169
-lines of code. The audit request names a tag, and every path below is read at that tag.
+lines of code. A review names a tag, and reads every path below at that tag.
 
 ## In scope
 
@@ -21,7 +21,7 @@ comments. The counts are for release `v1.0.0-beta.1`, from this command:
 for f in src/ProvenanceRegistry.sol src/IProvenanceRegistry.sol src/SSTORE2.sol src/IERC165.sol script/Deploy.s.sol; do echo "$f $(wc -l < $f) $(grep -cvE '^\s*($|//)' $f)"; done
 ```
 
-Recount them at the tag the audit request names. The registry has no proxy, no `delegatecall`, no
+Recount them at the tag the review names. The registry has no proxy, no `delegatecall`, no
 `selfdestruct` and calls no other contract; its only call is to the SHA-256 precompile. It has no
 payable function and no function that moves ether or tokens. `SSTORE2` creates data
 contracts for schema documents; the deploy script calls the canonical CREATE2 deployer.

@@ -9,9 +9,10 @@ below as well.
   `tools/`. Do not add exporters, viewers, web code or record tooling.
 - The contract's behavior is the [specification](docs/specification.md). Do not change behavior,
   storage layout, events or errors without an issue that the maintainers have agreed to.
-- **Maturity: pre-audit, not on mainnet.** The only deployments are Sepolia test registries
-  ([deployments.md](docs/deployments.md)). Never write that the contract is audited, deployed on
-  mainnet or ready to hold a public record.
+- **Maturity: not audited, no audit planned, not on mainnet.** The contract moves no money, each
+  registry has one owner, and an owner can move to a fixed registry ([SECURITY.md](SECURITY.md)).
+  The only deployments are Sepolia test registries ([deployments.md](docs/deployments.md)). Never
+  write that the contract is audited or deployed on mainnet, or that an audit is coming.
 
 ## Rules for code
 
