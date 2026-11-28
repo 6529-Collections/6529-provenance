@@ -1,14 +1,15 @@
 # 6529 Provenance
 
-NFTs made digital art permanent. The knowledge around the art has not been: which collection holds
-a work, who made it, what it is about and where it came from. That knowledge lives on museum
-websites, in artists' catalogs and on platform profiles, and those disappear. 6529 Provenance puts
-it on Ethereum the way most NFTs keep the work itself, with hashes and history on-chain and files
-on IPFS or Arweave. The record lasts as long as the art does.
+NFTs made digital art permanent. The token and its whole ownership history are on-chain, where
+anyone can see them. What gives a work its meaning has no such home: why a museum collected it,
+what its curators wrote about it, where it sits in the artist's body of work and where it has been
+shown. That knowledge lives on websites, in catalogs and on platform profiles, and those disappear.
+6529 Provenance puts it on Ethereum, beside the art, the way most NFTs keep the work itself, with
+hashes and history on-chain and files on IPFS or Arweave. The record lasts as long as the art does.
 
-A museum, a collection or an artist deploys a registry of its own. A museum keeps its collection,
+A museum, a collection or an artist deploys a registry of its own. A museum keeps its accessions,
 wall texts and decisions there. An artist keeps a catalogue raisonné, and a collector keeps the
-provenance of the works they hold. The registry belongs to whoever deploys it: no platform hosts
+research and history behind the works they hold. The registry belongs to whoever deploys it: no platform hosts
 it, and nobody has to grant access.
 
 Anyone can read the record straight from Ethereum, without asking its owner or relying on 6529. A
