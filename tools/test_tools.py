@@ -827,6 +827,12 @@ class DcoTest(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("no Signed-off-by trailer", out)
 
+    def test_a_sign_off_without_an_email_fails(self):
+        self.commit("bare\n\nSigned-off-by: Ada")
+        code, out = self.run_check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("no Signed-off-by trailer of the form Name <email>", out)
+
     def test_the_committer_sign_off_does_not_stand_for_the_author(self):
         self.commit("applied\n\nSigned-off-by: Bob <bob@example.org>", committer=("Bob", "bob@example.org"))
         code, out = self.run_check()
@@ -922,6 +928,29 @@ class CoverageTest(unittest.TestCase):
     def test_missing_row_is_an_error(self):
         with self.assertRaises(ValueError):
             check_coverage.parse_total("no table")
+
+
+class ReleaseRecordTest(unittest.TestCase):
+    """Each release record in deployments/ agrees with itself."""
+
+    ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+    def test_totals_and_approvals_agree(self):
+        records = sorted((self.ROOT / "deployments").glob("*.json"))
+        self.assertTrue(records)
+        for path in records:
+            with self.subTest(path.name):
+                r = json.loads(path.read_text(encoding="utf-8"))
+                steps = r["safeTransactions"]["steps"]
+                self.assertEqual(sum(s["gasUsed"] for s in steps), r["safeTransactions"]["gasUsedTotal"])
+                self.assertEqual(
+                    r["safeTransactions"]["gasUsedTotal"] + r["deployment"]["gasUsed"], r["gasUsedWithDeployment"]
+                )
+                blocks = [r["deployment"]["block"]] + [s["block"] for s in steps]
+                self.assertEqual(blocks, sorted(blocks))
+                self.assertEqual(len({s["transaction"] for s in steps}), len(steps))
+                self.assertEqual(r["deployment"]["approvals"]["PROVENANCE_EXPECTED_RUNTIME_HASH"], r["contract"]["runtimeCodeHash"])
+                self.assertEqual(r["deployment"]["approvals"]["PROVENANCE_EXPECTED_ADDRESS"], r["registry"])
 
 
 if __name__ == "__main__":

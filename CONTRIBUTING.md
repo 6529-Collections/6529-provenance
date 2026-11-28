@@ -32,7 +32,8 @@ git commit -s -m "docs: fix a broken link in gas.md"
 
 Git adds a `Signed-off-by:` line with the `user.name` and `user.email` you configured. Check them
 first with `git config --get user.name` and `git config --get user.email`. Never sign off for
-another person.
+another person. Each commit needs the sign-off of its author. A patch you apply for someone else
+keeps their sign-off, and yours goes below it.
 
 The DCO check is the CI job named `DCO`, which runs
 [`tools/check_dco.py`](tools/check_dco.py) in place of the DCO GitHub app. It fails a pull request
