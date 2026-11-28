@@ -89,10 +89,10 @@ bounds:
 
 The proofs compute their expected values with branch-free helpers (`_and`, `_or`, `_pick`).
 Halmos splits the paths at every jump on a symbolic value, and `&&`, `||` and `?:` compile to
-jumps. Written with them, `check_UnchangedRuleIsExact` did not finish in 40 minutes. In the
-nightly run of 28 November 2026 (Halmos 0.3.3), all 20 proofs passed in 29 minutes. That run was
-in the earlier development repository, which is private, on Solidity identical to this
-release. `check_UnchangedRuleIsExact` took 23 of those minutes, over 14,635 paths.
+jumps. Written with them, `check_UnchangedRuleIsExact` did not finish in 40 minutes. In
+[nightly run 46152620824](https://github.com/6529-Collections/6529-provenance/actions/runs/46152620824)
+of 28 November 2026 (Halmos 0.3.3), all 20 proofs passed in 32 minutes.
+`check_UnchangedRuleIsExact` took 25 of those minutes, over 14,618 paths.
 
 ## Second fuzzer
 
@@ -159,9 +159,12 @@ demand:
 | Safe on a mainnet fork | `SafeRelease.t.sol` against the `FORK_RPC_URL` secret |
 | Mutation campaign | One runner per mutator, then `check_mutants.py` over the joined logs; see [Mutation campaign](#mutation-campaign) |
 
-The nightly runs named in [Symbolic proofs](#symbolic-proofs), below and in
-[Mutation campaign](#mutation-campaign), those of 28 November 2026 included, ran in the earlier
-development repository, which is private. The run of 23 November 2026 passed all 20 jobs. The six scheduled runs before it failed:
+The first nightly run in this repository,
+[46152620824](https://github.com/6529-Collections/6529-provenance/actions/runs/46152620824) on
+28 November 2026, passed all 21 jobs. The runs below, and the runs before 28 November named in
+[Mutation campaign](#mutation-campaign), were in the earlier development repository, which is
+private. There, the run of 23 November 2026 passed all 20 jobs. The six scheduled runs before it
+failed:
 
 | Date | Failed jobs | Cause | Fixed by |
 | --- | --- | --- | --- |
@@ -255,9 +258,10 @@ through `check_mutants.py` and never through `slither-mutate` directly.
 An earlier run on the same code caught 1,568 of 1,741 mutants. Of the 173 survivors, 3 were gaps
 in the tests, all in `findCurrent`: a start at the latest version by its number, and a window past
 65,535 versions read with a 16-bit counter. `test_FindCurrent_StartsAtTheLatestVersionByNumber`
-and `test_FindCurrentReadsPast16Bits` now catch them. The nightly run of 28 November 2026, in the
-earlier development repository on Solidity identical to this release, compiled 1,741 mutants and
-caught 1,571. Its 170 survivors are equivalent or unreachable, in 132 triage rows.
+and `test_FindCurrentReadsPast16Bits` now catch them. Nightly run
+[46152620824](https://github.com/6529-Collections/6529-provenance/actions/runs/46152620824) of
+28 November 2026 compiled 1,741 mutants and caught 1,571. Its 170 survivors are equivalent or
+unreachable, in 132 triage rows.
 
 On 16 November 2026, 1,551 mutants compiled and the suite caught 1,369. The 182 survivors were
 read one by one. 24 changed a result a caller can see, and each got a test. Re-run against the
@@ -314,8 +318,10 @@ The prefix-only comparison of a 36-byte CID survived that check at first.
   [Symbolic proofs](#symbolic-proofs): four versions per subject, and the listed CID and literal
   lengths. No proof covers an unbounded history, and no other prover, such as Certora or
   SMTChecker, has been run.
-- Medusa runs only in the nightly workflow, for 30 minutes a night. Its first passing run was on
-  22 November 2026. Its harness runs under Forge on every pull request, at 64 runs of 64 calls.
+- Medusa runs only in the nightly workflow, for 30 minutes a night. It first passed on
+  22 November 2026, in the earlier development repository. In this repository's first nightly run,
+  on 28 November 2026, it made 3.1 million calls and all four properties held. Its harness runs
+  under Forge on every pull request, at 64 runs of 64 calls.
 - Coverage runs nightly, not on each pull request ([Coverage](#coverage)).
 - The contract has had no external audit ([SECURITY.md](../SECURITY.md)).
 - The CID check is structural only (rule CID-2). Whether a CID matches its content is for the
