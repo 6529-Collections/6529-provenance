@@ -96,7 +96,7 @@ CID was checked against the one computed from the bytes.
 | Safe: 9 V1.2 schemas, block 12,233,078 | `0x6ef864f3df70dc22d76b76abc61ff769f482347e61959edbaa16db182ffd7d2f` | 8,175,156 |
 
 The deployment and release 1 used 552,885,001 gas in all, in Sepolia blocks 12,229,904 to
-12,230,010. The V1.2 registration followed in block 12,233,078: nine `registerSchema` calls in one
+12,230,010; the total leaves out the later V1.2 registration. The V1.2 registration followed in block 12,233,078: nine `registerSchema` calls in one
 Safe transaction through MultiSendCallOnly, at Safe nonce 52. Two of the Safe's owners signed each
 Safe transaction and the deployer key submitted it. Before the
 owners signed, the registrations, the release and its 589 records were run through
