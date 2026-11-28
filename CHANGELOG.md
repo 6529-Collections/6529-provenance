@@ -1,7 +1,8 @@
 # Changelog
 
-`ProvenanceRegistry` is pre-audit. It is deployed only on Sepolia, as test registries
-([deployments.md](docs/deployments.md)); no release is deployed on Ethereum mainnet.
+`ProvenanceRegistry` has not been audited, and no audit is planned. It is deployed only on Sepolia,
+as test registries ([deployments.md](docs/deployments.md)); no release is deployed on Ethereum
+mainnet.
 
 ## Unreleased
 

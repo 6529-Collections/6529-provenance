@@ -42,7 +42,8 @@ transactions are in [deployments.md](docs/deployments.md).
   checked.
 - A deletion clears a version's file locations. Its hash, its date, and the deletion with the hash
   of its stated reason stay on the record.
-- A match shows that the owner published those bytes. It does not show that what they say is true.
+- A match shows that the bytes are the ones published to the registry. It does not show that what
+  they say is true.
 
 [SECURITY.md](SECURITY.md#known-limits) has the full list.
 
