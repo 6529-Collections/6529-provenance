@@ -55,16 +55,16 @@ force-push your branch.
 
 - `main` takes changes only through pull requests. Nobody pushes to it directly, and its history
   is never rewritten.
-- A pull request needs the required CI checks, the DCO check among them, to pass on a branch that
-  is up to date with `main`. It also needs every review conversation resolved and one approval
-  from a member of the `6529provenance-maintainers` team. A push after the approval needs a new
-  one.
-- Only maintainers merge, with a squash merge.
+- `main` has two rule sets. The first, `main: required checks, no bypass`, requires the CI checks,
+  the DCO check among them, to pass on a branch that is up to date with `main`. It has no bypass,
+  so nobody can merge before every check passes, maintainers and administrators included.
+- The second, `main: maintainer review and merge`, needs one approval from a member of the
+  `6529provenance-maintainers` team and every review conversation resolved. A push after the
+  approval needs a new one. Only maintainers merge, with a squash merge.
 - GitHub does not let the author of a pull request approve it, and the team has one active
-  reviewer today. The rule set on `main` lets the maintainers team merge a pull request without
-  the approval. GitHub applies that bypass to the whole rule set, the required checks included, so
-  a maintainer merges only after every check passes, and each such merge shows as a bypass in the
-  rule history. Pull requests from anyone else need a maintainer's approval.
+  reviewer today. So the maintainers team can bypass the second rule set when it merges a pull
+  request, and each such merge shows as a bypass in the rule history. The bypass skips the
+  review, never the checks. Pull requests from anyone else need a maintainer's approval.
 - For a question about a change, open an issue or comment on the pull request; the maintainers
   read both.
 - Release tags (`v*`) are created by maintainers and never moved or deleted. A registry deployed
