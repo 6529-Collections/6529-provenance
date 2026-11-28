@@ -23,15 +23,18 @@ sends money, calls no other contract and cannot be upgraded, so the rules a read
 
 ## Museum standards
 
-Records in the [6529 provenance profile](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/README.md)
-use the identifiers and conventions museum systems already use. A record can name an artist by
-a [Getty ULAN](https://www.getty.edu/research/tools/vocabularies/ulan/) or
-[Wikidata](https://www.wikidata.org/) ID, and a work by its accession number and its token. Dates
-are in [EDTF](https://www.loc.gov/standards/datetime/), the Library of Congress format for dates
-such as "about 1960". The museum chooses its own terms for work types, materials and roles, such as those of
-[Getty AAT](https://www.getty.edu/research/tools/vocabularies/aat/). A catalog on the registry
-therefore joins with Getty and Wikidata data, and carries the facts that
-[CIDOC CRM](https://cidoc-crm.org/) and [Linked Art](https://linked.art/) exports need.
+Museums already share standards for describing collections, and records in the
+[6529 provenance profile](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/README.md)
+use them. You name an artist by their [Getty ULAN](https://www.getty.edu/research/tools/vocabularies/ulan/)
+or [Wikidata](https://www.wikidata.org/) ID, IDs that museums and libraries share, so a reader can
+match your record to everything else known about that artist. You name a work by your accession
+number and by its token, which ties the record to your catalog and to the chain at once. You write
+dates in [EDTF](https://www.loc.gov/standards/datetime/), the Library of Congress format that can
+say "about 1960" or "spring 2021" exactly. You choose the terms for work types, materials and
+roles, for example from [Getty AAT](https://www.getty.edu/research/tools/vocabularies/aat/), the
+Getty's thesaurus of art terms. Because your records use these shared names, Getty and Wikidata
+data joins onto them, and they carry everything a [CIDOC CRM](https://cidoc-crm.org/) or
+[Linked Art](https://linked.art/) export needs.
 
 ## See it
 
