@@ -13,8 +13,9 @@ No change to the contract; the runtime code hash stays `0xcb3d…1bd5`.
   [deployments.md](docs/deployments.md) separates what the chain shows from the operator's account
   of the deployment, and states which registry the 6529.io preview reads.
 - Docs: three execution-gas figures remeasured, the history page's sources linked to public
-  copies, the Nightly figures marked as from the earlier development repository, and both
-  private reporting routes in SECURITY.md.
+  copies, and both private reporting routes in SECURITY.md. The Halmos, Medusa and mutation
+  figures in [testing.md](docs/testing.md) come from this repository's first nightly run, which
+  passed all 21 jobs.
 - CONTRIBUTING.md describes the two rule sets on `main`: required checks that nobody can bypass,
   and a review rule set that maintainers can bypass while the team has one active reviewer.
 
