@@ -18,8 +18,8 @@ whole catalog with its history. Every statement carries the account that made it
 correction is kept beside the statement it replaces, so a reader sees what changed and when.
 
 The owner decides what the record says. Only the owner account, normally a Safe for an
-institution, and the publisher keys it authorizes can write. The contract holds no money, calls no
-other contract and cannot be upgraded, so the rules a reader checks today are the rules it runs.
+institution, and the publisher keys it authorizes can write. The contract has no function that takes or
+sends money, calls no other contract and cannot be upgraded, so the rules a reader checks today are the rules it runs.
 
 ## See it
 
@@ -31,7 +31,7 @@ The verify script in
 checks the whole release, all 589 records and 702 files, from the chain and IPFS.
 
 **Status:** release `v1.0.0-beta.1` runs on Sepolia only, while the community tests it. It has not
-been audited, and no audit is planned: it holds no money, each registry has one owner, and an owner
+been audited, and no audit is planned: it moves no money, each registry has one owner, and an owner
 who finds a flaw moves to a fixed registry ([SECURITY.md](SECURITY.md)). The registry and its
 transactions are in [deployments.md](docs/deployments.md).
 

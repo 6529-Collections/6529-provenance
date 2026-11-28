@@ -6,11 +6,13 @@ a reader can check content against its hash.
 
 The contract has not been audited, and no audit is planned. What it is keeps the risk small:
 
-- It holds no ether or tokens and calls no other contract, so a flaw in it cannot move value.
+- It has no function that receives or moves ether or tokens, and it calls no other contract, so a
+  flaw in it cannot move value.
 - Each registry has one owner and holds only that owner's record. A flaw is the same in every
   registry of this build, but no registry can reach another.
-- An owner who finds a flaw deploys a fixed registry, names it with `declareSuccessor`, and
-  publishes the record there. The old registry's history stays readable.
+- An owner who finds a flaw deploys a fixed registry and publishes the record there. While no
+  successor has been declared, the owner names the new registry with `declareSuccessor`. The old
+  registry's history stays readable either way.
 
 A flaw can still let someone write to, block or misreport a registry they do not own, until its
 owner moves to a successor. Against that stand the tests, the symbolic proofs, the mutation
