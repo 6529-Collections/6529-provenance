@@ -23,7 +23,8 @@ sends money, calls no other contract and cannot be upgraded, so the rules a read
 
 ## Museum standards
 
-Museums already share standards for describing collections, and records in the
+Museums already share [standards for describing collections](docs/museum-standards.md), and
+records in the
 [6529 provenance profile](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/README.md)
 use them. You name an artist by their [Getty ULAN](https://www.getty.edu/research/tools/vocabularies/ulan/)
 or [Wikidata](https://www.wikidata.org/) ID, IDs that museums and libraries share, so a reader can
