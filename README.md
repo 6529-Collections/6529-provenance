@@ -21,6 +21,18 @@ The owner decides what the record says. Only the owner account, normally a Safe 
 institution, and the publisher keys it authorizes can write. The contract has no function that takes or
 sends money, calls no other contract and cannot be upgraded, so the rules a reader checks today are the rules it runs.
 
+## Museum standards
+
+Records in the [6529 provenance profile](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/README.md)
+use the identifiers and conventions museum systems already use. A record can name an artist by
+a [Getty ULAN](https://www.getty.edu/research/tools/vocabularies/ulan/) or
+[Wikidata](https://www.wikidata.org/) ID, and a work by its accession number and its token. Dates
+are in [EDTF](https://www.loc.gov/standards/datetime/), the Library of Congress format for dates
+such as "about 1960". The museum chooses its own terms for work types, materials and roles, such as those of
+[Getty AAT](https://www.getty.edu/research/tools/vocabularies/aat/). A catalog on the registry
+therefore joins with Getty and Wikidata data, and carries the facts that
+[CIDOC CRM](https://cidoc-crm.org/) and [Linked Art](https://linked.art/) exports need.
+
 ## See it
 
 The 6529 Network Museum's catalog is the first record: 589 records on the Sepolia test network.
