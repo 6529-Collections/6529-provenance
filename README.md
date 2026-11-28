@@ -23,18 +23,18 @@ sends money, calls no other contract and cannot be upgraded, so the rules a read
 
 ## Museum standards
 
-Museums already share standards for describing collections, and records in the
-[6529 provenance profile](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/README.md)
-use them. You name an artist by their [Getty ULAN](https://www.getty.edu/research/tools/vocabularies/ulan/)
-or [Wikidata](https://www.wikidata.org/) ID, IDs that museums and libraries share, so a reader can
-match your record to everything else known about that artist. You name a work by your accession
-number and by its token, which ties the record to your catalog and to the chain at once. You write
-dates in [EDTF](https://www.loc.gov/standards/datetime/), the Library of Congress format that can
-say "about 1960" or "spring 2021" exactly. You choose the terms for work types, materials and
-roles, for example from [Getty AAT](https://www.getty.edu/research/tools/vocabularies/aat/), the
-Getty's thesaurus of art terms. Because your records use these shared names, Getty and Wikidata
-data joins onto them, and they carry everything a [CIDOC CRM](https://cidoc-crm.org/) or
-[Linked Art](https://linked.art/) export needs.
+6529 Provenance supports several widely used
+[museum cataloging conventions](docs/museum-standards.md), all of them optional. For artists, it
+supports [Getty ULAN](https://www.getty.edu/research/tools/vocabularies/ulan/) and
+[Wikidata](https://www.wikidata.org/) IDs, which help readers find the same person across museum
+and library collections. For works, it supports both accession numbers and on-chain token
+identifiers, so a single record can link to your catalog and the blockchain.
+
+Dates can use the Library of Congress’s [EDTF](https://www.loc.gov/standards/datetime/) format to
+capture descriptions such as “about 1960” or “spring 2021.” Work types, materials and roles can use
+terms from the [Getty Art & Architecture Thesaurus](https://www.getty.edu/research/tools/vocabularies/aat/).
+These shared conventions make it easier to connect records with Getty and Wikidata and to export
+them using [CIDOC CRM](https://cidoc-crm.org/) or [Linked Art](https://linked.art/).
 
 ## See it
 
