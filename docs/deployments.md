@@ -4,10 +4,9 @@ Release `v1.0.0-beta.1` runs on one Sepolia registry, which holds the 6529 Netwo
 publication catalog as records of the draft provenance profile. No registry runs on Ethereum
 mainnet, and nothing here is audited.
 
-Demo status, 28 November 2026: [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain)
-is a Sepolia test preview. It still reads the earlier test registry
-[`0xFF4d…6B5e`](#earlier-test-registries) until the website update that points it at this
-registry ships.
+Demo: [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) is a Sepolia test
+preview that has read this registry since 28 November 2026. The browser checks each of the 589
+records against the chain, and each image against the release's file index, before showing it.
 
 The content the registry points to is pinned on one service, 6529's IPFS node. The registry's
 hashes check a copy found anywhere else, but no copy is held outside 6529 yet, so the content stays

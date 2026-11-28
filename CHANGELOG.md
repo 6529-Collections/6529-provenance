@@ -11,7 +11,7 @@ No change to the contract; the runtime code hash stays `0xcb3d…1bd5`.
   exempts a bot's commits only in a pull request that GitHub says the bot opened.
 - `deployments/sepolia-v1.0.0-beta.1.json`: the release record of the Sepolia Museum registry.
   [deployments.md](docs/deployments.md) separates what the chain shows from the operator's account
-  of the deployment, and states which registry the 6529.io preview reads.
+  of the deployment. The 6529.io preview has read this registry since 28 November 2026.
 - Docs: three execution-gas figures remeasured, the history page's sources linked to public
   copies, and both private reporting routes in SECURITY.md. The Halmos, Medusa and mutation
   figures in [testing.md](docs/testing.md) come from this repository's first nightly run, which
