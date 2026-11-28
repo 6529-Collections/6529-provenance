@@ -35,18 +35,9 @@ first with `git config --get user.name` and `git config --get user.email`. Never
 another person. Each commit needs the sign-off of its author. A patch you apply for someone else
 keeps their sign-off, and yours goes below it.
 
-The DCO check is the CI job named `DCO`, which runs
-[`tools/check_dco.py`](tools/check_dco.py) in place of the DCO GitHub app. It fails a pull request
-with any commit, other than a merge, that lacks a `Signed-off-by:` trailer with its author's email.
-Git decides what counts as a trailer: the sign-off has to be in the block of trailers at the end of
-the message, where `git commit -s` puts it. A bot cannot certify the DCO, so the commits of a
-pull request that Dependabot opens are listed but not counted, and a maintainer reviews them. The
-check takes the pull request's author from GitHub, not from the commits, so a commit cannot claim
-that exemption by its author name or email. Run the same check before you push:
-
-```bash
-python tools/check_dco.py --base origin/main --head HEAD
-```
+GitHub's [DCO app](https://github.com/apps/dco) checks every pull request and reports the
+`DCO` check. It fails a pull request with a commit that lacks a sign-off from its author. The
+sign-off goes in the trailers at the end of the message, where `git commit -s` puts it.
 
 To add a missing sign-off to the commits on your branch, run `git rebase --signoff main` and
 force-push your branch.
@@ -55,8 +46,8 @@ force-push your branch.
 
 - `main` takes changes only through pull requests. Nobody pushes to it directly, and its history
   is never rewritten.
-- `main` has two rule sets. The first, `main: required checks, no bypass`, requires the CI checks,
-  the DCO check among them, to pass on a branch that is up to date with `main`. It has no bypass,
+- `main` has two rule sets. The first, `main: required checks, no bypass`, requires the CI checks
+  and the DCO app's check to pass on a branch that is up to date with `main`. It has no bypass,
   so nobody can merge before every check passes, maintainers and administrators included.
 - The second, `main: maintainer review and merge`, needs one approval from a member of the
   `6529provenance-maintainers` team and every review conversation resolved. A push after the
