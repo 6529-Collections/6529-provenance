@@ -4,11 +4,22 @@
 record: every version shown was published by the institution, no function rewrites history, and
 a reader can check content against its hash.
 
-The contract has not had an external audit and is not deployed on Ethereum mainnet. The only
-deployments are test registries on Sepolia ([deployments.md](docs/deployments.md)). Do not rely
-on it for a public record until an audit report is published in this repository.
-[docs/security/audit-scope.md](docs/security/audit-scope.md) defines what the audit covers.
-Static analysis findings and their reasons are in
+The contract has not been audited, and no audit is planned. What it is keeps the risk small:
+
+- It has no function that receives or moves ether or tokens, and it calls no other contract, so a
+  flaw in it cannot move value.
+- Each registry has one owner and holds only that owner's record. A flaw is the same in every
+  registry of this build, but no registry can reach another.
+- An owner who finds a flaw deploys a fixed registry and publishes the record there. While no
+  successor has been declared, the owner names the new registry with `declareSuccessor`. The old
+  registry's history stays readable either way.
+
+A flaw can still let someone write to, block or misreport a registry they do not own, until its
+owner moves to a successor. Against that stand the tests, the symbolic proofs, the mutation
+campaign and static analysis in [testing.md](docs/testing.md). The contract runs on Sepolia only
+while the community tests it ([deployments.md](docs/deployments.md)).
+[docs/security/review-scope.md](docs/security/review-scope.md) gives what a security review
+covers. Static analysis findings and their reasons are in
 [docs/security/slither-triage.md](docs/security/slither-triage.md). Surviving mutants of the
 mutation campaign and their reasons are in
 [docs/security/mutation-triage.md](docs/security/mutation-triage.md).
@@ -117,6 +128,6 @@ In scope: Solidity under `src/`, the deployment script under `script/`, and the 
   the address holds code and is not the registry itself. It does not check that the successor is
   a registry, who owns it, or that it continues the same record. Check the successor's owner and
   history before following it.
-- The contract has had no external audit, and nothing runs on mainnet. The only deployments are
-  the Sepolia test registries.
-  [docs/testing.md](docs/testing.md#what-is-not-tested) lists what the tests do not cover.
+- The contract has not been audited, and nothing runs on mainnet. The only deployments are the
+  Sepolia test registries. [docs/testing.md](docs/testing.md#what-is-not-tested) lists what the
+  tests do not cover.

@@ -79,7 +79,7 @@ Medusa, Halmos, the Safe fork test and the mutation campaign.
 
 EIP-170 limits runtime code to 24,576 bytes on every chain that has not adopted EIP-7954, and
 the registry builds for Cancun so that it deploys on all of them. `check_snapshots.py` fails above
-24,000 bytes, which keeps 576 bytes for a fix found late, such as in the audit. `findCurrent`
+24,000 bytes, which keeps 576 bytes for a fix found late. `findCurrent`
 alone added 462 bytes. `python tools/check_snapshots.py` prints the current size and the room left
 under 24,000. Raising the ceiling needs the reason in the pull request, as a gas ceiling does.
 

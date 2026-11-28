@@ -1,7 +1,8 @@
 # Reviewing 6529 Provenance
 
 Start with [README.md](README.md): what the registry stores, who can write to it, and its status.
-The contract is pre-audit and runs only on Sepolia. Nothing here has been audited.
+The contract runs only on Sepolia. It has not been audited, and no audit is planned;
+[SECURITY.md](SECURITY.md) gives why the risk stays small.
 
 Then read the pages in the order below, which takes about an hour and covers the contract, its
 tests and its claims. Each row links to the page that owns the fact. The core package that front
@@ -24,7 +25,7 @@ ends use, and the draft record profile, are reviewed in
 | [CHANGELOG.md](CHANGELOG.md) and [docs/development.md](docs/development.md#toolchain) | The release, its runtime code hash, and the pinned compiler. `python tools/check_snapshots.py` compares the ABI, storage layout and runtime code with the committed snapshots |
 | [docs/deploying.md](docs/deploying.md) and [`script/Deploy.s.sol`](script/Deploy.s.sol) | The CREATE2 deployment and its checks |
 | [docs/deployments.md](docs/deployments.md) | The Sepolia registry with its address, code hash, source verification, transactions and gas, and the earlier test registries |
-| [docs/security/audit-scope.md](docs/security/audit-scope.md) | What an audit would cover, the known issues, and [where to look first](docs/security/audit-scope.md#where-to-look-first) |
+| [docs/security/review-scope.md](docs/security/review-scope.md) | What a security review covers, the known issues, and [where to look first](docs/security/review-scope.md#where-to-look-first) |
 | [docs/integrators.md](docs/integrators.md) | ERC-165, reads from state, [rebuilding from logs](docs/integrators.md#rebuild-from-logs), and [verifying a record](docs/integrators.md#verify-a-record) |
 | [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) | A preview that reads a Sepolia Museum registry from a browser and checks each record against the chain before showing it. [deployments.md](docs/deployments.md) says which registry. |
 | [CONTRIBUTING.md](CONTRIBUTING.md), [.github/workflows](.github/workflows) | Sign-off, review and merge rules, and what CI runs on each pull request |

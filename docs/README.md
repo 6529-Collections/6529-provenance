@@ -30,7 +30,7 @@ Each fact has one owner page. Other pages link to it instead of repeating it.
 | Known limits and the trust model | [SECURITY.md](../SECURITY.md) |
 | Slither findings and their reasons | [security/slither-triage.md](security/slither-triage.md) |
 | Surviving mutants and their reasons | [security/mutation-triage.md](security/mutation-triage.md) |
-| What an external audit covers | [security/audit-scope.md](security/audit-scope.md) |
+| What a security review covers | [security/review-scope.md](security/review-scope.md) |
 | Deployed registries, their addresses and transactions | [deployments.md](deployments.md) |
 | Test layers and coverage | [testing.md](testing.md) |
 | Compiler, EVM version and tool versions | [development.md](development.md#toolchain) |
