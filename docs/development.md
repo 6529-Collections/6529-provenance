@@ -54,7 +54,6 @@ python tools/check_snapshots.py
 python tools/check_writing.py --strict banned,emdash,exclaim,emoji,ids,process,glossary,opening,defensive-heading,mind-reading,self-reference,what-why,opening-caveat,slogan-opener,pointer-ending,disclaimer-pile,negative-close
 python -m unittest tools.test_tools
 python tools/check_slither.py
-python tools/check_dco.py --base origin/main --head HEAD
 ```
 
 `check_slither.py` needs Slither. Install it with `python -m pip install -r requirements-tools.in`.
@@ -75,7 +74,6 @@ Medusa, Halmos, the Safe fork test and the mutation campaign.
 | `check_snapshots.py` | The ABI, storage layout or runtime code hash differs from `test/snapshots/`, or the runtime code is over 24,000 bytes. After an agreed change, `python tools/check_snapshots.py --update` rewrites the snapshots. |
 | `check_writing.py --strict ...` | A page breaks a strict rule of [WRITING.md](WRITING.md#the-check): a word fault such as a banned word, or a structural fault such as an opening that describes the page |
 | `check_slither.py` | Slither reports a High or Medium finding without a row in [security/slither-triage.md](security/slither-triage.md) |
-| `check_dco.py` | A commit of the pull request, other than a merge, has no `Signed-off-by:` trailer with its author's email. Dependabot's pull requests are exempt. CI runs it as the `DCO` job. |
 
 ## Code size
 

@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 import unittest
 
-from tools import check_coverage, check_dco, check_links, check_mutants, check_natspec, check_rules, check_slither, check_snapshots, check_writing
+from tools import check_coverage, check_links, check_mutants, check_natspec, check_rules, check_slither, check_snapshots, check_writing
 
 
 def _fn(name, inputs=(), outputs=()):
@@ -875,116 +875,6 @@ class MutantsTest(unittest.TestCase):
             with self.subTest(name):
                 problems = check_mutants.completeness(text, ["BOR"])
                 self.assertTrue(any(expected in p for p in problems), problems)
-
-class DcoTest(unittest.TestCase):
-    """tools/check_dco.py against a throwaway repository."""
-
-    def git(self, *args, env=None):
-        return subprocess.run(
-            ["git", *args], cwd=self.repo, capture_output=True, text=True, check=True, env=env
-        ).stdout.strip()
-
-    def commit(self, message, name="Ada", email="ada@example.org", committer=None):
-        committer_name, committer_email = committer or (name, email)
-        env = dict(
-            os.environ,
-            GIT_AUTHOR_NAME=name,
-            GIT_AUTHOR_EMAIL=email,
-            GIT_COMMITTER_NAME=committer_name,
-            GIT_COMMITTER_EMAIL=committer_email,
-        )
-        self.git("commit", "--allow-empty", "-q", "-m", message, env=env)
-        return self.git("rev-parse", "HEAD")
-
-    def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        self.repo = self.tmp.name
-        self.git("init", "-q", "-b", "main")
-        self.base = self.commit("base")
-        self.cwd = os.getcwd()
-        os.chdir(self.repo)
-
-    def tearDown(self):
-        os.chdir(self.cwd)
-        self.tmp.cleanup()
-
-    def run_check(self, *extra):
-        with contextlib.redirect_stdout(io.StringIO()) as out:
-            code = check_dco.main(["--base", self.base, "--head", "HEAD", *extra])
-        return code, out.getvalue()
-
-    def test_signed_off_commits_pass(self):
-        self.commit("one\n\nSigned-off-by: Ada <ada@example.org>")
-        self.commit("two\n\nSigned-off-by: Ada <ADA@example.org>\nCo-Authored-By: Bot <b@example.org>")
-        code, out = self.run_check()
-        self.assertEqual(code, 0, out)
-        self.assertIn("2 commits checked, 0 without", out)
-
-    def test_a_missing_or_foreign_sign_off_fails(self):
-        self.commit("signed\n\nSigned-off-by: Ada <ada@example.org>")
-        self.commit("unsigned")
-        self.commit("foreign\n\nSigned-off-by: Eve <eve@example.org>")
-        code, out = self.run_check()
-        self.assertEqual(code, 1)
-        self.assertIn("no Signed-off-by trailer", out)
-        self.assertIn("signed off by eve@example.org, not by the author", out)
-        self.assertIn("3 commits checked, 2 without", out)
-
-    def test_a_sign_off_outside_the_trailer_block_fails(self):
-        self.commit("quoted\n\nSigned-off-by: Ada <ada@example.org>\n\nA paragraph after it.")
-        code, out = self.run_check()
-        self.assertEqual(code, 1, out)
-        self.assertIn("no Signed-off-by trailer", out)
-
-    def test_a_sign_off_without_an_email_fails(self):
-        self.commit("bare\n\nSigned-off-by: Ada")
-        code, out = self.run_check()
-        self.assertEqual(code, 1, out)
-        self.assertIn("no Signed-off-by trailer of the form Name <email>", out)
-
-    def test_the_committer_sign_off_does_not_stand_for_the_author(self):
-        self.commit("applied\n\nSigned-off-by: Bob <bob@example.org>", committer=("Bob", "bob@example.org"))
-        code, out = self.run_check()
-        self.assertEqual(code, 1, out)
-        self.assertIn("signed off by bob@example.org, not by the author", out)
-
-    def test_bot_commits_count_unless_the_pull_request_is_the_bots(self):
-        bot = ("dependabot[bot]", "49699333+dependabot[bot]@users.noreply.github.com")
-        self.commit("bump\n\nSigned-off-by: dependabot[bot] <support@github.com>", *bot)
-        code, out = self.run_check()
-        self.assertEqual(code, 1, out)
-        code, out = self.run_check("--pr-author", "ada")
-        self.assertEqual(code, 1, out)
-        code, out = self.run_check("--pr-author", "dependabot[bot]")
-        self.assertEqual(code, 0, out)
-        self.assertIn("a bot account; not counted", out)
-
-    def test_a_bot_pull_request_does_not_exempt_other_authors(self):
-        self.commit("bump", "dependabot[bot]", "49699333+dependabot[bot]@users.noreply.github.com")
-        self.commit("pushed onto the bot's branch")
-        code, out = self.run_check("--pr-author", "dependabot[bot]")
-        self.assertEqual(code, 1, out)
-        self.assertIn("2 commits checked, 1 without", out)
-
-    def test_merges_and_bot_commits_are_not_counted(self):
-        self.git("checkout", "-q", "-b", "side")
-        self.commit("side\n\nSigned-off-by: Ada <ada@example.org>")
-        self.git("checkout", "-q", "main")
-        self.commit("main\n\nSigned-off-by: Ada <ada@example.org>")
-        env = dict(
-            os.environ,
-            GIT_AUTHOR_NAME="Ada",
-            GIT_AUTHOR_EMAIL="ada@example.org",
-            GIT_COMMITTER_NAME="Ada",
-            GIT_COMMITTER_EMAIL="ada@example.org",
-        )
-        self.git("merge", "-q", "--no-ff", "-m", "merge without sign-off", "side", env=env)
-        self.commit("bump", name="dependabot[bot]", email="49699333+dependabot[bot]@users.noreply.github.com")
-        code, out = self.run_check("--pr-author", "dependabot[bot]")
-        self.assertEqual(code, 0, out)
-        self.assertIn("a bot account; not counted", out)
-        self.assertIn("3 commits checked, 0 without", out)
-
 
 class CoverageTest(unittest.TestCase):
     REPORT = (

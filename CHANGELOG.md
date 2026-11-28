@@ -7,8 +7,8 @@
 
 No change to the contract; the runtime code hash stays `0xcb3d…1bd5`.
 
-- `tools/check_dco.py` reads sign-offs as Git trailers, requires one by each commit's author, and
-  exempts a bot's commits only in a pull request that GitHub says the bot opened.
+- The `DCO` check is GitHub's DCO app, as in `6529seize-frontend`. `tools/check_dco.py`, its tests
+  and its CI job are gone.
 - `deployments/sepolia-v1.0.0-beta.1.json`: the release record of the Sepolia Museum registry.
   [deployments.md](docs/deployments.md) separates what the chain shows from the operator's account
   of the deployment. The 6529.io preview has read this registry since 28 November 2026.
