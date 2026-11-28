@@ -51,7 +51,7 @@ python tools/check_natspec.py
 python tools/check_links.py
 python tools/check_rules.py
 python tools/check_snapshots.py
-python tools/check_writing.py --strict banned,emdash,exclaim,emoji,ids,process,glossary,opening,defensive-heading,mind-reading,self-reference,what-why
+python tools/check_writing.py --strict banned,emdash,exclaim,emoji,ids,process,glossary,opening,defensive-heading,mind-reading,self-reference,what-why,opening-caveat,slogan-opener,pointer-ending,disclaimer-pile,negative-close
 python -m unittest tools.test_tools
 python tools/check_slither.py
 ```
