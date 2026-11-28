@@ -22,6 +22,9 @@ No change to the contract; the runtime code hash stays `0xcb3d…1bd5`.
 - README.md opens with what the registry gives museums, collections and artists. No audit is
   planned; SECURITY.md gives the reasons, and `docs/security/audit-scope.md` is now
   [review-scope.md](docs/security/review-scope.md).
+- `tools/check_writing.py` has five strict structural rules: `opening-caveat`, `slogan-opener`,
+  `pointer-ending`, `disclaimer-pile` and `negative-close`. [WRITING.md](docs/WRITING.md#the-check)
+  describes each. An irregular past tense, such as "made", now counts as a verb in an opening.
 
 ## 1.0.0-beta.1 (2026-11-28)
 

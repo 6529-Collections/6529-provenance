@@ -335,6 +335,11 @@ of these; this table is for finding them in a draft.
 | Mechanism narration | "The script reads the salt, then it computes the address." | The step: "Set `PROVENANCE_SALT` to choose the address." |
 | Hollow all-clear | "Nothing to do." or "all green" beside something skipped or half done | Say it only when it is true; otherwise give the next step |
 | Specification dump | "Foundry 1.7.1, solc 0.8.37, cancun, 200 runs." as a sentence | A table the reader looks in, or a sentence with a verb |
+| Caveat opening | a first paragraph that spends itself on limits before it has made its claim | The claim first, the limits in their own section |
+| Slogan openers | "Nobody grants access." "The institution keeps the authority to curate." at the head of paragraph after paragraph | The fact the paragraph is about |
+| Pointer endings | paragraph after paragraph ending "SECURITY.md lists every limit." | The fact here, or one link where the reader needs it |
+| Disclaimer pile | "pre-audit", "not on mainnet", "a test preview" and "read SECURITY.md before you rely on it" in one paragraph | One status line |
+| Negative close | a section that ends on "has no X, makes no Y and cannot be Z" | What that gives the reader |
 
 ## Banned and flagged words
 
@@ -397,6 +402,11 @@ of them is a fault unless an opt-out comment gives the reason it is not.
 | `mind-reading` | "a reviewer is likely to", "you might wonder", "the obvious question" |
 | `self-reference` | "this page", "this document", "this section", "this guide", "on this page" |
 | `what-why` | "X says what ...; this page gives the reasons" |
+| `opening-caveat` | an opening paragraph that spends two or more sentences, a third of it or more, on limits: "cannot", "does not", "only while", "unless", "another matter" |
+| `slogan-opener` | two paragraphs in a row that open with a slogan of 7 words or fewer before the sentences that explain it: "Nobody grants access." |
+| `pointer-ending` | two or more paragraphs in one section that end by sending the reader to another page: "SECURITY.md lists every limit." A paragraph that is only the pointer does not count. |
+| `disclaimer-pile` | one paragraph with three kinds of disclaimer: audit, deployment, reliance ("do not rely", "not ready") and denial ("it is not the Museum's record") |
+| `negative-close` | a section or opening that ends on a paragraph made of negations, three or more: "has no", "makes no", "cannot be". Instructions such as "Do not post details" do not count. |
 | `opt-out` | an opt-out comment without a reason, or naming an unknown rule; it fails every strict run |
 
 The flagged rules print hits for a person to read; each hit needs a look and a reason to keep it.
