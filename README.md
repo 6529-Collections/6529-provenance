@@ -43,7 +43,8 @@ The 6529 Network Museum's catalog is the first record: 589 records on the Sepoli
 browser checks each record against the chain, and each image against its hash, before showing it.
 The verify script in
 [6529-provenance-app](https://github.com/6529-Collections/6529-provenance-app#check-the-live-release-yourself)
-checks the whole release, all 589 records and 702 files, from the chain and IPFS.
+checks a whole release, all 589 records and 702 files, from the chain and IPFS. Release 2 holds
+version 2 of every record, under profile V1.2.
 
 **Status:** release `v1.0.0-beta.1` runs on Sepolia only, while the community tests it. It has not
 been audited, and no audit is planned: it moves no money, each registry has one owner, and an owner

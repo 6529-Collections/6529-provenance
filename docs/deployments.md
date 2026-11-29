@@ -1,7 +1,8 @@
 # Deployments
 
 Release `v1.0.0-beta.1` runs on one Sepolia registry, which holds the 6529 Network Museum's
-publication catalog as records of the draft provenance profile. No registry runs on Ethereum
+publication catalog as records of the draft provenance profile. Release 1 holds it under profile
+V1.1, and release 2, version 2 of every record, under profile V1.2. No registry runs on Ethereum
 mainnet, and nothing here is audited.
 
 Demo: [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) is a Sepolia test
@@ -48,7 +49,7 @@ repository whose `src/` and snapshots are identical to the tag.
   the registry can take V1.2 records; `schemaCount` is now 18. Each schema's ID, digest,
   canonicalization and CID equals the toolkit's
   [`profile.json`](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/profile.json).
-  The registry declaration still names `PRV_PROFILE_V1.1`, the version of the records it holds.
+  Version 2 of the registry declaration, in release 2, names `PRV_PROFILE_V1.2`.
 - Release 1, sealed with 589 records: the registry declaration (`PRV_REGISTRY`), 146 entities, 233
   relations, 186 documents, 11 observations, 8 rights statements and 4 decisions. They are the
   Museum's catalog `6529NM-PUBCAT-92966f2` from Museum commit `92966f2`: its 402 JSON records and
@@ -66,11 +67,26 @@ repository whose `src/` and snapshots are identical to the tag.
   IPFS `cid`. A file up to 1 MiB is one raw block, whose CID its `sha256` gives directly. The four
   larger files, 2400 px WebP images of 1.3 MB to 2.2 MB, are chunked, which is why their CIDs need
   the index.
+- Release 2, sealed with 589 records: version 2 of every subject, under profile V1.2, from the same
+  Museum commit and the same file index. 485 versions restate version 1 unchanged in meaning
+  (revision `migration`). 5 are corrections: the declaration's name and profile version, the
+  spelling "Casey Reas" in an agent's label and two document titles, and an essay title that gains
+  its subtitle. 99 are updates:
+  - classifications from the Getty Art & Architecture Thesaurus (AAT) on 60 records (the works, the
+    token objects and media records), and AAT terms on 33 creator roles;
+  - Wikidata IDs on 12 artist and organization records, 6 of them with an ID from the Getty Union
+    List of Artist Names (ULAN) too;
+  - a licence URI on one rights record;
+  - the 24 texts of *Conflict at Its Edges* now name the accession they belong to.
 
-6529's IPFS service pins every CID the registry holds: the 589 record payloads, the manifest, the 18
-schema documents, the 3 canonicalization pages, the file index and its 702 files. Each was added
-through `https://api-ipfs.6529.io/api/v0/add` as raw blocks with a 1 MiB chunker, and each returned
-CID was checked against the one computed from the bytes.
+  Its manifest is `bafkreigf6ylp2egyomdgi5eaxbpj2mibo2s4u4zdhmu7fmnszgvyi2c3i4`, 169,902 bytes
+  (Keccak-256 `0xf6985cbd237dfc2a0f402a452303e314d3716b52e1bffb11fd29c03b0eefbbeb`). Its `rootCid`
+  is release 1's file index, unchanged.
+
+6529's IPFS service pins every CID the registry holds: the 1,178 record payloads of both releases,
+both manifests, the 18 schema documents, the 3 canonicalization pages, the file index and its 702
+files. Each was added through `https://api-ipfs.6529.io/api/v0/add` as raw blocks with a 1 MiB
+chunker, and each returned CID was checked against the one computed from the bytes.
 
 ### Transactions
 
@@ -96,22 +112,45 @@ CID was checked against the one computed from the bytes.
 | Safe: 9 V1.2 schemas, block 12,233,078 | `0x6ef864f3df70dc22d76b76abc61ff769f482347e61959edbaa16db182ffd7d2f` | 8,175,156 |
 
 The deployment and release 1 used 552,885,001 gas in all, in Sepolia blocks 12,229,904 to
-12,230,010; the total leaves out the later V1.2 registration. The V1.2 registration followed in block 12,233,078: nine `registerSchema` calls in one
-Safe transaction through MultiSendCallOnly, at Safe nonce 52. Two of the Safe's owners signed each
-Safe transaction and the deployer key submitted it. Before the
-owners signed, the registrations, the release and its 589 records were run through
+12,230,010; the total leaves out the later V1.2 registration. The V1.2 registration followed in
+block 12,233,078: nine `registerSchema` calls in one Safe transaction through MultiSendCallOnly, at
+Safe nonce 52. Two of the Safe's owners signed each Safe transaction and the deployer key submitted
+it. Before the owners signed, the registrations, the release and its 589 records were run through
 `eth_simulateV1` on Sepolia as calls from the Safe's address, by the operator's record.
+
+Release 2 followed on 29 November 2026, in 11 Safe transactions through MultiSendCallOnly:
+
+| Step | Transaction | Gas used |
+| --- | --- | ---: |
+| Safe: open release 2, records 1 to 57 | `0xb09515f1ed978b178aad75421f5793da3617873c4f5da3627ee3df236d938bdf` | 35,247,956 |
+| Safe: records 58 to 111 | `0xd4246cc0df804ced29ebd24c559b0892797fba4237e7e6a684a99af99768040a` | 35,568,262 |
+| Safe: records 112 to 160 | `0xfac3dc51e9c6517ff43eaac7e019c718b7d0e4070337bcedc1644d948e28f438` | 35,951,010 |
+| Safe: records 161 to 220 | `0x2b1a7a8dee06a4e86eedcb4a0958dc03a70a56b1830705dee123c86a01301f30` | 35,335,406 |
+| Safe: records 221 to 280 | `0x9bd7e84bc8188c3bec5404675e5ab36d81ee1c6d05c84f88c91ac74fbec8191d` | 35,335,418 |
+| Safe: records 281 to 340 | `0x7c749357044597afde5395179b08644119ced4e1afd6bd8a529d020b1cc35aac` | 35,335,262 |
+| Safe: records 341 to 400 | `0xb0283cfaf1c125b7e991a7dc3a59848fd98301555d8d790de54b6a069222e923` | 35,349,170 |
+| Safe: records 401 to 449 | `0xa56d6a71931f6e8373ffdfabf606593969f2a24e7b794d06402fa1b0c2afcce9` | 35,729,895 |
+| Safe: records 450 to 498 | `0x4f830c4c0b39ad9501930b8453ddff4a6390265f203e8ec652ac9814835382cd` | 35,837,484 |
+| Safe: records 499 to 552 | `0x5154db50d51f70719e82947849bab4112d4c4d72b6529a44d05019ef971fc615` | 35,567,902 |
+| Safe: records 553 to 589, seal release 2 | `0x3d0039fa2532ddd93ad28d2f723a0a53117fff70d9a166ddaa05687ade333f92` | 25,611,263 |
+
+Release 2 used 380,869,028 gas in all, in Sepolia blocks 12,234,267 to 12,234,291 (03:31:12 to
+03:36:12 UTC). Afterwards the registry held 2 releases and no open one, 1,178 sequences and 589
+subjects, each at version 2.
 
 ### How to check it
 
-For each record in the manifest, read `getVersion(subjectId, 1)`, fetch the payload by the
-version's CID, and recompute Keccak-256 and the raw CID of its RFC 8785 bytes
+For each record in a release's manifest, read the version it names with `getVersion`, fetch the
+payload by the version's CID, and recompute Keccak-256 and the raw CID of its RFC 8785 bytes
 ([integrators.md](integrators.md#verify-a-record)). Then check the payload with the profile's
 checker. On 28 November 2026 all 589 matched, together with the code hash and the counts: 3
 canonicalizations, 9 record types, 9 schemas, 589 subjects, 1 release, 589 sequences. Every payload
 also passed the profile checker under V1.1. The V1.2 registration raised the schema count to 18 and
-changed nothing else. The tooling that built the batches is not in this
-repository.
+changed nothing else. On 29 November 2026, at block 12,234,292, the toolkit's
+`RELEASE=2 node examples/verify-release.mjs --files` found release 2 sealed, and its manifest
+committed and reconciled with 589 matching rows. All 589 versions matched their digest, canonical
+form and CID, and all 702 files of the index matched. The tooling that built the batches is not in
+this repository.
 
 ## Earlier test registries
 
