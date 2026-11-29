@@ -20,8 +20,8 @@ registry's records as Linked Art, LIDO, PREMIS or IIIF.
 | [PREMIS](#premis) | An optional PREMIS 3 export, `toPremis`, from `@6529-collections/provenance-core/premis` ([premis.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/premis.md)) |
 | [IIIF](#iiif) | Optional Presentation 3.0 manifests and collections, `buildIiif`, from `@6529-collections/provenance-core/iiif` ([iiif.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/iiif.md)), whose output is checked against the official IIIF schema ([validation](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/iiif.md#validation)) |
 | JSON-LD | Optional contexts for V1.1 and V1.2 payloads, which read a payload as linked data without changing its bytes ([json-ld.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/json-ld.md)) |
-| [EDTF](#edtf) | The schemas check the form of every date against a subset of EDTF, and V1.2 adds seasons |
-| [BCP 47](#language-tags) | The schemas check the form of every language tag against a subset of BCP 47 |
+| [EDTF](#edtf) | The schemas check the form of every date against the profile's subset of EDTF, and V1.2 adds seasons ([core.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/core.md#the-edtf-forms-v12-accepts)) |
+| [BCP 47](#language-tags) | The schemas check the form of every language tag against the profile's subset of BCP 47 ([core.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/core.md#language-tags)) |
 | [Dublin Core](#dublin-core) | The JSON-LD context maps a document's title, language and format to Dublin Core terms ([json-ld.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/json-ld.md)) |
 
 ## Identifiers, dates and languages
@@ -204,9 +204,10 @@ A record can carry an artist's ULAN ID or a place's TGN ID in `body.identifiers`
 a reference, such as a `created_by` agent or an event's `where`. That helps readers find everything
 else filed under the same name. Under V1.2, an entity's `classified_as`, `materials` and
 `techniques` and an agent role's `role_classified_as` hold terms as URIs. The schema checks their
-form: it refuses a URI under `http://vocab.getty.edu/aat/` that is not followed by a number, and
-the same path under `https`. Other URIs pass, Getty's `/page/aat/` form included, and no term is
-looked up in the AAT. The optional
+form: it refuses a term under `http://vocab.getty.edu/aat/` or `https://vocab.getty.edu/aat/` that
+is not `http://vocab.getty.edu/aat/` and a number. Other URIs pass, Getty's `/page/aat/` form
+included, and no term is looked up in the AAT. The vocabulary checks report a malformed URI or a
+noncanonical Getty address ([core.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/core.md#vocabulary-terms)). The optional
 [vocabulary checks](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/vocabularies.md), `check.py --vocabulary POLICY`, measure a set of records
 against the institution's own policy: which entities must name an authority record, which works
 must name their token, and which roles and licences it uses.
@@ -410,7 +411,7 @@ The toolkit's optional [IIIF module](https://github.com/6529-Collections/6529-pr
 profile V1.1 and V1.2 records, and its output is checked against the official IIIF schema
 ([validation](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/iiif.md#validation)). It gives each image of the work itself a
 Canvas of its own, painted from its IPFS CID through a gateway, and writes no manifest for a record
-with no image to paint. The record's label, creators, identifiers and licence sit beside it, and a
+with no image to paint. The record's label, creators, identifiers and rights statements sit beside it, and a
 documentation image is linked in `seeAlso`, never painted. The images are whole files, and a static
 image URL is no IIIF Image API service at any compliance level, so a viewer scales the full image
 and cannot fetch tiles.
