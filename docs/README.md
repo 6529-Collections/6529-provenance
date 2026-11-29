@@ -11,6 +11,7 @@
 | Review the contract, its tests and its claims, in order | [REVIEWING.md](../REVIEWING.md) |
 | Change the code | [development.md](development.md), then [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | Report a vulnerability, or read the known limits | [SECURITY.md](../SECURITY.md) |
+| See what changed after each external review | [security/review-dispositions.md](security/review-dispositions.md) |
 | Write a page or a comment | [WRITING.md](WRITING.md) and the [glossary](glossary.md) |
 | Know what the design guarantees, the mechanism behind each guarantee, and how it compares with EAS | [design.md](design.md) |
 | Know how planned Ethereum changes affect the registry, and the rules for contracts built now | [ethereum-roadmap.md](ethereum-roadmap.md) |
@@ -32,6 +33,7 @@ Each fact has one owner page. Other pages link to it instead of repeating it.
 | Slither findings and their reasons | [security/slither-triage.md](security/slither-triage.md) |
 | Surviving mutants and their reasons | [security/mutation-triage.md](security/mutation-triage.md) |
 | What a security review covers | [security/review-scope.md](security/review-scope.md) |
+| External review findings and what changed for each | [security/review-dispositions.md](security/review-dispositions.md) |
 | Deployed registries, their addresses and transactions | [deployments.md](deployments.md) |
 | Test layers and coverage | [testing.md](testing.md) |
 | Compiler, EVM version and tool versions | [development.md](development.md#toolchain) |

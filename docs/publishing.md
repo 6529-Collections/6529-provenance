@@ -253,4 +253,5 @@ and the call reverts while a release is open. The owner can still delete and tra
 after a freeze. To continue in a new registry, deploy it first, then call
 `declareSuccessor(newRegistry)`. It records the new address and freezes this registry in one call.
 A registry already frozen can still name its successor once; the successor cannot change
-afterwards.
+afterwards. To move again after that, deploy the next registry and publish there, and tell readers
+its address through your own channels, such as your website, since the old registry cannot name it.

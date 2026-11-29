@@ -193,8 +193,10 @@ owner can still delete, transfer ownership and, if none is named yet, name a suc
 `successor()` other than zero is the registry the owner named to continue the institution's
 record, from `successorDeclaredAt()` on; it never changes. The registry checks only that the address
 holds code, so check the successor's owner and history before you follow it, and read both
-registries. `isPublisher` can still return true for a key after a freeze, because `setPublisher`
-no longer works. No key can publish once the registry is frozen.
+registries. The owner can still move the record to a later registry that the old one cannot
+name. To find it, read the successor's own `successor()` and the institution's announcements.
+`isPublisher` can still return true for a key after a freeze, because `setPublisher` no longer
+works. No key can publish once the registry is frozen.
 
 ## Read the whole registry from state
 
