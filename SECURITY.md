@@ -8,11 +8,12 @@ The contract has not been audited, and no audit is planned. What it is keeps the
 
 - It has no function that receives or moves ether or tokens. In the build of release
   `v1.0.0-beta.1`, none of its 51 functions is payable, it has no `receive` or `fallback`
-  function, and the runtime code has no `CALL`, `CALLCODE`, `DELEGATECALL` or `SELFDESTRUCT`. Two operations reach another address, both in
-  `registerSchema`. A `STATICCALL` to the SHA-256 precompile at `0x02` checks a stored schema
-  document hashed with SHA-256. A `CREATE` with a value of zero writes a stored schema document as
-  a data contract ([`SSTORE2.sol`](src/SSTORE2.sol)). Neither carries ether, so a flaw in the
-  registry cannot move value.
+  function, and the runtime code has no `CALL`, `CALLCODE`, `DELEGATECALL` or `SELFDESTRUCT`. Two
+  instructions reach another address, both run by `registerSchema`. A `STATICCALL` to the SHA-256
+  precompile at `0x02` checks a stored schema document hashed with SHA-256. A `CREATE` with a value
+  of zero, in [`SSTORE2.sol`](src/SSTORE2.sol), writes a stored schema document as data contracts.
+  It runs once per chunk of up to 24,575 bytes, so a longer document makes several. Neither
+  carries ether, so a flaw in the registry cannot move value.
 - Each registry has one owner and holds only that owner's record. A flaw is the same in every
   registry of this build, but no registry can reach another.
 - An owner who finds a flaw deploys a fixed registry and publishes the record there. The old

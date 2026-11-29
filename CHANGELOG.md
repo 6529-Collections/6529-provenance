@@ -40,7 +40,8 @@ No change to the contract; the runtime code hash stays `0xcb3d…1bd5`.
 - Docs, after the follow-up review of 29 November 2026
   ([review-dispositions.md](docs/security/review-dispositions.md)):
   - SECURITY.md names the runtime's one `STATICCALL`, to the SHA-256 precompile, and its one
-    zero-value `CREATE`, in `SSTORE2`, where it said the registry calls no other contract.
+    zero-value `CREATE`, in `SSTORE2`, run once per chunk of a stored schema document, where it
+    said the registry calls no other contract.
   - README.md says what stays on Ethereum and what needs the files to stay pinned. SECURITY.md,
     design.md, integrators.md and publishing.md say an owner can move after the one successor
     declaration is used, and that readers then need another way to find the new registry.
