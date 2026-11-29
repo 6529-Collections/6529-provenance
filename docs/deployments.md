@@ -72,9 +72,10 @@ repository whose `src/` and snapshots are identical to the tag.
   (revision `migration`). 5 are corrections: the declaration's name and profile version, the
   spelling "Casey Reas" in an agent's label and two document titles, and an essay title that gains
   its subtitle. 99 are updates:
-  - Getty AAT classifications on 60 records (the works, the token objects and media records), and
-    AAT terms on 33 creator roles;
-  - Wikidata IDs on 12 artist and organization records, 6 of them with a Getty ULAN ID too;
+  - classifications from the Getty Art & Architecture Thesaurus (AAT) on 60 records (the works, the
+    token objects and media records), and AAT terms on 33 creator roles;
+  - Wikidata IDs on 12 artist and organization records, 6 of them with an ID from the Getty Union
+    List of Artist Names (ULAN) too;
   - a licence URI on one rights record;
   - the 24 texts of *Conflict at Its Edges* now name the accession they belong to.
 
@@ -83,9 +84,9 @@ repository whose `src/` and snapshots are identical to the tag.
   is release 1's file index, unchanged.
 
 6529's IPFS service pins every CID the registry holds: the 1,178 record payloads of both releases,
-both manifests, the 18 schema documents, the 3 canonicalization pages, the file index and its 702 files. Each was added
-through `https://api-ipfs.6529.io/api/v0/add` as raw blocks with a 1 MiB chunker, and each returned
-CID was checked against the one computed from the bytes.
+both manifests, the 18 schema documents, the 3 canonicalization pages, the file index and its 702
+files. Each was added through `https://api-ipfs.6529.io/api/v0/add` as raw blocks with a 1 MiB
+chunker, and each returned CID was checked against the one computed from the bytes.
 
 ### Transactions
 
@@ -111,10 +112,10 @@ CID was checked against the one computed from the bytes.
 | Safe: 9 V1.2 schemas, block 12,233,078 | `0x6ef864f3df70dc22d76b76abc61ff769f482347e61959edbaa16db182ffd7d2f` | 8,175,156 |
 
 The deployment and release 1 used 552,885,001 gas in all, in Sepolia blocks 12,229,904 to
-12,230,010; the total leaves out the later V1.2 registration. The V1.2 registration followed in block 12,233,078: nine `registerSchema` calls in one
-Safe transaction through MultiSendCallOnly, at Safe nonce 52. Two of the Safe's owners signed each
-Safe transaction and the deployer key submitted it. Before the
-owners signed, the registrations, the release and its 589 records were run through
+12,230,010; the total leaves out the later V1.2 registration. The V1.2 registration followed in
+block 12,233,078: nine `registerSchema` calls in one Safe transaction through MultiSendCallOnly, at
+Safe nonce 52. Two of the Safe's owners signed each Safe transaction and the deployer key submitted
+it. Before the owners signed, the registrations, the release and its 589 records were run through
 `eth_simulateV1` on Sepolia as calls from the Safe's address, by the operator's record.
 
 Release 2 followed on 29 November 2026, in 11 Safe transactions through MultiSendCallOnly:

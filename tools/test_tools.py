@@ -969,7 +969,8 @@ class ReleaseRecordTest(unittest.TestCase):
                     self.assertEqual(sum(s["records"] for s in later), r["release2"]["records"])
                     later_blocks = [s["block"] for s in later]
                     self.assertEqual(later_blocks, sorted(later_blocks))
-                    self.assertGreater(later_blocks[0], blocks[-1])
+                    earlier = blocks + [g["block"] for g in r.get("profileRegistrations", [])]
+                    self.assertGreater(later_blocks[0], max(earlier))
 
 
 if __name__ == "__main__":
