@@ -183,5 +183,106 @@
       },
       "schemaCountAfter": 18
     }
-  ]
+  ],
+  "release2": {
+    "profile": "PRV_PROFILE_V1.2 (draft)",
+    "records": 589,
+    "content": "Version 2 of every subject: 485 migrations, 99 updates, 5 corrections",
+    "manifestCid": "bafkreigf6ylp2egyomdgi5eaxbpj2mibo2s4u4zdhmu7fmnszgvyi2c3i4",
+    "manifestDigest": "0xf6985cbd237dfc2a0f402a452303e314d3716b52e1bffb11fd29c03b0eefbbeb",
+    "manifestBytes": 169902,
+    "rootCid": "bafkreigocjegxscyuusqjsk53nfo6ae4ngiwucukgvhg2dnaiabe2pj2rm",
+    "sourceCommit": "92966f2836ebf2af06edfe0fe2cff25041307c92",
+    "time": [
+      "2026-11-29T03:31:12Z",
+      "2026-11-29T03:36:12Z"
+    ],
+    "signing": "Two of the Safe's three owners signed each Safe transaction (MultiSendCallOnly batches); the deployer key submitted each one.",
+    "steps": [
+      {
+        "step": "records 1 to 57, open release 2",
+        "transaction": "0xb09515f1ed978b178aad75421f5793da3617873c4f5da3627ee3df236d938bdf",
+        "block": 12234267,
+        "gasUsed": 35247956,
+        "records": 57
+      },
+      {
+        "step": "records 58 to 111",
+        "transaction": "0xd4246cc0df804ced29ebd24c559b0892797fba4237e7e6a684a99af99768040a",
+        "block": 12234273,
+        "gasUsed": 35568262,
+        "records": 54
+      },
+      {
+        "step": "records 112 to 160",
+        "transaction": "0xfac3dc51e9c6517ff43eaac7e019c718b7d0e4070337bcedc1644d948e28f438",
+        "block": 12234275,
+        "gasUsed": 35951010,
+        "records": 49
+      },
+      {
+        "step": "records 161 to 220",
+        "transaction": "0x2b1a7a8dee06a4e86eedcb4a0958dc03a70a56b1830705dee123c86a01301f30",
+        "block": 12234277,
+        "gasUsed": 35335406,
+        "records": 60
+      },
+      {
+        "step": "records 221 to 280",
+        "transaction": "0x9bd7e84bc8188c3bec5404675e5ab36d81ee1c6d05c84f88c91ac74fbec8191d",
+        "block": 12234279,
+        "gasUsed": 35335418,
+        "records": 60
+      },
+      {
+        "step": "records 281 to 340",
+        "transaction": "0x7c749357044597afde5395179b08644119ced4e1afd6bd8a529d020b1cc35aac",
+        "block": 12234281,
+        "gasUsed": 35335262,
+        "records": 60
+      },
+      {
+        "step": "records 341 to 400",
+        "transaction": "0xb0283cfaf1c125b7e991a7dc3a59848fd98301555d8d790de54b6a069222e923",
+        "block": 12234283,
+        "gasUsed": 35349170,
+        "records": 60
+      },
+      {
+        "step": "records 401 to 449",
+        "transaction": "0xa56d6a71931f6e8373ffdfabf606593969f2a24e7b794d06402fa1b0c2afcce9",
+        "block": 12234285,
+        "gasUsed": 35729895,
+        "records": 49
+      },
+      {
+        "step": "records 450 to 498",
+        "transaction": "0x4f830c4c0b39ad9501930b8453ddff4a6390265f203e8ec652ac9814835382cd",
+        "block": 12234287,
+        "gasUsed": 35837484,
+        "records": 49
+      },
+      {
+        "step": "records 499 to 552",
+        "transaction": "0x5154db50d51f70719e82947849bab4112d4c4d72b6529a44d05019ef971fc615",
+        "block": 12234289,
+        "gasUsed": 35567902,
+        "records": 54
+      },
+      {
+        "step": "records 553 to 589, seal release 2",
+        "transaction": "0x3d0039fa2532ddd93ad28d2f723a0a53117fff70d9a166ddaa05687ade333f92",
+        "block": 12234291,
+        "gasUsed": 25611263,
+        "records": 37
+      }
+    ],
+    "gasUsedTotal": 380869028,
+    "after": {
+      "releaseCount": 2,
+      "openRelease": 0,
+      "sequenceCount": 1178,
+      "subjectCount": 589
+    }
+  }
 }

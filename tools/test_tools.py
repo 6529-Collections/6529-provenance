@@ -963,6 +963,13 @@ class ReleaseRecordTest(unittest.TestCase):
                 self.assertEqual(len({s["transaction"] for s in steps}), len(steps))
                 self.assertEqual(r["deployment"]["approvals"]["PROVENANCE_EXPECTED_RUNTIME_HASH"], r["contract"]["runtimeCodeHash"])
                 self.assertEqual(r["deployment"]["approvals"]["PROVENANCE_EXPECTED_ADDRESS"], r["registry"])
+                if "release2" in r:
+                    later = r["release2"]["steps"]
+                    self.assertEqual(sum(s["gasUsed"] for s in later), r["release2"]["gasUsedTotal"])
+                    self.assertEqual(sum(s["records"] for s in later), r["release2"]["records"])
+                    later_blocks = [s["block"] for s in later]
+                    self.assertEqual(later_blocks, sorted(later_blocks))
+                    self.assertGreater(later_blocks[0], blocks[-1])
 
 
 if __name__ == "__main__":

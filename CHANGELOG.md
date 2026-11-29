@@ -34,6 +34,10 @@ No change to the contract; the runtime code hash stays `0xcb3d…1bd5`.
   draft V1.2's nine schemas on the Sepolia Museum registry, in transaction
   `0x6ef864f3df70dc22d76b76abc61ff769f482347e61959edbaa16db182ffd7d2f`.
 
+- [deployments.md](docs/deployments.md) and the release record list release 2 of the Museum's
+  catalog: version 2 of all 589 records under profile V1.2, in 11 Safe transactions on 29 November
+  2026.
+
 ## 1.0.0-beta.1 (2026-11-28)
 
 The first public release, for testing by the 6529 community on Sepolia. Runtime code hash
