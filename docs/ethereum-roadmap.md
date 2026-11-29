@@ -287,7 +287,7 @@ without an upgrade. 6529's contracts follow them. Each row says how `ProvenanceR
 | 9. Authorize by `msg.sender`; where a signature is needed, accept ERC-1271 | Accounts are to move off ECDSA through frame transactions (EIP-8141) | `msg.sender` only; no signature checks |
 | 10. Give authority to accounts that can rotate keys, with two-step transfer that works after a freeze | A broken key cannot be rotated otherwise | Owner normally a Safe; two-step transfer after a freeze (AUT-2) |
 | 11. Take time from `block.timestamp`, in seconds, in at least 40 bits | `uint32` seconds end in 2106; slot length can change | `uint40` timestamps; order comes from `sequence` |
-| 12. Make as few external calls as you can, and do not depend on the 63/64 rule | EIP-8037 lets a child call draw on the whole reservoir | Calls no other contract |
+| 12. Make as few external calls as you can, and do not depend on the 63/64 rule | EIP-8037 lets a child call draw on the whole reservoir | One `STATICCALL`, to the SHA-256 precompile, whose failure reverts the registration, and one `CREATE`, run once per 24,575-byte chunk of a stored schema document (row 3). No other contract is called |
 | 13. Use plain legacy EVM, pinned to an EVM version every target chain runs | EOF is stagnant; `SELFDESTRUCT` is deprecated | `cancun`, no `SELFDESTRUCT` ([development.md](development.md#toolchain)) |
 | 14. Check the factory before a deterministic deployment | Presigned factory installs fail under EIP-8037 | The deploy script checks the deployer's code hash and stops with `DeployerCodeMismatch` |
 | 15. Leave a way forward | Without a proxy, a bug stays | Freeze and successor ([design.md](design.md#freeze-and-successor)) |

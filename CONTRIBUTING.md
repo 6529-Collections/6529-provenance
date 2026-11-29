@@ -32,15 +32,22 @@ git commit -s -m "docs: fix a broken link in gas.md"
 
 Git adds a `Signed-off-by:` line with the `user.name` and `user.email` you configured. Check them
 first with `git config --get user.name` and `git config --get user.email`. Never sign off for
-another person. Each commit needs the sign-off of its author. A patch you apply for someone else
-keeps their sign-off, and yours goes below it.
+another person.
 
-GitHub's [DCO app](https://github.com/apps/dco) checks every pull request and reports the
-`DCO` check. It fails a pull request with a commit that lacks a sign-off from its author. The
-sign-off goes in the trailers at the end of the message, where `git commit -s` puts it.
+The project's rule is that every commit carries a `Signed-off-by:` trailer with its author's name
+and email, at the end of the message, where `git commit -s` puts it. A patch you apply for someone
+else keeps their sign-off, and yours goes below it.
 
-To add a missing sign-off to the commits on your branch, run `git rebase --signoff main` and
-force-push your branch.
+GitHub's [DCO app](https://github.com/apps/dco) reports the required `DCO` check on every pull
+request, and checks less than the rule. Its
+[published source](https://github.com/dcoapp/app/blob/1f76e915889f250f194c72e896957aaf4ab066f7/lib/dco.js)
+skips merge commits and commits by GitHub bot accounts. It accepts a sign-off that matches the
+commit's committer as well as its author, and finds a `Signed-off-by:` line anywhere in the
+message. A commit that passes the app and breaks the rule still gets fixed.
+
+To add a missing sign-off to your own commits on your branch, run `git rebase --signoff main` and
+force-push your branch. The rebase signs off as you, so it cannot fix another author's commit: ask
+that author to sign it off.
 
 ## How a change is merged
 
@@ -49,13 +56,18 @@ force-push your branch.
 - `main` has two rule sets. The first, `main: required checks, no bypass`, requires the CI checks
   and the DCO app's check to pass on a branch that is up to date with `main`. It has no bypass,
   so nobody can merge before every check passes, maintainers and administrators included.
-- The second, `main: maintainer review and merge`, needs one approval from a member of the
-  `6529provenance-maintainers` team and every review conversation resolved. A push after the
-  approval needs a new one. Only maintainers merge, with a squash merge.
+- The second, `main: maintainer review and merge`, asks for one approval from a member of the
+  `6529provenance-maintainers` team, every review conversation resolved, and a new approval after
+  a later push. It lets only maintainers update `main`, with a squash merge.
+- The maintainers team can bypass the second rule set when it merges a pull request. The bypass
+  covers the whole rule set: the approval, the resolved conversations, the new approval after a
+  push and the limit on who updates `main`. Only the team can update `main`, so every merge goes
+  through the bypass and shows as one in the rule history, reviewed or not. The first rule set
+  still applies to every merge.
 - GitHub does not let the author of a pull request approve it, and the team has one active
-  reviewer today. So the maintainers team can bypass the second rule set when it merges a pull
-  request, and each such merge shows as a bypass in the rule history. The bypass skips the
-  review, never the checks. Pull requests from anyone else need a maintainer's approval.
+  reviewer today, so maintainers merge their own pull requests through the bypass. Every update of
+  `main` in the rule history up to 29 November 2026 used it. A maintainer reviews a pull request
+  from anyone else before merging it.
 - For a question about a change, open an issue or comment on the pull request; the maintainers
   read both.
 - Release tags (`v*`) are created by maintainers and never moved or deleted. A registry deployed

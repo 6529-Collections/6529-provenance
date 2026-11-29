@@ -406,7 +406,7 @@ of them is a fault unless an opt-out comment gives the reason it is not.
 | `slogan-opener` | two paragraphs in a row that open with a slogan of 7 words or fewer before the sentences that explain it: "Nobody grants access." |
 | `pointer-ending` | two or more paragraphs in one section that end by sending the reader to another page: "SECURITY.md lists every limit." A paragraph that is only the pointer does not count. |
 | `disclaimer-pile` | one paragraph with three kinds of disclaimer: audit, deployment, reliance ("do not rely", "not ready") and denial ("it is not the Museum's record") |
-| `negative-close` | a section or opening that ends on a paragraph made of negations, three or more: "has no", "makes no", "cannot be". Instructions such as "Do not post details" do not count. |
+| `negative-close` | a section or opening that ends on a paragraph made of three or more negations: "has no", "cannot be", "lacks". Instructions do not count, and a paragraph that ends on a step ("To fix it, run ...") passes. |
 | `opt-out` | an opt-out comment without a reason, or naming an unknown rule; it fails every strict run |
 
 The flagged rules print hits for a person to read; each hit needs a look and a reason to keep it.
@@ -443,6 +443,12 @@ opt-out comment is malformed. It reads Markdown only, so read NatSpec, comments,
 script output and commit messages against the rules yourself. It does not check tone, bold
 lead-ins, whether a comparison argues, or whether a command works; the checklist below covers
 those.
+
+The check is a heuristic aid. Its structural rules match the phrasings in the tables above and a
+few close variants, so the same fault in other words passes: a slogan of nine words, or a
+disclaimer or pointer phrased another way. A page with no hits can still break a rule. A reader's
+pass against the rules and the [checklist](#reviewer-checklist) decides whether a page is right,
+and the check points at places to look.
 
 ## Reviewer checklist
 

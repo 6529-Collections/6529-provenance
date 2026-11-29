@@ -7,7 +7,12 @@ mainnet, and nothing here is audited.
 
 Demo: [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) is a Sepolia test
 preview that has read this registry since 28 November 2026. The browser checks each of the 589
-records against the chain, and each image against the release's file index, before showing it.
+records against the chain, and each image against the release's file index, before showing it. The
+page is an independent reader of the same registry. On 29 November 2026 its `version` meta tag
+named
+[`6529seize-frontend` commit `d91c0af`](https://github.com/6529-Collections/6529seize-frontend/tree/d91c0af4634c14f5237e2fc124a4609b6c11ff53/lib/museum/onchain),
+which has a registry reader and verifier of its own and no dependency on the toolkit,
+`@6529-collections/provenance-core`.
 
 The content the registry points to is pinned on one service, 6529's IPFS node. The registry's
 hashes check a copy found anywhere else, but no copy is held outside 6529 yet, so the content stays
@@ -68,12 +73,15 @@ repository whose `src/` and snapshots are identical to the tag.
   larger files, 2400 px WebP images of 1.3 MB to 2.2 MB, are chunked, which is why their CIDs need
   the index.
 - Release 2, sealed with 589 records: version 2 of every subject, under profile V1.2, from the same
-  Museum commit and the same file index. 485 versions restate version 1 unchanged in meaning
-  (revision `migration`). 5 are corrections: the declaration's name and profile version, the
+  Museum commit and the same file index. Every version 2 names profile V1.2 and has a new
+  `revision` reason and summary. 485 versions restate version 1 unchanged in meaning (revision
+  `migration`) and keep its `effective_at`. The other 104 take `effective_at`
+  2026-11-29T00:00:00Z. 5 of them are corrections: the declaration's name and profile version, the
   spelling "Casey Reas" in an agent's label and two document titles, and an essay title that gains
-  its subtitle. 99 are updates:
+  its subtitle. Each pins the version it corrects in `revision.corrects`, by registry, subject,
+  version and digest. 99 are updates:
   - classifications from the Getty Art & Architecture Thesaurus (AAT) on 60 records (the works, the
-    token objects and media records), and AAT terms on 33 creator roles;
+    token objects and media records), 68 terms in all, and 54 AAT terms on 33 creator roles;
   - Wikidata IDs on 12 artist and organization records, 6 of them with an ID from the Getty Union
     List of Artist Names (ULAN) too;
   - a licence URI on one rights record;
@@ -81,7 +89,10 @@ repository whose `src/` and snapshots are identical to the tag.
 
   Its manifest is `bafkreigf6ylp2egyomdgi5eaxbpj2mibo2s4u4zdhmu7fmnszgvyi2c3i4`, 169,902 bytes
   (Keccak-256 `0xf6985cbd237dfc2a0f402a452303e314d3716b52e1bffb11fd29c03b0eefbbeb`). Its `rootCid`
-  is release 1's file index, unchanged.
+  is release 1's file index, unchanged: both release headers name
+  `bafkreigocjegxscyuusqjsk53nfo6ae4ngiwucukgvhg2dnaiabe2pj2rm`, read from the registry at block
+  12,237,377. The two releases share the same 702 files, 24,579,245 bytes, so a count across both
+  counts each file once.
 
 6529's IPFS service pins every CID the registry holds: the 1,178 record payloads of both releases,
 both manifests, the 18 schema documents, the 3 canonicalization pages, the file index and its 702

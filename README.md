@@ -5,7 +5,10 @@ anyone can see them. What gives a work its meaning has no such home: why a museu
 what its curators wrote about it, where it sits in the artist's body of work and where it has been
 shown. That knowledge lives on websites, in catalogs and on platform profiles, and those disappear.
 6529 Provenance puts it on Ethereum, beside the art, the way most NFTs keep the work itself, with
-hashes and history on-chain and files on IPFS or Arweave. The record lasts as long as the art does.
+hashes and history on-chain and files on IPFS or Arweave. Each statement's hash, its date and the
+account that published it stay on Ethereum beside the token, with every later correction and
+deletion. The files stay readable while IPFS or Arweave keeps a copy, and the hashes check any copy
+found later.
 
 A museum, a collection or an artist deploys a registry of its own. A museum keeps its accessions,
 wall texts and decisions there. An artist keeps a catalogue raisonné, and a collector keeps the
@@ -19,7 +22,7 @@ correction is kept beside the statement it replaces, so a reader sees what chang
 
 The owner decides what the record says. Only the owner account, normally a Safe for an
 institution, and the publisher keys it authorizes can write. The contract has no function that takes or
-sends money, calls no other contract and cannot be upgraded, so the rules a reader checks today are the rules it runs.
+sends money and cannot be upgraded, so the rules a reader checks today are the rules it runs.
 
 ## Museum standards
 
@@ -39,8 +42,9 @@ them using [CIDOC CRM](https://cidoc-crm.org/) or [Linked Art](https://linked.ar
 ## See it
 
 The 6529 Network Museum's catalog is the first record: 589 records on the Sepolia test network.
-[6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) shows it, and your
-browser checks each record against the chain, and each image against its hash, before showing it.
+[6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) shows it with a reader of
+its own, and your browser checks each record against the chain, and each image against its hash,
+before showing it.
 The verify script in
 [6529-provenance-app](https://github.com/6529-Collections/6529-provenance-app#check-the-live-release-yourself)
 checks a whole release, all 589 records and 702 files, from the chain and IPFS. Release 2 holds
@@ -57,8 +61,8 @@ transactions are in [deployments.md](docs/deployments.md).
 - Files on IPFS stay available while someone keeps a copy, and files on Arweave while the Arweave
   network serves them. Their hashes stay on Ethereum either way, so a copy found later can still be
   checked.
-- A deletion clears a version's file locations. Its hash, its date, and the deletion with the hash
-  of its stated reason stay on the record.
+- A deletion clears a version's file locations and its label. Its hash, its date, and the deletion
+  with the hash of its stated reason stay on the record.
 - A match shows that the bytes are the ones published to the registry. It does not show that what
   they say is true.
 

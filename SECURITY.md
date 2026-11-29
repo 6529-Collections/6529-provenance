@@ -6,13 +6,20 @@ a reader can check content against its hash.
 
 The contract has not been audited, and no audit is planned. What it is keeps the risk small:
 
-- It has no function that receives or moves ether or tokens, and it calls no other contract, so a
-  flaw in it cannot move value.
+- It has no function that receives or moves ether or tokens. In the build of release
+  `v1.0.0-beta.1`, none of its 51 functions is payable, it has no `receive` or `fallback`
+  function, and the runtime code has no `CALL`, `CALLCODE`, `DELEGATECALL` or `SELFDESTRUCT`. Two
+  instructions reach another address, both run by `registerSchema`. A `STATICCALL` to the SHA-256
+  precompile at `0x02` checks a stored schema document hashed with SHA-256. A `CREATE` with a value
+  of zero, in [`SSTORE2.sol`](src/SSTORE2.sol), writes a stored schema document as data contracts.
+  It runs once per chunk of up to 24,575 bytes, so a longer document makes several. Neither
+  carries ether, so a flaw in the registry cannot move value.
 - Each registry has one owner and holds only that owner's record. A flaw is the same in every
   registry of this build, but no registry can reach another.
-- An owner who finds a flaw deploys a fixed registry and publishes the record there. While no
-  successor has been declared, the owner names the new registry with `declareSuccessor`. The old
-  registry's history stays readable either way.
+- An owner who finds a flaw deploys a fixed registry and publishes the record there. The old
+  registry can name the new one once, with `declareSuccessor`. An owner who has used that one
+  declaration can still move, and readers then find the new registry through another source, such
+  as the institution's website. The old registry's history stays readable either way.
 
 A flaw can still let someone write to, block or misreport a registry they do not own, until its
 owner moves to a successor. Against that stand the tests, the symbolic proofs, the mutation
@@ -127,7 +134,9 @@ In scope: Solidity under `src/`, the deployment script under `script/`, and the 
 - A successor is the owner's word, and it is written once. `declareSuccessor` checks only that
   the address holds code and is not the registry itself. It does not check that the successor is
   a registry, who owns it, or that it continues the same record. Check the successor's owner and
-  history before following it.
+  history before following it. Once the successor is written, the owner can still move the record
+  to a later registry, which this one cannot name. A reader learns of that registry from another
+  source, such as the institution's website.
 - The contract has not been audited, and nothing runs on mainnet. The only deployments are the
   Sepolia test registries. [docs/testing.md](docs/testing.md#what-is-not-tested) lists what the
   tests do not cover.

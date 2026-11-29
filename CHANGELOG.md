@@ -37,6 +37,23 @@ No change to the contract; the runtime code hash stays `0xcb3d…1bd5`.
 - [deployments.md](docs/deployments.md) and the release record list release 2 of the Museum's
   catalog: version 2 of all 589 records under profile V1.2, in 11 Safe transactions on 29 November
   2026.
+- Docs, after the follow-up review of 29 November 2026
+  ([review-dispositions.md](docs/security/review-dispositions.md)):
+  - SECURITY.md names the runtime's one `STATICCALL`, to the SHA-256 precompile, and its one
+    zero-value `CREATE`, in `SSTORE2`, run once per chunk of a stored schema document, where it
+    said the registry calls no other contract.
+  - README.md says what stays on Ethereum and what needs the files to stay pinned. SECURITY.md,
+    design.md, integrators.md and publishing.md say an owner can move after the one successor
+    declaration is used, and that readers then need another way to find the new registry.
+  - docs/museum-standards.md, regenerated from the toolkit's copy, corrects its Linked Art,
+    Getty, Wikidata, LIDO, Spectrum, PREMIS, IIIF, identifier, EDTF and language-tag statements.
+  - CONTRIBUTING.md separates the sign-off rule from what the DCO app checks, and gives the full
+    reach of the review bypass.
+  - deployments.md lists every change release 2 made and that both releases share one file index,
+    and describes the 6529.io page as an independent reader of the registry.
+- `tools/check_writing.py`: `negative-close` passes a paragraph that ends on a step to take, and
+  the structural rules catch a few more phrasings. WRITING.md records that the check is a heuristic
+  aid.
 
 ## 1.0.0-beta.1 (2026-11-28)
 

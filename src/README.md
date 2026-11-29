@@ -9,7 +9,7 @@ library that stores schema documents as contract code. Rule IDs below, such as `
 | File | What it is |
 | --- | --- |
 | [`IProvenanceRegistry.sol`](IProvenanceRegistry.sol) | Types, events, errors and the external functions, with NatSpec for each. Integrators build against this file. |
-| [`ProvenanceRegistry.sol`](ProvenanceRegistry.sol) | The registry. No payable function, no call to another contract, no upgrade path. |
+| [`ProvenanceRegistry.sol`](ProvenanceRegistry.sol) | The registry. No payable function and no upgrade path. Its only call is a `STATICCALL` to the SHA-256 precompile. Its one `CREATE`, in `SSTORE2`, carries no value and runs once per 24,575-byte chunk of a stored schema document. |
 | [`IERC165.sol`](IERC165.sol) | The ERC-165 interface, `supportsInterface`. Declares `^0.8.4`, as `IProvenanceRegistry.sol` does, so other projects can import both. |
 | [`SSTORE2.sol`](SSTORE2.sol) | Stores bytes as the code of a data contract and reads them back; used for schema documents (REG-5). |
 

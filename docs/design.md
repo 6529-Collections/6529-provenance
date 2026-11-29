@@ -114,7 +114,9 @@ still name its successor, once, so an institution that stops publishing and move
 can point readers on. It reverts while a release is open, as `freeze` does, so no release is left
 half published (AUT-5). The successor cannot change once declared. The contract checks only that
 the successor has code. [SECURITY.md](../SECURITY.md#known-limits) states that the pointer is
-the owner's word.
+the owner's word. An owner who has declared a successor can still deploy another registry and
+publish there. The old registry cannot point to that one, so readers find it through the
+institution's own channels.
 
 ## A bounded search for the current version
 
