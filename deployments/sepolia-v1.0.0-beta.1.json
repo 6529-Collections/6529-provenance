@@ -284,5 +284,547 @@
       "sequenceCount": 1178,
       "subjectCount": 589
     }
+  },
+  "release3": {
+    "profile": "PRV_PROFILE_V1.2 (draft)",
+    "records": 3321,
+    "content": "2,858 new subjects at version 1, and version 3 of 463 earlier subjects; no payload names a GitHub address",
+    "manifestCid": "bafkreieqwcqxzldu4vwtjs5yfkykeg6nsukkhzyvrquu5yzdurxf7q7izq",
+    "manifestDigest": "0x6cd817686b4fb011c7867bf899c009ffc9ad8b7d7c88a4934b72e9bb5ce6ef8a",
+    "manifestBytes": 1002155,
+    "rootCid": "bafybeictzs67azbnam56bjchnexwx5wjnjaz3rkwuzmukfxmzg7qiyfoea",
+    "sourceCommit": "c954f26e4015331a6f4ed6c9f490617f7cf3d8c3",
+    "time": [
+      "2026-11-29T23:08:24Z",
+      "2026-11-29T23:52:48Z"
+    ],
+    "signing": "Two of the Safe's three owners signed each Safe transaction (MultiSendCallOnly batches); the deployer key submitted each one.",
+    "steps": [
+      {
+        "step": "records 1 to 54, open release 3",
+        "transaction": "0x76f3e326502d632e80d34970a782d4a6229f2048db75b28fa6b510a69cb99eda",
+        "block": 12239777,
+        "gasUsed": 35296717,
+        "records": 54
+      },
+      {
+        "step": "records 55 to 99",
+        "transaction": "0xc21d37101b58a8cb195b31b067698856d7132f433d3033c932ef7896b4747e4b",
+        "block": 12239780,
+        "gasUsed": 35801898,
+        "records": 45
+      },
+      {
+        "step": "records 100 to 143",
+        "transaction": "0x6924767aa6352b58095d283df1249f47e9bce482691b23657450216fa2b8b1b1",
+        "block": 12239784,
+        "gasUsed": 35251026,
+        "records": 44
+      },
+      {
+        "step": "records 144 to 185",
+        "transaction": "0x0db048b3a70779026f7229b2b22c63bd925008c79865d6a764abcf880a4777fb",
+        "block": 12239787,
+        "gasUsed": 35865618,
+        "records": 42
+      },
+      {
+        "step": "records 186 to 223",
+        "transaction": "0x3650c168b04dc1ba4a56b08735992ddb6636d47be76fd8debcb8a6a0d7fbac7f",
+        "block": 12239790,
+        "gasUsed": 35551957,
+        "records": 38
+      },
+      {
+        "step": "records 224 to 262",
+        "transaction": "0xc6f6a508981fe49a49381aa862ce6ff9114b4d26b04088f89ed5f47fbf5123bf",
+        "block": 12239793,
+        "gasUsed": 35903094,
+        "records": 39
+      },
+      {
+        "step": "records 263 to 302",
+        "transaction": "0x48ca20fcb7589974c2de19df76fce19237fb20d9516916b195e95e213dd37015",
+        "block": 12239798,
+        "gasUsed": 35374257,
+        "records": 40
+      },
+      {
+        "step": "records 303 to 342",
+        "transaction": "0x88e5f8e0ac8e034387410b73b838405674ab1eb7d914c7b7565f5457825c60d5",
+        "block": 12239817,
+        "gasUsed": 35483794,
+        "records": 40
+      },
+      {
+        "step": "records 343 to 388",
+        "transaction": "0x4ffa6160cc9f9f35301ba5b4ac0b1ef73ca88e938695334ae399d7ae8649cb89",
+        "block": 12239820,
+        "gasUsed": 35846469,
+        "records": 46
+      },
+      {
+        "step": "records 389 to 432",
+        "transaction": "0x9226ecfc88074e2ca9c90a4fb12c29071f5635d503f3c6fecbe8cfb44632bd68",
+        "block": 12239823,
+        "gasUsed": 35229879,
+        "records": 44
+      },
+      {
+        "step": "records 433 to 482",
+        "transaction": "0x501552ec397daf1d5533e5b2815b048472a1a562d8d77c4056273de7899c13be",
+        "block": 12239827,
+        "gasUsed": 35722927,
+        "records": 50
+      },
+      {
+        "step": "records 483 to 525",
+        "transaction": "0xc1b54f20e9926c9427e8c32160303ada8ad54e2c5771852700d55b4cc5e31bc6",
+        "block": 12239831,
+        "gasUsed": 35542266,
+        "records": 43
+      },
+      {
+        "step": "records 526 to 570",
+        "transaction": "0x647f4f3ea9763dc6a7b5503c2e72fd739754aede77d649ed63543e9c2df1391a",
+        "block": 12239834,
+        "gasUsed": 35802510,
+        "records": 45
+      },
+      {
+        "step": "records 571 to 608",
+        "transaction": "0xf1785459eaaafb49cbba29ed25800fbfe4fb79e66091eb94e5a767a5ccdb6df1",
+        "block": 12239837,
+        "gasUsed": 35220892,
+        "records": 38
+      },
+      {
+        "step": "records 609 to 652",
+        "transaction": "0xa8d75ee7a60c5d38026e79d45d9dae9502f4ec00285c2530f3ddb47aeeb7e665",
+        "block": 12239840,
+        "gasUsed": 35824499,
+        "records": 44
+      },
+      {
+        "step": "records 653 to 695",
+        "transaction": "0xa3babe0795bb9f8bbcc6cb328b291fdc3d1fe22adb3759770311c1fc1f358952",
+        "block": 12239843,
+        "gasUsed": 35654093,
+        "records": 43
+      },
+      {
+        "step": "records 696 to 738",
+        "transaction": "0xe4317de14dd9efb6c61783ac4402c8259b7d5a9224d7f891a6cfbbe421d49ca0",
+        "block": 12239845,
+        "gasUsed": 35319929,
+        "records": 43
+      },
+      {
+        "step": "records 739 to 782",
+        "transaction": "0x8ce4527e5324af8bd9ce7d716eb64b80f715912a2ca2525633bb9f7743c30968",
+        "block": 12239848,
+        "gasUsed": 35231247,
+        "records": 44
+      },
+      {
+        "step": "records 783 to 826",
+        "transaction": "0x89cbdab3d6550f788c3ff5391633068dd6869c0c4af6bec5480213e18689f568",
+        "block": 12239851,
+        "gasUsed": 35234707,
+        "records": 44
+      },
+      {
+        "step": "records 827 to 871",
+        "transaction": "0x37f251c50c0fe8806b5147a960b6207028f764c6587974095a8fb57abf379ad3",
+        "block": 12239855,
+        "gasUsed": 35809110,
+        "records": 45
+      },
+      {
+        "step": "records 872 to 928",
+        "transaction": "0xb1d98e39fe8443a1f28981efcdd1875568b7d0e1e962a684235a02bfb44385a0",
+        "block": 12239859,
+        "gasUsed": 35439693,
+        "records": 57
+      },
+      {
+        "step": "records 929 to 988",
+        "transaction": "0xe964140dfe86290344d4c4f074d7f3b3d75e97983b5b21412517f4902266da46",
+        "block": 12239864,
+        "gasUsed": 35335382,
+        "records": 60
+      },
+      {
+        "step": "records 989 to 1048",
+        "transaction": "0xf69cfe4812c6e14902c5ff86034584528f8ba7909f53ab55b509bfe7c0a60f9e",
+        "block": 12239868,
+        "gasUsed": 35335322,
+        "records": 60
+      },
+      {
+        "step": "records 1049 to 1106",
+        "transaction": "0x087d429c80df2b045cc0076431d393d8cedcb81666bee3fe378614c7dd98132a",
+        "block": 12239886,
+        "gasUsed": 35201921,
+        "records": 58
+      },
+      {
+        "step": "records 1107 to 1151",
+        "transaction": "0x19ab9d6d9536f63b99efeb09b0229a7f7cb0e9f1e83cdde84394cea9c5f6f7f8",
+        "block": 12239888,
+        "gasUsed": 35802690,
+        "records": 45
+      },
+      {
+        "step": "records 1152 to 1196",
+        "transaction": "0x0dc337da8baaf04ebeb8d9bfcbea75b0c9f4a84f904fe977ef2bdd1890a4a9bc",
+        "block": 12239890,
+        "gasUsed": 35802690,
+        "records": 45
+      },
+      {
+        "step": "records 1197 to 1241",
+        "transaction": "0x7d6b6f8b3d9c29874593571bc5846b79547fee1f8cc97863820816b3a42c99f1",
+        "block": 12239892,
+        "gasUsed": 35802726,
+        "records": 45
+      },
+      {
+        "step": "records 1242 to 1286",
+        "transaction": "0x19ff504db33882c6833666e2ac71f7964d813519b0089c9adfb2bd53b5c83536",
+        "block": 12239894,
+        "gasUsed": 35802666,
+        "records": 45
+      },
+      {
+        "step": "records 1287 to 1331",
+        "transaction": "0xf606057568eb78f1eebb605ccdb80f27c8deb196293c181ed34ec3b945ec5665",
+        "block": 12239896,
+        "gasUsed": 35802714,
+        "records": 45
+      },
+      {
+        "step": "records 1332 to 1376",
+        "transaction": "0xfda5f0c6cc873eb1b07dd6c49f40cbaf36fb744c51c3b4e49c4db7dee2d05f24",
+        "block": 12239898,
+        "gasUsed": 35802750,
+        "records": 45
+      },
+      {
+        "step": "records 1377 to 1421",
+        "transaction": "0x315e9f4108379ae65bb5c929e1967670e62610e0a001f712268e93fbc1269598",
+        "block": 12239900,
+        "gasUsed": 35802522,
+        "records": 45
+      },
+      {
+        "step": "records 1422 to 1466",
+        "transaction": "0x58621f6db4a7049ea886f90938139c11d748178d6f323b40fc78e837debb6cf6",
+        "block": 12239902,
+        "gasUsed": 35802642,
+        "records": 45
+      },
+      {
+        "step": "records 1467 to 1511",
+        "transaction": "0x671b20c71a0c3237c326d2a8a5b45e4960c42d3e3b217046ff68b8319c50fd8c",
+        "block": 12239904,
+        "gasUsed": 35802714,
+        "records": 45
+      },
+      {
+        "step": "records 1512 to 1556",
+        "transaction": "0x92b30ea92c14a3c846052b563c4ee8bfb1a7577a7fe6cdc85d3b830efad798a3",
+        "block": 12239906,
+        "gasUsed": 35802630,
+        "records": 45
+      },
+      {
+        "step": "records 1557 to 1601",
+        "transaction": "0x9bae915431b4b2e74a3e3dbb915c94277ccd0c52fdd84db1e2902bf86a9f4f2f",
+        "block": 12239908,
+        "gasUsed": 35802642,
+        "records": 45
+      },
+      {
+        "step": "records 1602 to 1646",
+        "transaction": "0x6ebee38e4581842cd8688cf233adb109ba91cc5ba6d17971d95f111617c290e8",
+        "block": 12239910,
+        "gasUsed": 35802690,
+        "records": 45
+      },
+      {
+        "step": "records 1647 to 1691",
+        "transaction": "0x37df28364abbd4a95aa9ff4690f487f567b182771d532e8666b094de27a84b41",
+        "block": 12239912,
+        "gasUsed": 35802738,
+        "records": 45
+      },
+      {
+        "step": "records 1692 to 1736",
+        "transaction": "0x23a08ffa69243eced2ba33c1294627d1b9dd56bb1e436354c11ab3021cdb507a",
+        "block": 12239914,
+        "gasUsed": 35802690,
+        "records": 45
+      },
+      {
+        "step": "records 1737 to 1781",
+        "transaction": "0x14069f207037f0d932d0d420edcf1e69ab751cbc34c91c777e07c4ba2e2506fc",
+        "block": 12239916,
+        "gasUsed": 35802618,
+        "records": 45
+      },
+      {
+        "step": "records 1782 to 1826",
+        "transaction": "0x6f77959c2b1252ea2c700465373bf62802805e7650a1bb1905bf325a0ca9ee37",
+        "block": 12239918,
+        "gasUsed": 35802738,
+        "records": 45
+      },
+      {
+        "step": "records 1827 to 1871",
+        "transaction": "0x08665a4fc1cfc320cff0d8aada70ded5f469d6bf2ad4195832a105d03aa9851e",
+        "block": 12239920,
+        "gasUsed": 35802714,
+        "records": 45
+      },
+      {
+        "step": "records 1872 to 1916",
+        "transaction": "0x86a6e77c8cc1b75cb988528950caa7e063b256af9d79f18310daff2db77ee1b3",
+        "block": 12239922,
+        "gasUsed": 35802582,
+        "records": 45
+      },
+      {
+        "step": "records 1917 to 1961",
+        "transaction": "0xd99f2e2c5dc8a98de4446125e46302374e3e07021563d5bc656a3e940575950a",
+        "block": 12239924,
+        "gasUsed": 35802606,
+        "records": 45
+      },
+      {
+        "step": "records 1962 to 2006",
+        "transaction": "0x7a61a66716fd2c1095aac4a7a2699766686faa0ed0e894fb47233e44a2b31eb6",
+        "block": 12239928,
+        "gasUsed": 35802762,
+        "records": 45
+      },
+      {
+        "step": "records 2007 to 2051",
+        "transaction": "0x2ec48bbcce90f74db9e06e29e2b69b3b4331020ea400c7e82310752691a1a0d4",
+        "block": 12239930,
+        "gasUsed": 35802702,
+        "records": 45
+      },
+      {
+        "step": "records 2052 to 2096",
+        "transaction": "0x1f4e88315a90a00cf3e28a2c270091ff3aa1d69a363ad3d178c453935955e220",
+        "block": 12239932,
+        "gasUsed": 35802582,
+        "records": 45
+      },
+      {
+        "step": "records 2097 to 2141",
+        "transaction": "0x4fa966cf87e0e04d8f634e147558549c57a1ed8d4c8e32233a67a81b3a203da5",
+        "block": 12239934,
+        "gasUsed": 35802618,
+        "records": 45
+      },
+      {
+        "step": "records 2142 to 2186",
+        "transaction": "0x3059c9247e99b633e78ea1b504aa7b9db5200df446fddd7de88080e0d12a337a",
+        "block": 12239936,
+        "gasUsed": 35802702,
+        "records": 45
+      },
+      {
+        "step": "records 2187 to 2231",
+        "transaction": "0x06a5954e9ea61ef821a5e0c688f94e3f3c3fadfd63da421b0b5e3804703b3e47",
+        "block": 12239938,
+        "gasUsed": 35802678,
+        "records": 45
+      },
+      {
+        "step": "records 2232 to 2276",
+        "transaction": "0xe76be666e92c2d917f524d6623485f550f0f43d2399e4ea85692d38d5918be74",
+        "block": 12239940,
+        "gasUsed": 35397628,
+        "records": 45
+      },
+      {
+        "step": "records 2277 to 2321",
+        "transaction": "0xc44900600585fabc9026815e5ceb16dab08a79057a25f22c35f04472eecac485",
+        "block": 12239942,
+        "gasUsed": 35400220,
+        "records": 45
+      },
+      {
+        "step": "records 2322 to 2366",
+        "transaction": "0xa03c146dff5c966cf060ebb12285951c7bf9467264143eace79d101efed18edd",
+        "block": 12239944,
+        "gasUsed": 35807154,
+        "records": 45
+      },
+      {
+        "step": "records 2367 to 2411",
+        "transaction": "0x22122be43980c913654b50474a1dd9cea9ddbe8d3e7f93314a466aeb30cdb4df",
+        "block": 12239946,
+        "gasUsed": 35808114,
+        "records": 45
+      },
+      {
+        "step": "records 2412 to 2456",
+        "transaction": "0x944a76018ea64d83d0b21a27487631b4b9b94696473182c6af3101a5a6f0e2fe",
+        "block": 12239948,
+        "gasUsed": 35812438,
+        "records": 45
+      },
+      {
+        "step": "records 2457 to 2503",
+        "transaction": "0x9f9697983efe959ad12523e888dfd9e76e5fdc746b55a3d4465f354019714725",
+        "block": 12239950,
+        "gasUsed": 35746971,
+        "records": 47
+      },
+      {
+        "step": "records 2504 to 2548",
+        "transaction": "0xeeb071574917a6d871975aa39b5bac673814ef5086c3492071be99c5e40b14e1",
+        "block": 12239952,
+        "gasUsed": 35807550,
+        "records": 45
+      },
+      {
+        "step": "records 2549 to 2593",
+        "transaction": "0x1b505cf861411ce30aab70380dd113556feb54b8cbbcfe9d3a533e6b8615f138",
+        "block": 12239954,
+        "gasUsed": 35807478,
+        "records": 45
+      },
+      {
+        "step": "records 2594 to 2638",
+        "transaction": "0xc9ee2f751488260523cdd7812da1f9928e255babc697fee870c1f3e765fd8d68",
+        "block": 12239956,
+        "gasUsed": 35807586,
+        "records": 45
+      },
+      {
+        "step": "records 2639 to 2684",
+        "transaction": "0xe41741ed64e051994f3a5aad12b6bfd50092026582584ecea52a6964fffaf95f",
+        "block": 12239958,
+        "gasUsed": 35163434,
+        "records": 46
+      },
+      {
+        "step": "records 2685 to 2729",
+        "transaction": "0x0a67cffe481e107c476cbcb3b65f01d501ca747e896c808dd990485e6f113319",
+        "block": 12239960,
+        "gasUsed": 35808114,
+        "records": 45
+      },
+      {
+        "step": "records 2730 to 2774",
+        "transaction": "0xddcf301ac8dbe54e7bd93eb3f65b75388bc716753c7a2a6be00bf1faa0b8e022",
+        "block": 12239962,
+        "gasUsed": 35807970,
+        "records": 45
+      },
+      {
+        "step": "records 2775 to 2819",
+        "transaction": "0x4809c9e42e82c58b72ff7c979ff7daf1927a55d5d4bf9ebdfb46a54a421485d4",
+        "block": 12239964,
+        "gasUsed": 35808054,
+        "records": 45
+      },
+      {
+        "step": "records 2820 to 2867",
+        "transaction": "0x8b640a8e4d9fb04cfbd229c62597c982d53f2e1d63e4c2e6a7dc0a34a0ba934a",
+        "block": 12239966,
+        "gasUsed": 36004800,
+        "records": 48
+      },
+      {
+        "step": "records 2868 to 2918",
+        "transaction": "0x616e79da60cb53c56a74fa86f6d03fc4eb077fe5a4629bc9151e1a796a06a2d6",
+        "block": 12239968,
+        "gasUsed": 35953547,
+        "records": 51
+      },
+      {
+        "step": "records 2919 to 2957",
+        "transaction": "0xb79e31c8bb44abc880ea16bc92ca5175d51fdec3158eeb56e261b048f11cee63",
+        "block": 12239969,
+        "gasUsed": 35684715,
+        "records": 39
+      },
+      {
+        "step": "records 2958 to 3000",
+        "transaction": "0xcf4f9d737cb654ff690595137b611bae0e4e14e21e78cc4f406e8915ff5a44b2",
+        "block": 12239971,
+        "gasUsed": 34989779,
+        "records": 43
+      },
+      {
+        "step": "records 3001 to 3044",
+        "transaction": "0xd41cc649b5366cc9998db24a11abb2cb81fbf1a551ede01d7c308dedd169f357",
+        "block": 12239973,
+        "gasUsed": 35672008,
+        "records": 44
+      },
+      {
+        "step": "records 3045 to 3088",
+        "transaction": "0xedf52b72eda6d8fa40769399c9566db2bdc8e0a814f807d33ef27b9cf7488491",
+        "block": 12239975,
+        "gasUsed": 35231523,
+        "records": 44
+      },
+      {
+        "step": "records 3089 to 3129",
+        "transaction": "0xdfbfe140d262fba9d5716442471dd205eee4340985e4e2db73b84fb6db38b3e9",
+        "block": 12239977,
+        "gasUsed": 35722084,
+        "records": 41
+      },
+      {
+        "step": "records 3130 to 3166",
+        "transaction": "0x7bca109c1211ea1e3bb49aa5a554982146d62cccbc070fa557bd9833ad111142",
+        "block": 12239979,
+        "gasUsed": 36194646,
+        "records": 37
+      },
+      {
+        "step": "records 3167 to 3205",
+        "transaction": "0x63c2c8028be3743d7f4db4e9998127724248a67eadebfbc484cc1b0c5cebecd5",
+        "block": 12239981,
+        "gasUsed": 35461997,
+        "records": 39
+      },
+      {
+        "step": "records 3206 to 3249",
+        "transaction": "0xe3f26ed5616ba1a3a2a192dbbce964c4d8979e38ad353f5f09552643d9a1eab6",
+        "block": 12239983,
+        "gasUsed": 35672488,
+        "records": 44
+      },
+      {
+        "step": "records 3250 to 3287",
+        "transaction": "0x3a1094f3eab376e133c3c4a5258fa5326be9f13cbe2191417883c7f4d34ac5e3",
+        "block": 12239985,
+        "gasUsed": 35222997,
+        "records": 38
+      },
+      {
+        "step": "records 3288 to 3321, seal release 3",
+        "transaction": "0x4ecf5fe138e4f759cf10c9155d47aa602666dd36ec58e107303eb586e5f6a41d",
+        "block": 12239987,
+        "gasUsed": 31636605,
+        "records": 34
+      }
+    ],
+    "gasUsedTotal": 2634775913,
+    "after": {
+      "releaseCount": 3,
+      "openRelease": 0,
+      "sequenceCount": 4499,
+      "subjectCount": 3447
+    }
   }
 }

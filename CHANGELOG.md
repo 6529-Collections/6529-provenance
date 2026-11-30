@@ -37,6 +37,10 @@ No change to the contract; the runtime code hash stays `0xcb3d…1bd5`.
 - [deployments.md](docs/deployments.md) and the release record list release 2 of the Museum's
   catalog: version 2 of all 589 records under profile V1.2, in 11 Safe transactions on 29 November
   2026.
+- [deployments.md](docs/deployments.md) and the release record list release 3: 3,321 records under
+  profile V1.2, in 74 Safe transactions on 29 November 2026, with a file index of 6,345 files stored
+  as a UnixFS file. `tools/test_tools.py` checks each later release's totals, order and sequence
+  count.
 - Docs, after the follow-up review of 29 November 2026
   ([review-dispositions.md](docs/security/review-dispositions.md)):
   - SECURITY.md names the runtime's one `STATICCALL`, to the SHA-256 precompile, and its one

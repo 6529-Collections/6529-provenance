@@ -1016,14 +1016,22 @@ class ReleaseRecordTest(unittest.TestCase):
                 self.assertEqual(len({s["transaction"] for s in steps}), len(steps))
                 self.assertEqual(r["deployment"]["approvals"]["PROVENANCE_EXPECTED_RUNTIME_HASH"], r["contract"]["runtimeCodeHash"])
                 self.assertEqual(r["deployment"]["approvals"]["PROVENANCE_EXPECTED_ADDRESS"], r["registry"])
-                if "release2" in r:
-                    later = r["release2"]["steps"]
-                    self.assertEqual(sum(s["gasUsed"] for s in later), r["release2"]["gasUsedTotal"])
-                    self.assertEqual(sum(s["records"] for s in later), r["release2"]["records"])
+                earlier = blocks + [g["block"] for g in r.get("profileRegistrations", [])]
+                sequences = r["release1"]["records"] if "release1" in r else None
+                for name in ("release2", "release3"):
+                    if name not in r:
+                        break
+                    later = r[name]["steps"]
+                    self.assertEqual(sum(s["gasUsed"] for s in later), r[name]["gasUsedTotal"])
+                    self.assertEqual(sum(s["records"] for s in later), r[name]["records"])
+                    self.assertEqual(len({s["transaction"] for s in later}), len(later))
                     later_blocks = [s["block"] for s in later]
                     self.assertEqual(later_blocks, sorted(later_blocks))
-                    earlier = blocks + [g["block"] for g in r.get("profileRegistrations", [])]
                     self.assertGreater(later_blocks[0], max(earlier))
+                    earlier = earlier + later_blocks
+                    if sequences is not None:
+                        sequences += r[name]["records"]
+                        self.assertEqual(r[name]["after"]["sequenceCount"], sequences)
 
 
 if __name__ == "__main__":

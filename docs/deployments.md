@@ -2,12 +2,13 @@
 
 Release `v1.0.0-beta.1` runs on one Sepolia registry, which holds the 6529 Network Museum's
 publication catalog as records of the draft provenance profile. Release 1 holds it under profile
-V1.1, and release 2, version 2 of every record, under profile V1.2. No registry runs on Ethereum
-mainnet, and nothing here is audited.
+V1.1, and release 2, version 2 of every record, under profile V1.2. Release 3 adds 3,321 records
+from a later state of the catalog, also under V1.2. No registry runs on Ethereum mainnet, and
+nothing here is audited.
 
 Demo: [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) is a Sepolia test
-preview that has read this registry since 28 November 2026. The browser checks each of the 589
-records against the chain, and each image against the release's file index, before showing it. The
+preview that has read this registry since 28 November 2026. The browser checks each record it shows
+against the chain, and each image against the release's file index, before showing it. The
 page is an independent reader of the same registry. On 29 November 2026 its `version` meta tag
 named
 [`6529seize-frontend` commit `d91c0af`](https://github.com/6529-Collections/6529seize-frontend/tree/d91c0af4634c14f5237e2fc124a4609b6c11ff53/lib/museum/onchain),
@@ -93,11 +94,34 @@ repository whose `src/` and snapshots are identical to the tag.
   `bafkreigocjegxscyuusqjsk53nfo6ae4ngiwucukgvhg2dnaiabe2pj2rm`, read from the registry at block
   12,237,377. The two releases share the same 702 files, 24,579,245 bytes, so a count across both
   counts each file once.
+- Release 3, sealed with 3,321 records under profile V1.2, from Museum commit `c954f26`. 2,858 of
+  them are new subjects at version 1: 1,205 relations, 678 entities, 409 documents, 230
+  observations, 173 rights statements, 112 events and 51 decisions. They add the Museum's lot
+  `6529NM.2026.007`, The Assembly Collection, with its 160 works by 70 artists, and three signed
+  documents, a deed of gift and two statements, each with a record of its signature check. The
+  other 463 are version 3 of earlier
+  subjects: 221 relations, 146 entities, 77 documents, 8 observations, 7 rights statements and 4
+  decisions.
 
-6529's IPFS service pins every CID the registry holds: the 1,178 record payloads of both releases,
-both manifests, the 18 schema documents, the 3 canonicalization pages, the file index and its 702
-files. Each was added through `https://api-ipfs.6529.io/api/v0/add` as raw blocks with a 1 MiB
-chunker, and each returned CID was checked against the one computed from the bytes.
+  Each release-3 payload names a Museum file by the `ipfs://` CID of its exact bytes. By the
+  operator's record, the build checked that no release-3 payload, and no current version of an
+  earlier subject, names a GitHub address; every earlier subject whose version 2 did has a version 3.
+
+  Its manifest is `bafkreieqwcqxzldu4vwtjs5yfkykeg6nsukkhzyvrquu5yzdurxf7q7izq`, 1,002,155 bytes
+  (Keccak-256 `0x6cd817686b4fb011c7867bf899c009ffc9ad8b7d7c88a4934b72e9bb5ce6ef8a`, the digest the
+  release header holds). Its `rootCid` is a new file index,
+  `bafybeictzs67azbnam56bjchnexwx5wjnjaz3rkwuzmukfxmzg7qiyfoea`, which maps 6,345 paths to their
+  files, 400,917,170 bytes in all. The index is 1,534,882 bytes, too large for one raw block of at
+  most 1 MiB. It is a UnixFS file under a dag-pb root, with raw leaves and 1 MiB chunks, the layout
+  the profile's
+  [file-index.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/file-index.md)
+  gives for a large index. A reader fetches it by path through a gateway, or block by block.
+
+6529's IPFS service pins every CID the registry holds: the 4,499 record payloads of the three
+releases, the three manifests, the 18 schema documents, the 3 canonicalization pages, both file
+indexes and their files. Each was added through `https://api-ipfs.6529.io/api/v0/add` as raw blocks
+with a 1 MiB chunker, and each returned CID was checked against the one computed from the bytes.
+Folders that release-3 records name were added as UnixFS folders, each checked against its CID.
 
 ### Transactions
 
@@ -149,6 +173,20 @@ Release 2 used 380,869,028 gas in all, in Sepolia blocks 12,234,267 to 12,234,29
 03:36:12 UTC). Afterwards the registry held 2 releases and no open one, 1,178 sequences and 589
 subjects, each at version 2.
 
+Release 3 followed the same evening, in 74 Safe transactions through MultiSendCallOnly, of 34 to
+60 records each. The release record,
+[`sepolia-v1.0.0-beta.1.json`](../deployments/sepolia-v1.0.0-beta.1.json), lists all 74 with their
+blocks, gas and record ranges. The first and last:
+
+| Step | Transaction | Gas used |
+| --- | --- | ---: |
+| Safe: open release 3, records 1 to 54 | `0x76f3e326502d632e80d34970a782d4a6229f2048db75b28fa6b510a69cb99eda` | 35,296,717 |
+| Safe: records 3,288 to 3,321, seal release 3 | `0x4ecf5fe138e4f759cf10c9155d47aa602666dd36ec58e107303eb586e5f6a41d` | 31,636,605 |
+
+Release 3 used 2,634,775,913 gas in all, in Sepolia blocks 12,239,777 to 12,239,987 (23:08:24 to
+23:52:48 UTC). Afterwards the registry held 3 releases and no open one, 4,499 sequences and 3,447
+subjects.
+
 ### How to check it
 
 For each record in a release's manifest, read the version it names with `getVersion`, fetch the
@@ -160,8 +198,11 @@ also passed the profile checker under V1.1. The V1.2 registration raised the sch
 changed nothing else. On 29 November 2026, at block 12,234,292, the toolkit's
 `RELEASE=2 node examples/verify-release.mjs --files` found release 2 sealed, and its manifest
 committed and reconciled with 589 matching rows. All 589 versions matched their digest, canonical
-form and CID, and all 702 files of the index matched. The tooling that built the batches is not in
-this repository.
+form and CID, and all 702 files of the index matched. At block 12,239,992 the same command with
+`RELEASE=3`, from toolkit v0.4.2, found release 3 sealed, and its manifest committed and reconciled
+with 3,321 matching rows. All 3,321 versions matched their digest, canonical form and CID. The file
+index verified in its UnixFS layout, and all 6,345 of its files matched their size, SHA-256 and
+CID. The tooling that built the batches is not in this repository.
 
 ## Earlier test registries
 
