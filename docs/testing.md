@@ -312,8 +312,9 @@ The prefix-only comparison of a 36-byte CID survived that check at first.
 - No registry runs on mainnet. On Sepolia, under the Glamsterdam rules, the deployment script
   deployed the release registry ([deployments.md](deployments.md)). A 2-of-3 Safe sent it 16
   transactions with 21 registrations and release 1's 589 records, up to 45 per transaction. It then
-  sent one with the 9 V1.2 schema registrations, and 11 with release 2, version 2 of all 589
-  records, up to 60 per transaction. Earlier test registries took the same path. No deletion, key
+  sent one with the 9 V1.2 schema registrations, 11 with release 2, version 2 of all 589 records,
+  and 74 with release 3's 3,321 records, up to 60 per transaction. Earlier test registries took the
+  same path. No deletion, key
   change, ownership transfer or freeze has been sent on a live network.
 - The Halmos proofs cover every value of their inputs within the bounds in
   [Symbolic proofs](#symbolic-proofs): four versions per subject, and the listed CID and literal

@@ -8,6 +8,7 @@ import collections
 import json
 import pathlib
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -1016,14 +1017,36 @@ class ReleaseRecordTest(unittest.TestCase):
                 self.assertEqual(len({s["transaction"] for s in steps}), len(steps))
                 self.assertEqual(r["deployment"]["approvals"]["PROVENANCE_EXPECTED_RUNTIME_HASH"], r["contract"]["runtimeCodeHash"])
                 self.assertEqual(r["deployment"]["approvals"]["PROVENANCE_EXPECTED_ADDRESS"], r["registry"])
-                if "release2" in r:
-                    later = r["release2"]["steps"]
-                    self.assertEqual(sum(s["gasUsed"] for s in later), r["release2"]["gasUsedTotal"])
-                    self.assertEqual(sum(s["records"] for s in later), r["release2"]["records"])
+                earlier = blocks + [g["block"] for g in r.get("profileRegistrations", [])]
+                later_names = sorted(
+                    (k for k in r if re.fullmatch(r"release[0-9]+", k) and k != "release1"),
+                    key=lambda k: int(k[len("release") :]),
+                )
+                # Release IDs have no gaps, so a missing release is a broken record, not one to skip.
+                self.assertEqual(later_names, [f"release{n}" for n in range(2, len(later_names) + 2)])
+                if later_names:
+                    self.assertIn("release1", r)
+                sequences = subjects = r["release1"]["records"] if "release1" in r else 0
+                for name in later_names:
+                    release = r[name]
+                    later = release["steps"]
+                    self.assertEqual(sum(s["gasUsed"] for s in later), release["gasUsedTotal"])
+                    self.assertEqual(sum(s["records"] for s in later), release["records"])
+                    self.assertEqual(len({s["transaction"] for s in later}), len(later))
                     later_blocks = [s["block"] for s in later]
                     self.assertEqual(later_blocks, sorted(later_blocks))
-                    earlier = blocks + [g["block"] for g in r.get("profileRegistrations", [])]
                     self.assertGreater(later_blocks[0], max(earlier))
+                    earlier = earlier + later_blocks
+                    first = 1
+                    for s in later:
+                        span = re.match(r"records ([0-9]+) to ([0-9]+)", s["step"])
+                        self.assertIsNotNone(span, s["step"])
+                        self.assertEqual((int(span[1]), int(span[2])), (first, first + s["records"] - 1), s["step"])
+                        first += s["records"]
+                    sequences += release["records"]
+                    subjects += release["newSubjects"]
+                    self.assertEqual(release["after"]["sequenceCount"], sequences)
+                    self.assertEqual(release["after"]["subjectCount"], subjects)
 
 
 if __name__ == "__main__":
