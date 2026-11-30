@@ -118,7 +118,7 @@ repository whose `src/` and snapshots are identical to the tag.
   gives for a large index. A reader fetches it by path through a gateway, or block by block.
 
 6529's IPFS service pins every CID the registry holds: the 4,499 record payloads of the three
-releases, the three manifests, the 18 schema documents, the 3 canonicalization pages, both file
+releases, the three manifests, the 18 schema documents, the 3 canonicalization pages, the two file
 indexes and their files. Each was added through `https://api-ipfs.6529.io/api/v0/add` as raw blocks
 with a 1 MiB chunker, and each returned CID was checked against the one computed from the bytes.
 Folders that release-3 records name were added as UnixFS folders, each checked against its CID.

@@ -187,6 +187,7 @@
   "release2": {
     "profile": "PRV_PROFILE_V1.2 (draft)",
     "records": 589,
+    "newSubjects": 0,
     "content": "Version 2 of every subject: 485 migrations, 99 updates, 5 corrections",
     "manifestCid": "bafkreigf6ylp2egyomdgi5eaxbpj2mibo2s4u4zdhmu7fmnszgvyi2c3i4",
     "manifestDigest": "0xf6985cbd237dfc2a0f402a452303e314d3716b52e1bffb11fd29c03b0eefbbeb",
@@ -288,6 +289,7 @@
   "release3": {
     "profile": "PRV_PROFILE_V1.2 (draft)",
     "records": 3321,
+    "newSubjects": 2858,
     "content": "2,858 new subjects at version 1, and version 3 of 463 earlier subjects; no payload names a GitHub address",
     "manifestCid": "bafkreieqwcqxzldu4vwtjs5yfkykeg6nsukkhzyvrquu5yzdurxf7q7izq",
     "manifestDigest": "0x6cd817686b4fb011c7867bf899c009ffc9ad8b7d7c88a4934b72e9bb5ce6ef8a",
