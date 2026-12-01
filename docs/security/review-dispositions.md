@@ -3,6 +3,20 @@
 Every finding an external review makes about this repository is fixed, or has a row that says why
 it stays and who can change it.
 
+## HugoFaz's comments of 1 December 2026
+
+HugoFaz, who runs a second reader, sent four points to settle before mainnet, since a registry
+cannot be upgraded. They were read against contract commit `a1b4e6f`. The three contract points
+change behavior, so they wait for a new release candidate. The Sepolia registry stays on
+`v1.0.0-beta.1` with its records.
+
+| Finding | Disposition |
+| --- | --- |
+| A subject's first publish fixes its record type for ever, and deleting the subject does not release it, so a faulty key or a mistake can burn the next accession numbers | Planned for the next release candidate: when the owner publishes to a subject with no live version, that publish may set the record type. A publisher key still cannot. PUB-6 and INV-5 change with it. |
+| `effectiveAt` takes any non-zero `uint64` and cannot be corrected on its own; a time in milliseconds writes a year near 58,000 | Planned for the next release candidate: values above the `uint40` maximum revert, and a different `effectiveAt` counts as a change under PUB-7. |
+| The label is 128 bytes, about 42 characters in Chinese, Japanese, Korean or Thai, and one label over the limit reverts the whole batch | Planned for the next release candidate: 256 bytes for versions and release headers. The toolkit's planner refuses an over-long label before it is sent. |
+| `publishing.md` gives a call order that reverts on a first release | Fixed. The registrations come before `openRelease`, which needs the manifest hash's canonicalization registered. |
+
 ## Follow-up review of 29 November 2026
 
 The review read contract commit `17c9649`, toolkit commit `c5bddff` (package 0.4.1) and the
