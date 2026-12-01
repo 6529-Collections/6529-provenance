@@ -8,6 +8,10 @@ mainnet.
 
 No change to the contract; the runtime code hash stays `0xcb3d…1bd5`.
 
+- [publishing.md](docs/publishing.md) puts a release's registrations before `openRelease`, which
+  reverts on a first release otherwise.
+  [review-dispositions.md](docs/security/review-dispositions.md) records HugoFaz's three contract
+  points for the next release candidate.
 - The `DCO` check is GitHub's DCO app, as in `6529seize-frontend`. `tools/check_dco.py`, its tests
   and its CI job are gone.
 - `deployments/sepolia-v1.0.0-beta.1.json`: the release record of the Sepolia Museum registry.

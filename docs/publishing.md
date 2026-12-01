@@ -22,12 +22,14 @@ test network through your own Safe before your first mainnet release.
 A release is a numbered batch of versions. Send these calls in order, in one Safe transaction
 through Safe's `MultiSendCallOnly`:
 
-1. `openRelease(header)`, with the CID and hash of the release manifest. The new release ID is
+1. Any registrations the release needs: `registerCanonicalization`, `registerRecordType`,
+   `registerSchema`. Only the owner can register, so these calls work only when the Safe itself
+   is the caller. They come first because `openRelease` checks the manifest hash's
+   canonicalization, which must already be registered (rule REL-3, else `UnknownCanonicalization`);
+   before a registry's first release, none is.
+2. `openRelease(header)`, with the CID and hash of the release manifest. The new release ID is
    `releaseCount() + 1`. Read it before you build the batch, because later calls in the same
    transaction need it.
-2. Any registrations the release needs: `registerCanonicalization`, `registerRecordType`,
-   `registerSchema`. Only the owner can register, so these calls work only when the Safe itself
-   is the caller.
 3. One or more `publish(releaseId, records)` calls.
 4. `sealRelease(releaseId, count)`, where `count` is the number of records in step 3.
 
