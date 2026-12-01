@@ -6,8 +6,9 @@ it stays and who can change it.
 ## HugoFaz's comments of 1 December 2026
 
 HugoFaz, who runs a second reader, sent four points to settle before mainnet, since a registry
-cannot be upgraded. They were read against contract commit `a1b4e6f`. The three contract points
-change behavior, so they wait for a new release candidate. The Sepolia registry stays on
+cannot be upgraded. They were read against contract commit `a1b4e6f`. Three are contract changes,
+which wait for a new release candidate because they change behavior; the fourth is a fix to
+`publishing.md`. The Sepolia registry stays on
 `v1.0.0-beta.1` with its records.
 
 | Finding | Disposition |

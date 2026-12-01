@@ -25,8 +25,8 @@ through Safe's `MultiSendCallOnly`:
 1. Any registrations the release needs: `registerCanonicalization`, `registerRecordType`,
    `registerSchema`. Only the owner can register, so these calls work only when the Safe itself
    is the caller. They come first because `openRelease` checks the manifest hash's
-   canonicalization, which must already be registered (rule PUB-2); before a registry's first
-   release, none is.
+   canonicalization, which must already be registered (rule REL-3, else `UnknownCanonicalization`);
+   before a registry's first release, none is.
 2. `openRelease(header)`, with the CID and hash of the release manifest. The new release ID is
    `releaseCount() + 1`. Read it before you build the batch, because later calls in the same
    transaction need it.
