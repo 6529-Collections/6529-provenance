@@ -42,10 +42,27 @@ contract FuzzTest is RegistryFixture {
 
     // PUB-4
     function testFuzz_LabelRule(uint256 length) public {
-        length = bound(length, 0, 300);
+        length = bound(length, 0, 600);
         IProvenanceRegistry.RecordInput memory r = record(SUBJECT_A, "a1", 0);
         r.label = string(new bytes(length));
-        assertEq(tryPublish(r), length <= 128);
+        assertEq(tryPublish(r), length <= 256);
+    }
+
+    // PUB-2: `effectiveAt` publishes exactly when it is 1 to 2^40 - 1.
+    function testFuzz_EffectiveAtRule(uint64 effectiveAt) public {
+        IProvenanceRegistry.RecordInput memory r = record(SUBJECT_A, "a1", 0);
+        r.effectiveAt = effectiveAt;
+        assertEq(tryPublish(r), effectiveAt != 0 && effectiveAt <= type(uint40).max);
+    }
+
+    // PUB-2: the same rule with values spread evenly around the upper bound, where seconds and
+    // milliseconds meet.
+    function testFuzz_EffectiveAtNearTheBound(uint64 offset, bool above) public {
+        offset = uint64(bound(offset, 0, 1e12));
+        uint64 effectiveAt = above ? uint64(type(uint40).max) + 1 + offset : uint64(type(uint40).max) - offset;
+        IProvenanceRegistry.RecordInput memory r = record(SUBJECT_A, "a1", 0);
+        r.effectiveAt = effectiveAt;
+        assertEq(tryPublish(r), !above);
     }
 
     // PUB-2
@@ -93,7 +110,8 @@ contract FuzzTest is RegistryFixture {
         bytes32 arweaveId,
         uint8 labelLength
     ) public {
-        vm.assume(subjectId != bytes32(0) && digest != bytes32(0) && effectiveAt != 0);
+        vm.assume(subjectId != bytes32(0) && digest != bytes32(0));
+        effectiveAt = uint64(bound(effectiveAt, 1, type(uint40).max));
         IProvenanceRegistry.RecordInput memory r;
         r.subjectId = subjectId;
         r.recordType = publicEntity;
@@ -102,7 +120,7 @@ contract FuzzTest is RegistryFixture {
         r.effectiveAt = effectiveAt;
         r.cid = abi.encodePacked(hex"01701220", cidDigest);
         r.arweaveId = arweaveId;
-        r.label = string(new bytes(bound(labelLength, 0, 128)));
+        r.label = string(new bytes(labelLength));
         publishOne(releaseId, r);
 
         IProvenanceRegistry.Version memory v = registry.getVersion(subjectId, 1);

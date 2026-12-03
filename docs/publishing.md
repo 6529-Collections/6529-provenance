@@ -56,9 +56,9 @@ Your tooling supplies these fields for each record:
 | `subjectId` | Your institution's ID for the subject, 32 bytes, never zero |
 | `recordType`, `schemaId` | `keccak256` of registered literals |
 | `contentHash` | Algorithm 1 (Keccak-256) or 2 (SHA-256), the digest of the canonical bytes, and the canonicalization ID |
-| `effectiveAt` | When the statement takes effect, in Unix seconds, never zero |
+| `effectiveAt` | When the statement takes effect, in Unix seconds, from 1 to 2^40 - 1 |
 | `cid`, `arweaveId` | At least one. The content must be retrievable from each before you sign. |
-| `label` | Optional title, at most 128 bytes |
+| `label` | Optional title, at most 256 bytes |
 | `expectedVersion` | The subject's current `versionCount`: 0 for a new subject |
 
 Read `expectedVersion` from the registry when you build the batch. If someone publishes to the
@@ -66,7 +66,12 @@ same subject before your transaction runs, your transaction reverts with `Versio
 instead of adding a version on top of theirs.
 
 A version identical to the subject's latest version reverts with `UnchangedRecord`, so send only
-records whose content, schema, locations or label changed.
+records whose content, schema, `effectiveAt`, locations or label changed. To correct only the time
+a version states, publish the same content with the right `effectiveAt`.
+
+`effectiveAt` is in seconds. A time in milliseconds after 3 November 2004 is above 2^40 - 1, so
+the whole `publish` call reverts with `InvalidEffectiveAt` and the value. A label over 256 bytes
+reverts the call with `LabelTooLong` and the label's length. Check both before you sign.
 
 ## Batch size
 
@@ -219,13 +224,33 @@ cannot publish to it (rule DEL-6). After `deleteVersion` or `deleteVersions` alo
 not deleted, and a publisher key can still publish a new version of it. For a rights claim,
 delete the subject, or revoke the keys before deleting versions.
 
+## Correct a subject's record type
+
+A subject's first version sets its record type. When a subject went out under the wrong type, by
+mistake or from a stolen key, the Safe gives it the right one:
+
+1. Delete every live version of the subject: `deleteSubject(subjectId, reasonDigest)`, or
+   `deleteVersions` over the live ones.
+2. From the Safe, publish the subject's next version with the right `recordType`, and
+   `expectedVersion` equal to `subject(subjectId).versionCount`.
+
+The registry takes that version's type as the subject's from then on (rule PUB-6). The subject
+keeps its ID and its version numbers, and the deleted versions keep their lineage. A publisher key
+cannot set a record type, so step 2 needs the Safe. While any version is live, the Safe cannot set
+one either, and the call reverts with `RecordTypeMismatch`.
+
+If your subject IDs are derived from the record type, as the Museum's are
+([integrators.md](integrators.md#find-a-record)), the wrong type sat on an ID derived from the
+right one. Correcting it keeps that ID.
+
 ## Rotate or revoke a publisher key
 
 If a publisher key is lost or stolen, call `setPublisher(key, false)` from the Safe at once. The
 key can no longer open, publish or seal. Then review every version published with that key as
 `publisher` since it was compromised. Publish corrected versions, and delete the versions that
-are wrong. The registry keeps the key as the publisher of everything it published, so the history
-shows what happened.
+are wrong. A subject the key published under the wrong record type gets the right one as in
+[Correct a subject's record type](#correct-a-subjects-record-type). The registry keeps the key as
+the publisher of everything it published, so the history shows what happened.
 
 A publisher key cannot register, delete, manage keys or touch ownership. A compromised Safe can
 do all of those, and nothing in the registry limits it. Protect the Safe with its threshold and

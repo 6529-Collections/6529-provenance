@@ -27,7 +27,7 @@ carries NatSpec in [`IProvenanceRegistry.sol`](../src/IProvenanceRegistry.sol).
 | --- | --- | --- |
 | REL-1 | `openRelease`, `publish` and `sealRelease` revert with `NotPublisher` unless the caller is the owner or an authorized publisher key. | `Releases.t.sol`, `Publish.t.sol`, `Authority.t.sol`, `check_ReleaseWritesNeedAPublisher` |
 | REL-2 | At most one release is open. `openRelease` reverts with `ReleaseStillOpen` while one is. | `test_OpenRelease_RevertsWhileAnotherIsOpen` |
-| REL-3 | A release header needs a valid `manifestHash` (rule PUB-2's hash rule), a manifest location (`manifestCid` or `arweaveId`, else `NoStorageLocation`), a well-formed `rootCid` if one is given (CID-1), and a label of at most 128 bytes. | `test_OpenRelease_*` |
+| REL-3 | A release header needs a valid `manifestHash` (rule PUB-2's hash rule), a manifest location (`manifestCid` or `arweaveId`, else `NoStorageLocation`), a well-formed `rootCid` if one is given (CID-1), and a label of at most 256 bytes (`LabelTooLong`). | `test_OpenRelease_*` |
 | REL-4 | Release IDs start at 1 and increase by 1. A release's `firstSequence` is the registry's sequence count plus 1 when it opens. | `test_OpenRelease_StoresHeaderAndEmits`, `test_OpenRelease_FirstSequenceFollowsPublishedRecords` |
 | REL-5 | `publish` and `sealRelease` revert with `ReleaseNotOpen` unless the release ID they name is the open release. | `test_Publish_RevertsForWrongOrNoRelease`, `check_OnlyTheOpenReleaseTakesWrites` |
 | REL-6 | `sealRelease` reverts with `RecordCountMismatch` unless the caller's count equals the number of versions the release holds. A sealed release takes no more versions. An empty release can be sealed. | `test_SealRelease_*`, `check_SealNeedsTheExactCount` |
@@ -42,12 +42,12 @@ it holds so far.
 | ID | Rule | Tests |
 | --- | --- | --- |
 | PUB-1 | `publish` takes one or more inputs and applies them in order. It reverts with `EmptyBatch` for none. Any invalid input reverts the whole call. | `test_Publish_RevertsOnEmptyBatch`, `test_Publish_BatchIsAtomic`, `test_OneBadInputRevertsTheWholeSafeTransaction` |
-| PUB-2 | Each input passes the checks listed under this table. `effectiveAt` is not compared with other versions. | `test_Publish_RevertsOn*`, `test_Publish_AcceptsSha256`, `test_Publish_AllowsBackdatedEffectiveAt`, `testFuzz_HashRule`, `check_InvalidInputsRevert`, `check_PublishedFieldsReadBackExactly` |
+| PUB-2 | Each input passes the checks listed under this table. `effectiveAt` can be earlier than an earlier version's. | `test_Publish_RevertsOn*`, `test_Publish_AcceptsSha256`, `test_Publish_AllowsBackdatedEffectiveAt`, `test_Publish_EffectiveAtUpToUint40Max`, `testFuzz_HashRule`, `testFuzz_EffectiveAtRule`, `testFuzz_EffectiveAtNearTheBound`, `check_InvalidInputsRevert`, `check_PublishedFieldsReadBackExactly` |
 | PUB-3 | Each input names at least one location: a CID, an Arweave ID, or both (`NoStorageLocation`). | `test_Publish_AcceptsIpfsOnlyArweaveOnlyAndBoth`, `testFuzz_CidRule`, `check_InvalidInputsRevert` |
-| PUB-4 | A label is at most 128 bytes (`LabelTooLong`). The contract does not check that it is valid UTF-8. | `test_Publish_LabelUpTo128Bytes`, `testFuzz_LabelRule` |
+| PUB-4 | A label is at most 256 bytes (`LabelTooLong`). The contract does not check that it is valid UTF-8. | `test_Publish_LabelUpTo256Bytes`, `test_Publish_LabelOf85ThreeByteCharacters`, `testFuzz_LabelRule` |
 | PUB-5 | `expectedVersion` must equal the subject's version count before this input, 0 for a new subject (`VersionMismatch`). A replayed batch reverts, as do one subject's versions out of order. Inputs for different subjects can be reordered. | `test_Publish_RevertsOnVersionMismatch`, `testFuzz_ExpectedVersionRule`, `check_ExpectedVersionMustMatch` |
-| PUB-6 | A subject's first version fixes its record type. A later version with another type reverts with `RecordTypeMismatch`. | `test_Publish_RevertsOnRecordTypeChange`, INV-5 |
-| PUB-7 | An input identical to the subject's latest version reverts with `UnchangedRecord`. Identical means the same schema, hash algorithm, digest, canonicalization, CID, Arweave ID and label, with the latest version not deleted. `effectiveAt` does not count. | `test_Publish_RevertsOnUnchangedRecord`, `test_Publish_SameDigestWithAnyOtherChangeIsAccepted`, `test_Publish_SameContentAfterDeletionIsAccepted`, `test_Publish_UnchangedCheckHonorsDeletedFlag`, `check_UnchangedRuleIsExact`, `test_Publish_NewDigestAloneIsAccepted` |
+| PUB-6 | The first version sets a subject's record type. A version with another type reverts with `RecordTypeMismatch` unless the owner sends it while no version of the subject is live; it then sets the type. Publisher keys cannot. | `test_Publish_RevertsOnRecordTypeChange`, `test_OwnerSetsRecordTypeWhenNoVersionIsLive`, `test_PublisherCannotSetRecordType`, `test_OwnerCannotSetRecordTypeWhileAVersionIsLive`, `test_RecordTypeSetEarlierInTheBatchHolds`, `check_OnlyTheOwnerSetsARecordTypeWithNoLiveVersion`, INV-5 |
+| PUB-7 | An input identical to the subject's latest version reverts with `UnchangedRecord`. Identical means the same schema, hash algorithm, digest, canonicalization, `effectiveAt`, CID, Arweave ID and label, with the latest version not deleted. | `test_Publish_RevertsOnUnchangedRecord`, `test_Publish_SameDigestWithAnyOtherChangeIsAccepted`, `test_Publish_SameContentAfterDeletionIsAccepted`, `test_Publish_UnchangedCheckHonorsDeletedFlag`, `check_UnchangedRuleIsExact`, `test_Publish_NewDigestAloneIsAccepted`, `test_Publish_NewEffectiveAtAloneIsAccepted` |
 | PUB-8 | A version is numbered from 1 per subject and gets the next sequence of the registry. The registry records the caller as `publisher` and the block timestamp as `publishedAt`. A new subject is appended to the subject list. | `test_Publish_NumbersVersionsPerSubjectAndSequencesGlobally`, `test_Publish_RecordsPublisherAndTime`, INV-4, `check_PublishedFieldsReadBackExactly` |
 | PUB-9 | `RecordPublished` carries every stored field of the version. | `test_Publish_StoresEveryFieldAndEmits`, EVT-1 |
 
@@ -60,7 +60,17 @@ Rule PUB-2 checks these fields of each input and reverts with the error beside e
 | `schemaId` | Registered | `UnknownSchema` |
 | `contentHash.algorithm`, `contentHash.digest` | Algorithm 1 (Keccak-256) or 2 (SHA-256), digest not zero | `InvalidHash` |
 | `contentHash.canonicalizationId` | Registered | `UnknownCanonicalization` |
-| `effectiveAt` | Not zero | `InvalidEffectiveAt` |
+| `effectiveAt` | Not zero, and at most 2^40 - 1 | `InvalidEffectiveAt` |
+
+`effectiveAt` is a time in Unix seconds. Its bound, 2^40 - 1 or 1,099,511,627,775, falls in the
+year 36812. A time in milliseconds is above the bound from 3 November 2004 on, so it reverts.
+`RecordInput`, `Version` and the stored version keep `effectiveAt` as a `uint64`.
+
+Under PUB-6, the record type a version sets holds from that version on. The earlier versions are
+all deleted, since none was live, and the subject keeps its versions, its place in the subject
+list and its `firstSequence`. State holds only the subject's current record type. The
+`RecordPublished` event of each earlier version carries the type it was published under, in
+topic 2.
 
 ## Content identifiers
 
@@ -101,7 +111,8 @@ Each deletion carries a `reasonDigest`: the hash of the record or document that 
 The contract does not interpret it.
 
 Under DEL-6, the version the owner publishes to a deleted subject clears the subject's deleted
-flag. The subject keeps its `deletionId` as history, and its earlier versions stay deleted.
+flag. The subject keeps its `deletionId` as history, and its earlier versions stay deleted. That
+version can also set another record type (PUB-6).
 
 Under DEL-8, `current` reads every deleted version above the one it returns, so its cost grows
 with them.
@@ -180,7 +191,7 @@ every call.
 | INV-2 | No call by an account without authority changes state, and no forbidden call succeeds after a freeze. |
 | INV-3 | A version's lineage never changes. Its CID, Arweave ID and label change only by deletion, which clears all three. A version that is not deleted names at least one location. |
 | INV-4 | Sequences are 1 to `sequenceCount`, each used once; version counts add up to `sequenceCount`; versions are numbered 1, 2, 3 per subject. |
-| INV-5 | A subject keeps its first record type and appears once in the subject list. |
+| INV-5 | A subject's record type is its first version's until the owner publishes a version with another type while no version of the subject is live. A subject appears once in the subject list. |
 | INV-6 | Releases cover the sequences in order without gaps, and only the last release can be open. Each version lies inside its release's range. |
 | INV-7 | A freeze is permanent and leaves no release open. A successor, once declared, never changes. |
 | INV-8 | The owner is the constructor's owner until a transfer is accepted, then the last account that accepted. The pending owner is the account last proposed, until it accepts or the owner cancels; nomination gives it no power meanwhile (AUT-2). |
@@ -241,3 +252,6 @@ code, in these points:
 | Publishing restores a deleted subject, for any writer | Only the owner restores a deleted subject (DEL-6) | Deletion is owner-only (DEL-1), so a takedown has to hold against publisher keys too |
 | `declareSuccessor` only before a freeze, and no record of who sealed a release | A successor can be named once, also after a freeze; `sealedBy` in each sealed release | A frozen registry can still point to where its record continues, and each release says who opened and who sealed it |
 | `current` only, at a cost that grows with deleted versions | `findCurrent` as well, with a window the caller sets (DEL-9) | A contract or reader can get the current version at a bounded cost per call, also after a freeze, when no new version can be published on top |
+| A subject's `recordType` fixed for life | The owner can set another record type while the subject has no live version (PUB-6) | A subject published under the wrong type, by mistake or with a stolen key, can be corrected; institutions derive subject IDs publicly, so the next IDs are known in advance |
+| `effectiveAt` any non-zero `uint64`; a no-op test that ignores it | At most 2^40 - 1, and a new `effectiveAt` alone makes a new version (PUB-2, PUB-7) | A time in milliseconds reverts, and a wrong time can be corrected on its own |
+| Labels of up to 128 bytes | Up to 256 bytes, in versions and release headers (PUB-4, REL-3) | 128 bytes hold about 42 characters of Chinese, Japanese, Korean or Thai, and one label over the limit reverts its whole batch |

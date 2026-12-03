@@ -13,7 +13,7 @@ Pages, NatSpec and comments use one name for each idea: the term in this table.
 | Record | What the institution says about a subject. On-chain it is a sequence of versions. |
 | Version | One published state of a record: content hash, schema, locations, label, publisher and times. Numbered from 1 per subject. |
 | Sequence | A version's position in the registry's publish order, numbered from 1 across all subjects. |
-| Record type | The kind of record, such as `PUBLIC_ENTITY`. Fixed for a subject by its first version. |
+| Record type | The kind of record, such as `PUBLIC_ENTITY`. Set for a subject by its first version; the owner can set another while none of the subject's versions is live. |
 | Schema | The JSON Schema a record's content follows, named by a literal such as `PUBLIC_ENTITY_V1`. |
 | Canonicalization | The rule that turns content into the exact bytes that are hashed, such as `RFC8785_JCS`. |
 | Literal | The printable ASCII name of a schema, record type or canonicalization. Its ID is `keccak256` of the literal. |
@@ -21,7 +21,7 @@ Pages, NatSpec and comments use one name for each idea: the term in this table.
 | Location | Where the content can be fetched: an IPFS CID, an Arweave transaction ID, or both. |
 | CID | An IPFS content identifier, stored in binary CIDv1 form. |
 | Arweave ID | The 32 raw bytes of an Arweave transaction ID. |
-| Label | An optional UTF-8 title of up to 128 bytes, readable without fetching the content. |
+| Label | An optional UTF-8 title of up to 256 bytes, readable without fetching the content. |
 | Release | A numbered batch of versions, opened, filled and sealed, with a manifest that lists its files. |
 | Manifest | The release's file inventory with hashes, referenced from the release header. |
 | Deletion | The owner's removal of a version's CID, Arweave ID and label from state. The version's hashes and lineage stay, marked deleted. |

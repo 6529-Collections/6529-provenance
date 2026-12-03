@@ -46,6 +46,9 @@ library that stores schema documents as contract code. Rule IDs below, such as `
   slot 3; a registry is frozen when the freeze time is not 0.
 - `_checkChanged` reads only the digest unless it matches the latest version's, so an ordinary
   update pays for one storage read on top of its writes.
+- `_advanceSubject` checks who may set a record type only when the input's type differs from the
+  subject's: the owner, while `liveVersionCount` is 0 (PUB-6). A version under the subject's own
+  type pays nothing for the rule.
 - An open release's record count is not stored; `getRelease` computes it from the sequence
   count. `sealRelease` stores it.
 - [`ProvenanceRegistry.code.json`](../test/snapshots/ProvenanceRegistry.code.json) records the

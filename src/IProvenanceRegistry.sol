@@ -27,9 +27,9 @@ interface IProvenanceRegistry is IERC165 {
     }
 
     /// @notice One record version to publish.
-    /// @dev At least one of `cid` and `arweaveId` is present. `expectedVersion` is the
-    /// subject's version count before this publish (0 for a new subject), which makes a replayed
-    /// or reordered batch revert instead of adding versions.
+    /// @dev At least one of `cid` and `arweaveId` is present. `effectiveAt` is in seconds, from 1
+    /// to 2^40 - 1. `expectedVersion` is the subject's version count before this publish (0 for a
+    /// new subject), which makes a replayed or reordered batch revert instead of adding versions.
     struct RecordInput {
         bytes32 subjectId;
         bytes32 recordType;
@@ -63,8 +63,9 @@ interface IProvenanceRegistry is IERC165 {
     }
 
     /// @notice A subject's summary.
-    /// @dev `recordType` is fixed by the subject's first version. `firstSequence` is the
-    /// sequence of that version.
+    /// @dev `recordType` is set by the subject's first version. The owner can set another one
+    /// with a version it publishes while the subject has no live version (rule PUB-6).
+    /// `firstSequence` is the sequence of the first version.
     /// `liveVersionCount` is the number of versions not deleted. `deletionId` is the most recent
     /// deletion of the whole subject, or 0; it stays after a new version restores the subject.
     struct Subject {
@@ -381,17 +382,20 @@ interface IProvenanceRegistry is IERC165 {
     /// @notice A record or release names no storage location: no CID and no Arweave ID.
     error NoStorageLocation();
 
-    /// @notice A label is longer than 128 bytes.
+    /// @notice A label is longer than 256 bytes.
     /// @param length The label's length in bytes.
     error LabelTooLong(uint256 length);
 
     /// @notice The subject ID is zero.
     error InvalidSubject();
 
-    /// @notice `effectiveAt` is zero.
-    error InvalidEffectiveAt();
+    /// @notice `effectiveAt` is zero or above 2^40 - 1. A time in milliseconds is above that
+    /// bound.
+    /// @param effectiveAt The value given.
+    error InvalidEffectiveAt(uint64 effectiveAt);
 
-    /// @notice The record's type differs from the type the subject was created with.
+    /// @notice The record's type differs from the subject's. Only the owner can set another
+    /// type, and only while the subject has no live version (rule PUB-6).
     /// @param subjectId The subject.
     /// @param expected The subject's record type.
     /// @param actual The record type in the input.
@@ -403,7 +407,8 @@ interface IProvenanceRegistry is IERC165 {
     /// @param actual The subject's count.
     error VersionMismatch(bytes32 subjectId, uint32 expected, uint32 actual);
 
-    /// @notice The version would repeat the latest version's digest and storage locations.
+    /// @notice The version would repeat the latest version, which is not deleted: the same
+    /// schema, content hash, `effectiveAt`, locations and label (rule PUB-7).
     /// @param subjectId The subject.
     error UnchangedRecord(bytes32 subjectId);
 

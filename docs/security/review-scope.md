@@ -55,10 +55,9 @@ Do not report these again unless you show they are worse than stated:
 - Every Slither finding in [slither-triage.md](slither-triage.md) and every surviving mutant in
   [mutation-triage.md](mutation-triage.md), each with its reason.
 - Errors without arguments: `RegistryFrozen`, `EmptyBatch`, `NoStorageLocation`,
-  `InvalidSubject`, `InvalidEffectiveAt` and `RegistryFull`. The first five name the one fact
-  that failed. `RegistryFull` does not say which of its seven counters is full: the release,
-  sequence, version, schema, record type, canonicalization or deletion count. Changing it
-  changes the ABI.
+  `InvalidSubject` and `RegistryFull`. The first four name the one fact that failed.
+  `RegistryFull` does not say which of its seven counters is full: the release, sequence,
+  version, schema, record type, canonicalization or deletion count. Changing it changes the ABI.
 - Findings of automated reviews by LLM agents, in November 2026, were fixed or recorded as known
   issues on these pages. They are not an audit, and they are not listed below as assurance.
 - Open issues labelled

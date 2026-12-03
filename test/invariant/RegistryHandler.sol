@@ -37,6 +37,8 @@ contract RegistryHandler is Test {
     mapping(bytes32 => mapping(uint32 => bytes32)) public ghostLineage;
     /// Hash of the fields deletion clears, recorded when it was published.
     mapping(bytes32 => mapping(uint32 => bytes32)) public ghostContent;
+    /// The record type of each subject: set by its first version, and changed only by
+    /// `setRecordType`, where the owner publishes while no version is live (PUB-6).
     mapping(bytes32 => bytes32) public ghostRecordType;
 
     uint256 public calls;
@@ -44,6 +46,8 @@ contract RegistryHandler is Test {
     uint256 public deletions;
     uint256 public sealedReleases;
     uint256 public refusedRestores;
+    uint256 public recordTypeChanges;
+    uint256 public refusedRecordTypeChanges;
 
     constructor(ProvenanceRegistry registry_, RegistryIndexer indexer_, address owner_, address publisher_) {
         registry = registry_;
@@ -78,7 +82,7 @@ contract RegistryHandler is Test {
         if (seed % 3 == 0) h.arweaveId = keccak256(abi.encode("ar", seed));
         else h.manifestCid = _cid(seed);
         if (seed % 5 == 0) h.rootCid = _cid(seed ^ 1);
-        h.label = string(new bytes(seed % 40));
+        h.label = string(new bytes(seed % 257));
         vm.prank(_writer(seed));
         registry.openRelease(h);
     }
@@ -112,9 +116,48 @@ contract RegistryHandler is Test {
         vm.prank(writer);
         registry.publish(releaseId, batch);
         publishedVersions += n;
+        _recordGhosts(batch, releaseId, writer);
+    }
 
-        // Record each version's ghost hashes from what was sent.
-        for (uint256 i; i < n; ++i) {
+    /// The owner gives a subject with no live version another registered record type (PUB-6).
+    /// The same input from a publisher key must revert first.
+    function setRecordType(uint256 seed) external syncLogs {
+        uint32 releaseId = registry.openReleaseId();
+        if (ghostFrozen || releaseId == 0) return;
+        // The first subject from the seed on that has versions and none live.
+        bytes32 subjectId;
+        uint32 count;
+        for (uint256 i; i < SUBJECT_POOL && count == 0; ++i) {
+            bytes32 candidate = pool[(seed % SUBJECT_POOL + i) % SUBJECT_POOL];
+            uint32 n = _versionCount(candidate);
+            if (n != 0 && registry.subject(candidate).liveVersionCount == 0) (subjectId, count) = (candidate, n);
+        }
+        if (count == 0) return;
+        uint256 typeCount = registry.recordTypeCount();
+        bytes32 newType = registry.recordTypeAt(seed % typeCount);
+        if (newType == ghostRecordType[subjectId]) newType = registry.recordTypeAt((seed % typeCount + 1) % typeCount);
+
+        IProvenanceRegistry.RecordInput[] memory batch = new IProvenanceRegistry.RecordInput[](1);
+        batch[0] = _record(subjectId, 0, count, seed);
+        batch[0].recordType = newType;
+        if (registry.isPublisher(publisher)) {
+            vm.prank(publisher);
+            try registry.publish(releaseId, batch) {
+                ghostUnauthorizedWrite = true;
+            } catch {}
+            vm.getRecordedLogs();
+            ++refusedRecordTypeChanges;
+        }
+        vm.prank(owner);
+        registry.publish(releaseId, batch);
+        publishedVersions += 1;
+        ++recordTypeChanges;
+        _recordGhosts(batch, releaseId, owner);
+    }
+
+    /// Records each published version's ghost hashes, and its subject's type, from what was sent.
+    function _recordGhosts(IProvenanceRegistry.RecordInput[] memory batch, uint32 releaseId, address writer) internal {
+        for (uint256 i; i < batch.length; ++i) {
             IProvenanceRegistry.RecordInput memory r = batch[i];
             uint32 version = r.expectedVersion + 1;
             ghostRecordType[r.subjectId] = r.recordType;
@@ -383,22 +426,24 @@ contract RegistryHandler is Test {
         }
     }
 
-    /// @dev A valid input for `subjectId`. The content nonce makes every digest unique, so no
-    /// version repeats its predecessor (rule PUB-7).
+    /// @dev A valid input for `subjectId`, under the subject's own record type once it has one.
+    /// The content nonce makes every digest unique, so no version repeats its predecessor (rule
+    /// PUB-7). `effectiveAt` spans 1 to 2^40 - 1 (PUB-2), and labels 0 to 256 bytes (PUB-4).
     function _record(bytes32 subjectId, uint256 kind, uint32 expectedVersion, uint256 seed)
         internal
         returns (IProvenanceRegistry.RecordInput memory r)
     {
         bytes32 digest = keccak256(abi.encode("content", ++nonce, seed));
+        bytes32 subjectType = ghostRecordType[subjectId];
         r.subjectId = subjectId;
-        r.recordType = recordTypes[kind];
+        r.recordType = subjectType != bytes32(0) ? subjectType : recordTypes[kind];
         r.schemaId = schemas[kind];
         r.contentHash = IProvenanceRegistry.HashRef(uint16(1 + seed % 2), digest, jcs);
-        r.effectiveAt = uint64(1 + seed % 4_000_000_000);
+        r.effectiveAt = uint64(1 + seed % type(uint40).max);
         uint256 location = seed % 3;
         if (location != 1) r.cid = _cid(uint256(digest));
         if (location != 0) r.arweaveId = keccak256(abi.encode("arweave", digest));
-        r.label = string(new bytes((seed >> 16) % 129));
+        r.label = string(new bytes((seed >> 16) % 257));
         r.expectedVersion = expectedVersion;
     }
 

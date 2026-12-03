@@ -230,6 +230,9 @@ State answers every question above. A few historical questions need the ordered 
 - Ownership transfers that were proposed and then cancelled or replaced. State holds only the
   pending owner now; `OwnershipTransferStarted` records each proposal.
 - A deleted version's CID, Arweave ID and label, which only the `RecordPublished` event keeps.
+- The record type a subject had before the owner set another (rule PUB-6). `subject(subjectId)`
+  returns the current type; topic 2 of each version's `RecordPublished` event is the type it was
+  published under.
 
 ## Rebuild from logs
 
@@ -240,7 +243,7 @@ log order:
 
 | Event | Apply |
 | --- | --- |
-| `RecordPublished` | For a new subject, append it to the subject list with topic 2 as its record type. Store the version, add 1 to the subject's live count, clear its deleted flag, and take the version and sequence counts from `record`. |
+| `RecordPublished` | Append a new subject to the subject list. Set the subject's record type to topic 2 (PUB-6). Store the version, add 1 to the live count, clear the deleted flag, and take the version and sequence counts from `record`. |
 | `VersionsDeleted` | For each version from `fromVersion` to `toVersion` not deleted yet: set `deleted`, set `deletionId` to topic 2, and clear its CID, Arweave ID and label. Subtract `deletedCount` from the subject's live count. Append the deletion to the log. |
 | `SubjectDeleted` | Do the same for versions 1 to `versionCount`. Set the subject's deleted flag and `deletionId`, and its live count to 0. Append the deletion, with `wholeSubject` true. |
 | `ReleaseOpened` | Store the release header; it is the open release. |

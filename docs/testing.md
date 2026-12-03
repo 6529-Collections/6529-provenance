@@ -11,7 +11,7 @@ and a fork test publishes through a real Safe on a mainnet fork.
 forge test
 ```
 
-The full suite runs 201 tests, including the stateful invariants at 256 runs of 128 calls each.
+The full suite runs 211 tests, including the stateful invariants at 256 runs of 128 calls each.
 It skips the Safe fork tests unless `FORK_RPC_URL` is set. On 28 November 2026 it took 57 seconds
 on a 48-thread Windows machine. The invariants take most of that time; to skip them:
 
@@ -31,7 +31,7 @@ FOUNDRY_PROFILE=deep forge test
 | Layer | Files | What it checks |
 | --- | --- | --- |
 | Unit | `Releases.t.sol`, `Publish.t.sol`, `Registries.t.sol`, `Deletion.t.sol`, `Authority.t.sol`, `Reads.t.sol`, `SSTORE2.t.sol`, `Widths.t.sol` | Every rule in the [specification](specification.md), each test named by the rule it tests. Every revert is checked with its exact error and arguments. |
-| Property | `Fuzz.t.sol` | Each input rule against an independent predicate on random inputs: CIDs, labels, hash algorithms, literals, `expectedVersion`, paging, `findCurrent` over 50 to 100 versions, schema documents up to 60,000 bytes, and exact round-trips of published versions. |
+| Property | `Fuzz.t.sol` | Each input rule against an independent predicate on random inputs: CIDs, labels, hash algorithms, `effectiveAt`, literals, `expectedVersion`, paging, `findCurrent` over 50 to 100 versions, schema documents up to 60,000 bytes, and exact round-trips of published versions. |
 | Stateful | `invariant/RegistryInvariants.t.sol`, `invariant/RegistryHandler.sol` | INV-1 to INV-9 over random histories of every write, with CIDs of every allowed length. The handler also tries the writes that must revert; see below the table. |
 | Symbolic | `symbolic/RegistrySymbolic.t.sol` | Halmos proofs over every value of their inputs, within the bounds in [Symbolic proofs](#symbolic-proofs): authority, the freeze, the `UnchangedRecord` rule, the CID and literal rules, deletion and `current`. See [Symbolic proofs](#symbolic-proofs). |
 | Second fuzzer | `medusa/RegistryMedusa.sol`, `medusa/RegistryMedusa.t.sol` | A harness with its own model of which calls succeed and which versions are deleted, run by Medusa and by Forge. See [Second fuzzer](#second-fuzzer). |
@@ -46,14 +46,17 @@ FOUNDRY_PROFILE=deep forge test
 | Tools | `tools/test_tools.py` | The NatSpec, Slither, link, rule, snapshot, mutation and writing checkers, including that each one reports the faults it exists to find. |
 
 The handler's histories cover releases, batches, single and range deletions, subject deletions,
-key changes, owner transfers left pending, accepted or cancelled, all three registrations,
-freezes and successors. It also makes these calls, each of which must revert:
+record type changes, key changes, owner transfers left pending, accepted or cancelled, all three
+registrations, freezes and successors. Labels run from 0 to 256 bytes and `effectiveAt` from 1 to
+2^40 - 1. It also makes these calls, each of which must revert:
 
 - every write, as a stranger;
 - every owner-only write, as a publisher key and as a pending owner;
 - every write a freeze forbids, after a freeze;
 - a second `declareSuccessor`;
-- a batch from a publisher key over a deleted subject.
+- a batch from a publisher key over a deleted subject;
+- a version with another record type from a publisher key, for a subject with no live version,
+  before the owner publishes the same version (PUB-6).
 
 The invariant handler has its own test. `test_HandlerPathsReachState` drives each of its actions
 once and checks that each one changed state. A campaign that passes therefore did more than make
@@ -61,7 +64,7 @@ calls that returned early.
 
 ## Symbolic proofs
 
-[`test/symbolic/RegistrySymbolic.t.sol`](../test/symbolic/RegistrySymbolic.t.sol) holds 20 proofs.
+[`test/symbolic/RegistrySymbolic.t.sol`](../test/symbolic/RegistrySymbolic.t.sol) holds 21 proofs.
 [Halmos](https://github.com/a16z/halmos) checks each one for every value of its arguments, where a
 fuzzer tries a sample. Each proof names the rules it proves, and the
 [specification](specification.md) lists the proofs beside those rules. Forge skips them. Run them
@@ -78,12 +81,15 @@ bounds:
 
 - The authority and freeze proofs take any caller and any pending owner.
 - `check_UnchangedRuleIsExact` takes any two inputs. Each has any digest, algorithm, schema,
-  canonicalization, Arweave ID and CID content, a 36-byte or 34-byte CID or none, and one of
-  three labels.
+  canonicalization, `effectiveAt`, Arweave ID and CID content, a 36-byte or 34-byte CID or none,
+  and one of three labels.
+- `check_InvalidInputsRevert` takes any `effectiveAt`, 0 and values above 2^40 - 1 included.
 - `check_CidShapeRule` covers every CID content at each length from 30 to 66 bytes. A byte
   string cannot have a symbolic length, so each length is its own case.
 - `check_LiteralRule` covers every literal content at lengths 0, 1, 2, 32, 33, 128 and 129.
-- The deletion proofs take a subject of four versions with any of them already deleted.
+- The deletion proofs, and `check_OnlyTheOwnerSetsARecordTypeWithNoLiveVersion`, take a subject
+  of four versions with any of them already deleted. The record type proof also deletes the whole
+  subject or not, and sends the version as the owner or as a publisher key.
   `check_RangeDeletionIsExact` covers every range with bounds from 0 to 5, and
   `check_RangeOutsideTheVersionsReverts` every `uint32` range outside the versions.
 
@@ -201,8 +207,8 @@ every line and branch of `src/` not taken with its list, by file and source text
 miss the list does not name, and on a listed miss that is now covered, so the list below stays
 exact. Every function must be covered. The nightly workflow runs it.
 
-On 28 November 2026, on the code of this release, the run covered 480 of 481 lines in `src/`,
-every function and 108 of 109 branches. The line and the branch not taken:
+On 3 December 2026, on the current code, the run covered 483 of 484 lines in `src/`, every
+function and 109 of 110 branches. The line and the branch not taken:
 
 - The `revert NoCurrentVersion(subjectId)` after the loop in `current`. The line above it reverts
   when the live count is 0. Otherwise the loop returns the newest live version, so the line cannot
@@ -316,6 +322,9 @@ The prefix-only comparison of a 36-byte CID survived that check at first.
   and 74 with release 3's 3,321 records, up to 60 per transaction. Earlier test registries took the
   same path. No deletion, key
   change, ownership transfer or freeze has been sent on a live network.
+- The Sepolia registries run `v1.0.0-beta.1`. The rules changed since, PUB-2's bound on
+  `effectiveAt`, PUB-4's and REL-3's 256-byte labels, PUB-6's record type change and PUB-7's test
+  of `effectiveAt`, have run in these tests and on local nodes only.
 - The Halmos proofs cover every value of their inputs within the bounds in
   [Symbolic proofs](#symbolic-proofs): four versions per subject, and the listed CID and literal
   lengths. No proof covers an unbounded history, and no other prover, such as Certora or

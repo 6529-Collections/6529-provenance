@@ -211,6 +211,7 @@ contract RegistrySymbolicTest is RegistryFixture {
     function check_PublishedFieldsReadBackExactly(Fields memory f, bytes32 subjectId, bool asPublisher) public {
         _assumeShape(f);
         vm.assume(subjectId != bytes32(0) && f.digest != bytes32(0) && f.effectiveAt != 0);
+        vm.assume(f.effectiveAt <= type(uint40).max);
         vm.assume(f.cidKind != 0 || f.arweaveId != bytes32(0));
         IProvenanceRegistry.RecordInput memory input = _input(f, subjectId, 0);
         address caller = asPublisher ? publisher : owner;
@@ -233,8 +234,9 @@ contract RegistrySymbolicTest is RegistryFixture {
         assert(registry.subjectCount() == 1 && registry.subjectAt(0) == subjectId);
     }
 
-    /// PUB-2, PUB-3: an input with a zero subject, an unknown hash algorithm, a zero digest, a
-    /// zero `effectiveAt` or no location reverts, with the error for the first check it fails.
+    /// PUB-2, PUB-3: an input with a zero subject, an unknown hash algorithm, a zero digest, an
+    /// `effectiveAt` of zero or above 2^40 - 1, or no location reverts, with the error for the
+    /// first check it fails.
     function check_InvalidInputsRevert(Fields memory f, bytes32 subjectId, uint16 algorithm) public {
         _assumeShape(f);
         IProvenanceRegistry.RecordInput memory input = _input(f, subjectId, 0);
@@ -244,10 +246,11 @@ contract RegistrySymbolicTest is RegistryFixture {
 
         bool hashOk = _and(_or(algorithm == 1, algorithm == 2), f.digest != bytes32(0));
         bool located = _or(f.cidKind != 0, f.arweaveId != bytes32(0));
-        assert(ok == _and(_and(subjectId != bytes32(0), hashOk), _and(f.effectiveAt != 0, located)));
+        bool timeOk = _and(f.effectiveAt != 0, f.effectiveAt <= type(uint40).max);
+        assert(ok == _and(_and(subjectId != bytes32(0), hashOk), _and(timeOk, located)));
         if (subjectId == bytes32(0)) assert(err == IProvenanceRegistry.InvalidSubject.selector);
         else if (!hashOk) assert(err == IProvenanceRegistry.InvalidHash.selector);
-        else if (f.effectiveAt == 0) assert(err == IProvenanceRegistry.InvalidEffectiveAt.selector);
+        else if (!timeOk) assert(err == IProvenanceRegistry.InvalidEffectiveAt.selector);
         else if (!located) assert(err == IProvenanceRegistry.NoStorageLocation.selector);
     }
 
@@ -263,9 +266,9 @@ contract RegistrySymbolicTest is RegistryFixture {
     }
 
     /// PUB-7: a second version reverts with `UnchangedRecord` exactly when it matches the latest
-    /// version in schema, algorithm, digest, canonicalization, CID, Arweave ID and label, and
-    /// the latest version is not deleted. `effectiveAt` does not count. Proved for every pair of
-    /// inputs, across both stored CID forms.
+    /// version in schema, algorithm, digest, canonicalization, `effectiveAt`, CID, Arweave ID and
+    /// label, and the latest version is not deleted. Proved for every pair of inputs, across both
+    /// stored CID forms.
     function check_UnchangedRuleIsExact(Fields memory a, Fields memory b, bool deleteFirst) public {
         _assumeValid(a);
         _assumeValid(b);
@@ -283,7 +286,10 @@ contract RegistrySymbolicTest is RegistryFixture {
         bool sameCid = _and(a.cidKind == b.cidKind, _or(a.cidKind == 0, _and(a.cidWord == b.cidWord, headSame)));
         bool sameHash =
             _and(_and(a.digest == b.digest, a.sha256 == b.sha256), a.altCanonicalization == b.altCanonicalization);
-        bool sameRest = _and(_and(a.altSchema == b.altSchema, a.arweaveId == b.arweaveId), a.label == b.label);
+        bool sameRest = _and(
+            _and(a.altSchema == b.altSchema, a.arweaveId == b.arweaveId),
+            _and(a.label == b.label, a.effectiveAt == b.effectiveAt)
+        );
         bool same = _and(_and(!deleteFirst, sameHash), _and(sameRest, sameCid));
         assert(ok == !same);
         assert(_or(ok, err == IProvenanceRegistry.UnchangedRecord.selector));
@@ -453,6 +459,33 @@ contract RegistrySymbolicTest is RegistryFixture {
         assert(registry.current(SUBJECT_A).version == 5);
     }
 
+    /// PUB-6: a version with another record type publishes exactly when the owner sends it while
+    /// the subject has no live version, whether the subject is deleted as a whole or each of its
+    /// versions is. It then sets the subject's type; otherwise it reverts with
+    /// `RecordTypeMismatch` and the type stays.
+    function check_OnlyTheOwnerSetsARecordTypeWithNoLiveVersion(uint8 mask, bool wholeSubject, bool asPublisher)
+        public
+    {
+        _publishFour();
+        _deleteMask(mask);
+        if (wholeSubject) {
+            vm.prank(owner);
+            registry.deleteSubject(SUBJECT_A, bytes32("r"));
+        }
+        IProvenanceRegistry.RecordInput memory input = record(SUBJECT_A, "retyped", 4);
+        input.recordType = publicRelation;
+        uint32 releaseId = openRelease();
+        (bool ok, bytes4 err) = _call(
+            _pickAddress(asPublisher, publisher, owner), abi.encodeCall(registry.publish, (releaseId, one(input)))
+        );
+
+        bool noneLive = _or(wholeSubject, mask & 15 == 15);
+        assert(ok == _and(!asPublisher, noneLive));
+        assert(_or(ok, err == IProvenanceRegistry.RecordTypeMismatch.selector));
+        assert(registry.subject(SUBJECT_A).recordType == _pick(ok, publicRelation, publicEntity));
+        assert(registry.subject(SUBJECT_A).versionCount == 4 + _toUint(ok));
+    }
+
     /// DEL-8: `current` is the highest version not deleted, and reverts when none is live.
     function check_CurrentIsTheLatestLiveVersion(uint8 mask) public {
         _publishFour();
@@ -572,7 +605,7 @@ contract RegistrySymbolicTest is RegistryFixture {
 
     function _assumeValid(Fields memory f) internal pure {
         _assumeShape(f);
-        vm.assume(f.digest != bytes32(0) && f.effectiveAt != 0);
+        vm.assume(f.digest != bytes32(0) && f.effectiveAt != 0 && f.effectiveAt <= type(uint40).max);
         vm.assume(f.cidKind != 0 || f.arweaveId != bytes32(0));
     }
 

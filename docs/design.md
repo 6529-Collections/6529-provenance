@@ -40,7 +40,7 @@ registry (REG-1). Each subject has numbered versions, and `expectedVersion` stop
 from racing on the same subject (PUB-5). Releases carry a manifest hash and an exact record count
 (REL-3, REL-6).
 
-The cost is one deployment per institution: 5,190,600 gas on Anvil under the Osaka rules
+The cost is one deployment per institution: 5,222,404 gas on Anvil under the Osaka rules
 ([gas.md](gas.md#whole-transactions)).
 
 ## Ownership in two steps, and no renounce
@@ -67,6 +67,12 @@ range, the number removed, the time and a reason digest (DEL-7). A reader sees t
 deleted, when, and which document explains it. Only the owner deletes (DEL-1), and only the owner
 can publish to a deleted subject again (DEL-6), so a publisher key cannot undo a takedown.
 [SECURITY.md](../SECURITY.md#known-limits) lists what a deletion cannot remove.
+
+Deletion is also how the owner corrects a subject's record type. Once no version of the subject is
+live, the owner's next version can carry another type, and the subject takes it (PUB-6). An
+institution that derives subject IDs from the type keeps the right ID for each record, even after
+a mistake or a stolen key put the wrong type on it. A publisher key cannot set a type, and while a
+version is live the owner cannot either, so a live record never changes type under its readers.
 
 ## Every stored field in state and in events
 
@@ -165,7 +171,8 @@ wider field would add a fifth word to every version, and new storage is most of 
 - The canonicalization position has the 2 bytes left in the second word, so at most 65,535
   canonicalizations can be registered (REG-6).
 - Publish, open, seal and registration times are `uint40` seconds, which last past the year
-  36000.
+  36000. `effectiveAt` keeps 8 bytes, the `uint64` of the ABI, and the registry accepts it up to
+  the same `uint40` maximum (PUB-2), which refuses a time in milliseconds.
 
 `test/Widths.t.sol` takes positions, deletion IDs and log indexes past 16 bits and the counters
 to their 32-bit limits. The mutation campaign checks that a truncated width fails a test

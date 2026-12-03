@@ -56,6 +56,7 @@ In scope: Solidity under `src/`, the deployment script under `script/`, and the 
 | --- | --- | --- |
 | An outsider publishes, deletes or registers | Every write checks the caller: owner, or owner and publisher keys (rules REL-1, REG-1, DEL-1, AUT-3). The invariant suite tries every write as an unauthorized account. | None known inside the contract. |
 | A stolen publisher key publishes false records | The owner revokes the key with `setPublisher(key, false)`. Every version keeps its `publisher`, and the publisher log keeps each grant and revocation with its time. The owner can delete those versions. A key cannot restore a subject the owner deleted (DEL-6). | The key publishes freely until revoked, including new versions over deleted versions of a subject that is not itself deleted. Versions it wrote stay in the chain's history even after deletion. |
+| A stolen publisher key takes the next subject IDs under the wrong record type | The owner deletes the subject's versions, then publishes its next version with the right type (PUB-6). A key cannot set a record type. | The deleted versions keep their numbers, and their `RecordPublished` events keep the wrong type. |
 | A stolen publisher key gets in the way of the owner's releases | The owner can seal any open release (REL-7) and revoke the key with `setPublisher(key, false)`. | Until the key is revoked, it can open a release again as soon as the owner seals one. It can also add to or seal the owner's open release. The owner has to notice and act. |
 | A stolen or misused owner account | Nothing in the contract. The owner can publish, delete, register names, manage keys, freeze and hand over ownership. | Whoever controls the owner account controls the registry. Use a Safe with a threshold and independent signers. |
 | A registered name is taken with the wrong schema | Only the owner registers (REG-1); registrations are permanent (REG-3). | A wrong registration by the owner cannot be corrected; register a new literal, such as `_V2`. |
@@ -86,10 +87,15 @@ In scope: Solidity under `src/`, the deployment script under `script/`, and the 
 - The contract checks form and authority only. It checks who calls and the form of each input. It
   does not check that a CID names the content with the given digest, that content is pinned, that
   JSON follows its schema, or that what a record says is true.
-- Labels are not checked as UTF-8. A label is any bytes up to 128 long; display code must
+- Labels are not checked as UTF-8. A label is any bytes up to 256 long; display code must
   handle invalid UTF-8.
-- `effectiveAt` is the institution's assertion. It is not checked against block time or other
-  versions.
+- `effectiveAt` is the institution's assertion. The registry checks only that it is 1 to
+  2^40 - 1 seconds, which refuses a time in milliseconds (PUB-2). It is not checked against block
+  time, and a version can state an earlier time than the version before it.
+- A subject's record type can change. The owner can publish a version with another type while
+  none of the subject's versions is live (PUB-6). State keeps only the current type; each
+  earlier version's type is in its `RecordPublished` event
+  ([integrators.md](docs/integrators.md#what-needs-the-logs)).
 - `deleteSubject` reads versions from the newest down to the oldest live one. Its cost grows
   with the live versions and with the deleted versions above the oldest live one. One call
   handles a bounded history under the transaction gas cap. A longer or sparse history is deleted

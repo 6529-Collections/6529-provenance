@@ -6,7 +6,32 @@ mainnet.
 
 ## Unreleased
 
-No change to the contract; the runtime code hash stays `0xcb3d…1bd5`.
+The contract changes below are for the next release candidate, `1.0.0-beta.2`. Runtime code hash
+`0x46f68fc80d2e8bb2c7581aea3418a6e1c8d5a3f5dd0a2fc123ff16154cd429c9`, 23,553 bytes. No function
+changed, so the interface ID of `IProvenanceRegistry` stays `0xbaf53c64`; compare code hashes to
+tell the builds apart. The Sepolia Museum registry stays on `v1.0.0-beta.1` and keeps its rules.
+
+### Contract
+
+- The owner can set another record type for a subject with no live version, by publishing its
+  next version under that type (PUB-6, INV-5). A publisher key cannot. A subject published under
+  the wrong type, by mistake or with a stolen key, can then be corrected without giving up its ID.
+- `effectiveAt` above 2^40 - 1 reverts, so a time in milliseconds is refused (PUB-2).
+  `InvalidEffectiveAt` carries the value: `InvalidEffectiveAt(uint64)`, selector `0x8fa3c40b`,
+  where `InvalidEffectiveAt()` was `0xb9fb57e8`.
+- A different `effectiveAt` alone makes a new version, so a wrong time can be corrected on its own
+  (PUB-7).
+- Labels of versions and release headers take up to 256 bytes, from 128 (PUB-4, REL-3).
+- The NatSpec at the head of `ProvenanceRegistry.sol` names the SHA-256 precompile among the
+  accounts the registry touches.
+- Gas: each published record costs 59 gas more, and the deployment 31,804 more
+  ([gas.md](docs/gas.md)). No gas ceiling changed. Storage layout and events are unchanged.
+- [review-dispositions.md](docs/security/review-dispositions.md) records the three contract
+  points of HugoFaz's comments of 1 December 2026 as fixed, and
+  [publishing.md](docs/publishing.md#correct-a-subjects-record-type) gives the steps to correct a
+  record type.
+
+### Docs and tools
 
 - [publishing.md](docs/publishing.md) puts a release's registrations before `openRelease`, which
   reverts on a first release otherwise.

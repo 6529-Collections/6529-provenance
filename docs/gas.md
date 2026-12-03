@@ -24,10 +24,9 @@ registry directly. The compiler target and the execution rules are separate sett
 - The registry is compiled for Cancun (`evm_version` in `foundry.toml`), the bytecode that is
   deployed on every chain.
 - `gas_bench.py` executes that bytecode on an Anvil node set to Osaka, the rules mainnet has run
-  since the Fusaka fork of 3 December 2025. It last ran on 28 November 2026, on the code of this
-  release.
+  since the Fusaka fork of 3 December 2025. It last ran on 3 December 2026, on the current code.
 - `forge test` executes with the compiler target, Cancun. Osaka changes no opcode or storage cost
-  these calls use: on 28 November 2026 every figure in `Gas.t.sol` was the same with
+  these calls use: on 3 December 2026 every figure in `Gas.t.sol` was the same with
   `--evm-version osaka`.
 
 The Glamsterdam figures were measured on Sepolia, including transactions sent through a Safe.
@@ -38,15 +37,15 @@ Anvil, Osaka hardfork, each record with a 36-byte CID and no Arweave ID:
 
 | Transaction | Gas used | Calldata bytes |
 | --- | ---: | ---: |
-| Deploy `ProvenanceRegistry` | 5,190,600 | 23,879 |
+| Deploy `ProvenanceRegistry` | 5,222,404 | 24,026 |
 | `registerCanonicalization` | 122,025 | 164 |
 | `registerRecordType` | 121,167 | 100 |
 | `registerSchema`, hash and CID only | 242,782 | 388 |
 | `openRelease` | 243,315 | 484 |
-| `publish`, 1 new subject | 213,539 | 612 |
-| `publish`, 40 new subjects with 55-byte labels | 8,930,800 | 23,140 |
-| `publish`, 60 new subjects without labels | 9,263,297 | 30,820 |
-| `publish`, 60 new versions of those subjects | 7,025,021 | 30,820 |
+| `publish`, 1 new subject | 213,598 | 612 |
+| `publish`, 40 new subjects with 55-byte labels | 8,933,160 | 23,140 |
+| `publish`, 60 new subjects without labels | 9,266,837 | 30,820 |
+| `publish`, 60 new versions of those subjects | 7,028,561 | 30,820 |
 | `sealRelease` | 66,315 | 68 |
 
 Per record in a batch, that is about 223,000 gas for a new subject with a label, 154,000 without
@@ -59,11 +58,11 @@ From cold storage, with the CALL itself:
 
 | Operation | Gas | Ceiling in `Gas.t.sol` |
 | --- | ---: | ---: |
-| Publish 1 new subject, no label | 173,569 | 177,000 |
-| Publish 1 new subject, 55-byte label | 241,197 | 246,000 |
-| Publish 1 new subject, CID and Arweave ID | 195,690 | 200,000 |
-| Publish 1 new version, no label | 131,532 | 134,000 |
-| Publish 50 new subjects with labels | 10,879,688 | 11,100,000 |
+| Publish 1 new subject, no label | 173,628 | 177,000 |
+| Publish 1 new subject, 55-byte label | 241,256 | 246,000 |
+| Publish 1 new subject, CID and Arweave ID | 195,749 | 200,000 |
+| Publish 1 new version, no label | 131,591 | 134,000 |
+| Publish 50 new subjects with labels | 10,882,638 | 11,100,000 |
 | `openRelease` | 204,596 | 209,000 |
 | `sealRelease`, which writes `sealedBy` to a new word | 47,985 | 49,000 |
 | `deleteVersion`, with its deletion record, before refunds | 117,696 | 120,000 |
@@ -75,10 +74,11 @@ From cold storage, with the CALL itself:
 | `registerSchema` with a 21,984-byte document stored on-chain | 4,896,632 | 5,000,000 |
 | `supportsInterface`, called from another account | 3,646 | 3,750 |
 
-Every row was measured on 28 November 2026 on the code of this release, with
+Every row was measured on 3 December 2026 on the current code, with
 `forge test --match-path test/Gas.t.sol -vv` under Foundry 1.7.1, which prints each figure. The
-whole-transaction table was measured the same day on the same code, 23,406 bytes of runtime
-code.
+whole-transaction table was measured the same day on the same code, 23,553 bytes of runtime
+code. Against release `v1.0.0-beta.1`, each record costs 59 gas more, for the check on
+`effectiveAt` (rule PUB-2), and the deployment 31,804 more.
 
 Most of a record's cost is new storage, at 22,100 gas per word written for the first time. A
 version writes 4 words with a 36-byte CID, and a new subject writes 2 more; the
@@ -172,7 +172,7 @@ of each.
 | New subject, 55-byte label (9 new words) | about 223,000 | 1,013,882 |
 | New version, no label (4 new words, 1 rewrite) | about 117,000 | 475,511 |
 | `openRelease`, execution | 204,596 | 931,187 |
-| Deployment (23,406 bytes of runtime code) | 5,190,600 | 36,757,278 |
+| Deployment of release `v1.0.0-beta.1` (23,406 bytes of runtime code) | 5,190,600 | 36,757,278 |
 
 From these figures the Museum's first release comes to about 470 million gas under these rules.
 State gas does not count against the 16,777,216 cap, so the block gas limit bounds a batch. One
