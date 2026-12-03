@@ -348,13 +348,29 @@ contract PublishTest is RegistryFixture {
         registry.deleteVersion(SUBJECT_B, 1, bytes32(0));
         vm.stopPrank();
 
-        // The same content as the deleted version, under the new type.
+        // The same content as the deleted version, under the new type. The event carries the new
+        // type in topic 2 and every field of version 2.
         IProvenanceRegistry.RecordInput memory a = record(SUBJECT_A, "a1", 1);
         a.recordType = publicRelation;
-        IProvenanceRegistry.Version memory anyVersion;
-        vm.expectEmit(true, true, true, false, address(registry));
-        emit IProvenanceRegistry.RecordPublished(SUBJECT_A, publicRelation, releaseId, anyVersion);
+        IProvenanceRegistry.Version memory expected = IProvenanceRegistry.Version({
+            version: 2,
+            sequence: 3,
+            releaseId: releaseId,
+            schemaId: a.schemaId,
+            contentHash: a.contentHash,
+            effectiveAt: a.effectiveAt,
+            publishedAt: uint40(block.timestamp),
+            publisher: owner,
+            deleted: false,
+            deletionId: 0,
+            cid: a.cid,
+            arweaveId: bytes32(0),
+            label: ""
+        });
+        vm.expectEmit(address(registry));
+        emit IProvenanceRegistry.RecordPublished(SUBJECT_A, publicRelation, releaseId, expected);
         publishOne(releaseId, a);
+        assertEq(keccak256(abi.encode(registry.latest(SUBJECT_A))), keccak256(abi.encode(expected)));
         IProvenanceRegistry.Subject memory s = registry.subject(SUBJECT_A);
         assertEq(s.recordType, publicRelation);
         assertFalse(s.deleted);

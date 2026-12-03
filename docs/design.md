@@ -71,8 +71,8 @@ can publish to a deleted subject again (DEL-6), so a publisher key cannot undo a
 Deletion is also how the owner corrects a subject's record type. Once no version of the subject is
 live, the owner's next version can carry another type, and the subject takes it (PUB-6). An
 institution that derives subject IDs from the type keeps the right ID for each record, even after
-a mistake or a stolen key put the wrong type on it. A publisher key cannot set a type, and while a
-version is live the owner cannot either, so a live record never changes type under its readers.
+a mistake or a stolen key put the wrong type on it. A publisher key cannot change a subject's type, and
+while a version is live the owner cannot either, so a live record never changes type under its readers.
 
 ## Every stored field in state and in events
 

@@ -243,7 +243,7 @@ log order:
 
 | Event | Apply |
 | --- | --- |
-| `RecordPublished` | Append a new subject to the subject list. Set the subject's record type to topic 2 (PUB-6). Store the version, add 1 to the live count, clear the deleted flag, and take the version and sequence counts from `record`. |
+| `RecordPublished` | Append the subject to the list on its first version. On every version, set its record type to topic 2 (PUB-6), store the version, add 1 to its live count, clear its deleted flag, and take the counts from `record`. |
 | `VersionsDeleted` | For each version from `fromVersion` to `toVersion` not deleted yet: set `deleted`, set `deletionId` to topic 2, and clear its CID, Arweave ID and label. Subtract `deletedCount` from the subject's live count. Append the deletion to the log. |
 | `SubjectDeleted` | Do the same for versions 1 to `versionCount`. Set the subject's deleted flag and `deletionId`, and its live count to 0. Append the deletion, with `wholeSubject` true. |
 | `ReleaseOpened` | Store the release header; it is the open release. |

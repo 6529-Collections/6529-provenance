@@ -136,6 +136,8 @@ contract RegistryHandler is Test {
         uint256 typeCount = registry.recordTypeCount();
         bytes32 newType = registry.recordTypeAt(seed % typeCount);
         if (newType == ghostRecordType[subjectId]) newType = registry.recordTypeAt((seed % typeCount + 1) % typeCount);
+        // setUp registers two types and registrations are distinct, so the type always changes.
+        assertTrue(newType != ghostRecordType[subjectId], "setRecordType picked the same type");
 
         IProvenanceRegistry.RecordInput[] memory batch = new IProvenanceRegistry.RecordInput[](1);
         batch[0] = _record(subjectId, 0, count, seed);
