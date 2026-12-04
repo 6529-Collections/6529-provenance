@@ -8,9 +8,11 @@ repository.
 
 No registry is deployed on mainnet. The commands below use `$REGISTRY` and `$RPC_URL`. To try
 them, use the Sepolia Museum registry in [deployments.md](deployments.md) with a Sepolia
-endpoint. The ABI is in [`IProvenanceRegistry.sol`](../src/IProvenanceRegistry.sol), and after
-`forge build` the JSON ABI is `out/IProvenanceRegistry.sol/IProvenanceRegistry.json`. The
-[glossary](glossary.md) defines the terms.
+endpoint. A read at an old block needs an endpoint that keeps that block's state
+([deployments.md](deployments.md#how-to-check-it) names one). The ABI is in
+[`IProvenanceRegistry.sol`](../src/IProvenanceRegistry.sol), and after `forge build` the JSON ABI
+is `out/IProvenanceRegistry.sol/IProvenanceRegistry.json`. The [glossary](glossary.md) defines the
+terms.
 
 ## Check an address
 
@@ -186,7 +188,7 @@ The registry does not define the manifest's format; the institution does. The co
 defines one, "6529-provenance release manifest v1"
 ([release-manifest.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/release-manifest.md)),
 and its `reconcileRelease` runs these steps. The Sepolia Museum registry's release 1 was checked
-this way ([deployments.md](deployments.md#sepolia-museum-registry)).
+this way ([deployments.md](deployments.md#how-to-check-it)).
 
 ## Frozen registries and successors
 

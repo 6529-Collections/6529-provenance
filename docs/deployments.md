@@ -1,19 +1,17 @@
 # Deployments
 
-Release `v1.0.0-beta.1` runs on one Sepolia registry, which holds the 6529 Network Museum's
-publication catalog as records of the draft provenance profile. Release 1 holds it under profile
-V1.1, and release 2, version 2 of every record, under profile V1.2. Release 3 adds 3,321 records
-from a later state of the catalog, also under V1.2. No registry runs on Ethereum mainnet, and
-nothing here is audited.
+The 6529 Network Museum's catalog is on one Sepolia registry of release `v1.0.0-beta.3`. Its
+release 1, sealed on 4 December 2026, holds the whole catalog: 3,467 records of the draft
+provenance profile V1.2, each at version 1. No registry runs on Ethereum mainnet, and nothing here
+is audited.
 
 Demo: [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) is a Sepolia test
-preview that has read this registry since 28 November 2026. The browser checks each record it shows
-against the chain, and each image against the release's file index, before showing it. The
-page is an independent reader of the same registry. On 29 November 2026 its `version` meta tag
-named
-[`6529seize-frontend` commit `d91c0af`](https://github.com/6529-Collections/6529seize-frontend/tree/d91c0af4634c14f5237e2fc124a4609b6c11ff53/lib/museum/onchain),
-which has a registry reader and verifier of its own and no dependency on the toolkit,
-`@6529-collections/provenance-core`.
+preview with a registry reader and verifier of its own and no dependency on the toolkit,
+`@6529-collections/provenance-core`. The browser checks each record it shows against the chain, and
+each image against the release's file index, before showing it. On 4 December 2026 the page still
+read the earlier [beta.1 registry](#earlier-test-registries): its `version` meta tag named
+[`6529seize-frontend` commit `81352c2`](https://github.com/6529-Collections/6529seize-frontend/blob/81352c2809f8beef6bd4168dcd99b6c6005304f4/lib/museum/onchain/constants.ts),
+whose reader names that registry.
 
 The content the registry points to is pinned on one service, 6529's IPFS node. The registry's
 hashes check a copy found anywhere else, but no copy is held outside 6529 yet, so the content stays
@@ -24,199 +22,197 @@ fetchable only while that service keeps it.
 | | |
 | --- | --- |
 | Chain | Sepolia, chain ID 11155111, which runs the Glamsterdam rules |
-| Registry | [`0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03`](https://eth-sepolia.blockscout.com/address/0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03) |
+| Registry | [`0xD21b24aE64D82685B0752db11Fe6af473999A55C`](https://eth-sepolia.blockscout.com/address/0xD21b24aE64D82685B0752db11Fe6af473999A55C) |
 | Owner | 2-of-3 Safe v1.4.1 [`0x87BD1Be4FbDEf9251C318b4870542217AA2AdB68`](https://eth-sepolia.blockscout.com/address/0x87BD1Be4FbDEf9251C318b4870542217AA2AdB68), owners `0x56ec02E81f5Cd36E49cA5382A5f55a00A4906F94`, `0xd4957eFe0D658A945D33e2D285D7ef103C3669de` and `0xe98BA252eA2f4cF9a4F16De84930b9E7Ec205553`, all throwaway Sepolia test keys |
-| Source | release `v1.0.0-beta.1`: runtime code hash `0xcb3d55665a7e9385d97c0bcbf69f0b0b8f8aaa0285aeadb19dfaa5f2705a1bd5`, 23,406 bytes, the values in [`ProvenanceRegistry.code.json`](../test/snapshots/ProvenanceRegistry.code.json) |
-| Source verification | [Sourcify, exact match](https://repo.sourcify.dev/11155111/0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03); [Blockscout, verified](https://eth-sepolia.blockscout.com/address/0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03?tab=contract); Etherscan: not verified yet, because it needs an Etherscan API key |
-| Salt | `keccak256("6529networkmuseum.sepolia.v1.0.0-beta.1")`, `0x7038f91757408bbaa52ffd97b547f9c7df871b95ba52ff0e32e4355af040374a` |
+| Source | release `v1.0.0-beta.3`, commit `943a3e7`: the runtime and creation code hashes in [`ProvenanceRegistry.code.json`](../test/snapshots/ProvenanceRegistry.code.json), `0x8db79d74b0818f766048928187d7d186a7688f0e1c3494bc6db122830207b958` (23,573 bytes) and `0x8122d59ae0291703e9dedcd72b949a77145bc68e56cad8e16f5f69a8344441ed` (24,014 bytes) |
+| Source verification | [Sourcify, exact match](https://repo.sourcify.dev/11155111/0xD21b24aE64D82685B0752db11Fe6af473999A55C) of the creation and runtime code; [Blockscout, verified](https://eth-sepolia.blockscout.com/address/0xD21b24aE64D82685B0752db11Fe6af473999A55C?tab=contract); Etherscan: not verified |
+| Salt | `keccak256("6529networkmuseum.sepolia.v1.0.0-beta.3")`, `0xf81df43f775e5d5dec885c50fe6aa8e30455bcde11eba1e2896f7fddd5785c08` |
+| Init code hash | `0xc506ec0fa61efb502a191d8069252927435226715dbb6ca890a0a04ee74fb9b6`, for this owner |
 | Deployer | `0x26A3f4505145b5E6164260cc868e50ddd9863697`, a shared 6529 test key with no power over the registry |
+| Release record | [`sepolia-v1.0.0-beta.3.json`](../deployments/sepolia-v1.0.0-beta.3.json) |
 
-The chain shows the deployment's inputs and result: the CREATE2 factory received this salt, the
-tag's creation code and the Safe as owner, and the registry is at the address they predict. At
-the deployment block the registry's code hashed to the value above and its `owner()` was the
-Safe. `supportsInterface` answers true for `0x01ffc9a7` (ERC-165) and `0xbaf53c64`
+The chain shows the deployment's inputs and result. The deployment transaction sent the CREATE2
+factory this salt, then the tag's 24,014 bytes of creation code, then the Safe as the owner word,
+and the registry is at the address they give. At the deployment block, 12,271,232, the registry's
+code hashed to the runtime hash above, `owner()` was the Safe and `pendingOwner()` was the zero
+address. The constructor made the Safe the owner, so no ownership transfer followed.
+`supportsInterface` answered true for `0x01ffc9a7` (ERC-165) and `0xbaf53c64`
 (`IProvenanceRegistry`), and false for `0xffffffff`.
 
-How the deployment was run is the operator's statement, in the release record
-[`sepolia-v1.0.0-beta.1.json`](../deployments/sepolia-v1.0.0-beta.1.json), and the chain cannot
-confirm it. By that record, [`Deploy.s.sol`](../script/Deploy.s.sol) ran with all four approvals
-set and `PROVENANCE_TEST_NETWORK` unset: chain ID 11155111, the predicted address, the runtime
-code hash and the owner Safe. The deployment was sent with `--skip-simulation`
-([deploying.md](deploying.md#5-deploy) gives the reason), from a commit of the earlier development
-repository whose `src/` and snapshots are identical to the tag.
+How the deployment was run is the operator's statement, in the release record, and the chain
+cannot confirm it. By that record, [`Deploy.s.sol`](../script/Deploy.s.sol) ran from a clean clone
+of the tag with all four approvals set and `PROVENANCE_TEST_NETWORK` unset, and the deployment was
+sent with `--skip-simulation --gas-estimate-multiplier 110` ([deploying.md](deploying.md#5-deploy)
+gives the reason). The values that
+[step 3](deploying.md#3-have-a-second-person-recompute-the-values) asks a second person to
+recompute were recomputed by the operator, in two clean clones of the tag on the machine that
+deployed. Both gave the commit, code hashes, init code hash and address above. No second person,
+and no second machine, recomputed them.
 
 ### What it holds
 
+Release 1 is the Museum's catalog at Museum commit `fd33769`: every subject the catalog publishes,
+at its state at that commit, as version 1. A reader of this registry needs only release 1. The
+earlier versions of the subjects it carries, and the corrections between them, stay on the beta.1
+registry, which this registry's declaration names as its predecessor.
+
 - The profile's registrations: the canonicalizations `RFC8785_JCS`, `RAW_BYTES_LF` and
-  `RAW_BYTES`, 9 record types, and the 9 `PRV_*_V1.1` schemas. Each schema is registered by the
-  Keccak-256 and raw CID of its RFC 8785 document, as the profile's `profile.json` lists them. No
-  schema document is stored on-chain.
-- The 9 `PRV_*_V1.2` schemas of profile draft V1.2, registered the same way on 28 November 2026, so
-  the registry can take V1.2 records; `schemaCount` is now 18. Each schema's ID, digest,
-  canonicalization and CID equals the toolkit's
-  [`profile.json`](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/profile.json).
-  Version 2 of the registry declaration, in release 2, names `PRV_PROFILE_V1.2`.
-- Release 1, sealed with 589 records: the registry declaration (`PRV_REGISTRY`), 146 entities, 233
-  relations, 186 documents, 11 observations, 8 rights statements and 4 decisions. They are the
-  Museum's catalog `6529NM-PUBCAT-92966f2` from Museum commit `92966f2`: its 402 JSON records and
-  186 texts, one profile record each, and the declaration. Fields the profile has no place for sit
-  unchanged under `ext."6529networkmuseum"`. A `PRV_DOCUMENT` record points at its text by SHA-256
-  and CID.
+  `RAW_BYTES`, the 9 record types, and the 9 `PRV_*_V1.2` schemas. Each schema is registered by
+  the Keccak-256 and raw CID of its RFC 8785 document, and each ID, digest and CID equals the
+  toolkit's `profile/profile.json` at `v0.5.2` and `v0.5.3`. No schema document is stored
+  on-chain. Release 1 uses 8 of the record types; `PRV_ATTESTATION` and its schema are registered
+  and unused.
+- Release 1, sealed with 3,467 records under profile V1.2: the registry declaration, 1,438
+  relations, 824 entities, 596 documents, 242 observations, 198 rights statements, 112 events and
+  56 decisions. 3,411 have the status `active`, 46 `superseded` and 10 `withdrawn`. The payloads
+  come to 16,264,746 bytes.
+  - 3,446 have the revision reason `migration`. Each of their subjects is one of the 3,447 the
+    beta.1 registry holds, with the same subject ID, and starts here at version 1. By its revision
+    summary, 2,627 restate the subject's newest version there unchanged. The other 819 carry a
+    later state of the catalog, and the summary names the change since: 804 updates and 15
+    corrections.
+  - 21 are `initial`: the new registry declaration, and 20 subjects the beta.1 registry never held.
+- The registry declaration, sequence 1, CID
+  `bafkreigbekyf6igffyhmfrg46zvu7fa3zzacm3dmpzlm3buh2xroxbjctu`. Its `body.registry` names this
+  registry and its `body.predecessor` names
+  `eip155:11155111:0x10e1c00d13c9281d9aed0c8581c41fea95c2bc03`, the beta.1 registry. The manifest
+  names the same predecessor, and no other payload names the beta.1 registry.
 - The release header. The manifest is
-  `bafkreify54kj6vsc2c4kediv4ryl2orwu24zxywr7mu3qddm7nt7jxdqxe`, a 169,902-byte JCS document
-  listing each record's local ID, record type, subject ID, digest and CID (Keccak-256
-  `0x49d1323892f77fbb89f38a6680a36f567dd6b7b28fc949a42fa9f4d17087ba81`). The source commit is
-  `92966f2`.
+  `bafkreibkdkrqpa5xx75jsecbeaxfilqqlmqzsfgpbcdqobmjhzw75g3foe`, a 1,046,213-byte JCS document
+  (Keccak-256 `0xf458a5d2bf2cf8a76702b5777ec99225494d823c2efe7928cbc4ab49e8f2fb3e`, the digest the
+  header holds). It lists each record's local ID, record type, subject ID, version, digest and CID.
+  The source commit is `fd33769fcba051c42bc8bbd54112de08b257f08b`, and the label is "6529 Network
+  Museum catalog 6529NM-PUBCAT-fd33769, profile V1.2, release 1".
 - The file index, named in the header's `rootCid`:
-  `bafkreigocjegxscyuusqjsk53nfo6ae4ngiwucukgvhg2dnaiabe2pj2rm`, a 153,071-byte JCS document that
-  maps each of the catalog's 702 paths (639 documents and 63 media files) to its `sha256`, size and
-  IPFS `cid`. A file up to 1 MiB is one raw block, whose CID its `sha256` gives directly. The four
-  larger files, 2400 px WebP images of 1.3 MB to 2.2 MB, are chunked, which is why their CIDs need
-  the index.
-- Release 2, sealed with 589 records: version 2 of every subject, under profile V1.2, from the same
-  Museum commit and the same file index. Every version 2 names profile V1.2 and has a new
-  `revision` reason and summary. 485 versions restate version 1 unchanged in meaning (revision
-  `migration`) and keep its `effective_at`. The other 104 take `effective_at`
-  2026-11-29T00:00:00Z. 5 of them are corrections: the declaration's name and profile version, the
-  spelling "Casey Reas" in an agent's label and two document titles, and an essay title that gains
-  its subtitle. Each pins the version it corrects in `revision.corrects`, by registry, subject,
-  version and digest. 99 are updates:
-  - classifications from the Getty Art & Architecture Thesaurus (AAT) on 60 records (the works, the
-    token objects and media records), 68 terms in all, and 54 AAT terms on 33 creator roles;
-  - Wikidata IDs on 12 artist and organization records, 6 of them with an ID from the Getty Union
-    List of Artist Names (ULAN) too;
-  - a licence URI on one rights record;
-  - the 24 texts of *Conflict at Its Edges* now name the accession they belong to.
-
-  Its manifest is `bafkreigf6ylp2egyomdgi5eaxbpj2mibo2s4u4zdhmu7fmnszgvyi2c3i4`, 169,902 bytes
-  (Keccak-256 `0xf6985cbd237dfc2a0f402a452303e314d3716b52e1bffb11fd29c03b0eefbbeb`). Its `rootCid`
-  is release 1's file index, unchanged: both release headers name
-  `bafkreigocjegxscyuusqjsk53nfo6ae4ngiwucukgvhg2dnaiabe2pj2rm`, read from the registry at block
-  12,237,377. The two releases share the same 702 files, 24,579,245 bytes, so a count across both
-  counts each file once.
-- Release 3, sealed with 3,321 records under profile V1.2, from Museum commit `c954f26`. 2,858 of
-  them are new subjects at version 1: 1,205 relations, 678 entities, 409 documents, 230
-  observations, 173 rights statements, 112 events and 51 decisions. They add the Museum's lot
-  `6529NM.2026.007`, The Assembly Collection, with its 160 works by 70 artists, and three signed
-  documents, a deed of gift and two statements, each with a record of its signature check. The
-  other 463 are version 3 of earlier
-  subjects: 221 relations, 146 entities, 77 documents, 8 observations, 7 rights statements and 4
-  decisions.
-
-  Each release-3 payload names a Museum file by the `ipfs://` CID of its exact bytes. By the
-  operator's record, the build checked that no release-3 payload, and no current version of an
-  earlier subject, names a GitHub address; every earlier subject whose version 2 did has a version 3.
-
-  Its manifest is `bafkreieqwcqxzldu4vwtjs5yfkykeg6nsukkhzyvrquu5yzdurxf7q7izq`, 1,002,155 bytes
-  (Keccak-256 `0x6cd817686b4fb011c7867bf899c009ffc9ad8b7d7c88a4934b72e9bb5ce6ef8a`, the digest the
-  release header holds). Its `rootCid` is a new file index,
-  `bafybeictzs67azbnam56bjchnexwx5wjnjaz3rkwuzmukfxmzg7qiyfoea`, which maps 6,345 paths to their
-  files, 400,917,170 bytes in all. The index is 1,534,882 bytes, too large for one raw block of at
-  most 1 MiB. It is a UnixFS file under a dag-pb root, with raw leaves and 1 MiB chunks, the layout
-  the profile's
+  `bafybeicob66bgwvu4hnaked6mr7qik267egvmpnkolpqbxgv74yypu4feq`. It maps 6,372 paths to their
+  `sha256`, size and IPFS `cid`, 403,328,091 bytes of files in all. The index is 1,541,483 bytes,
+  too large for one raw block of at most 1 MiB. It is a UnixFS file under a dag-pb root, with raw
+  leaves and 1 MiB chunks, the layout the profile's
   [file-index.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/file-index.md)
-  gives for a large index. A reader fetches it by path through a gateway, or block by block.
+  gives for a large index.
 
-6529's IPFS service pins every CID the registry holds: the 4,499 record payloads of the three
-releases, the three manifests, the 18 schema documents, the 3 canonicalization pages, the two file
-indexes and their files. Each was added through `https://api-ipfs.6529.io/api/v0/add` as raw blocks
-with a 1 MiB chunker, and each returned CID was checked against the one computed from the bytes.
-Folders that release-3 records name were added as UnixFS folders, each checked against its CID.
+Release 1's payloads name the Museum's files by the IPFS CID of their exact bytes, as `ipfs://`
+URIs or in `cid` fields. One payload also cites a file as `https://media.6529.io/ipfs/` followed by
+its CID, an address on 6529's IPFS gateway. The payloads name no GitHub address: no payload, and neither the manifest nor the
+file index, contains `github.com` or `githubusercontent.com`. 3,356 of the 3,467 payloads name at
+least one file of the release's file index, and together they name 3,371 of its 6,124 distinct
+CIDs. The other 111 name no file: 90 events (58 transfers, 23 sales and 9 mints), 12 relations, 4
+agents, 3 observations, 1 rights statement and the registry declaration. The payloads also name 118
+CIDs outside the index. 6 are folders of Museum files on 6529's IPFS node. The other 112 are the
+metadata, media and licence files of the works' tokens, at the addresses the token contracts and
+their metadata give. Sources outside IPFS, such as Getty vocabulary terms, Wikidata items and token
+pages, are named by their `https` addresses.
+
+By the operator's record, 6529's IPFS service pins the 3,467 payloads, the manifest, the file
+index and its 6,372 files, and each was read back and matched its CID. The 9 schema documents and
+3 canonicalization pages have the same CIDs as on the beta.1 registry, and 6529's IPFS gateway
+served all 12 on 4 December 2026.
 
 ### Transactions
 
-| Step | Transaction | Gas used |
-| --- | --- | ---: |
-| Deploy the registry, block 12,229,904 | `0xfe8d3f60826a605d6c1c95191f20babae981ecb70f6210244e3f9fc072a7912c` | 36,757,278 |
-| Safe: 3 canonicalizations, 9 record types and 9 schemas | `0x3a5bc0a3477497c6dc71b7873047c778e9b9f7217cb41b59c1ca4535b4200852` | 13,560,006 |
-| Safe: open release 1, records 1 to 43 | `0xfce22cc988aa6f0a4c4c33878ca19e7ed75745f0b264686f3ee3fcc0e9b9b03c` | 35,866,163 |
-| Safe: records 44 to 86 | `0x206512315a40bd6539d595b90e125d96bcb65bee192c7ea4121f7dd0619cb703` | 35,320,829 |
-| Safe: records 87 to 124 | `0x6699f60ada13ca76e814cc66d2b196c23dd061fb0cfc8639c21a74afc7b9fed5` | 35,774,742 |
-| Safe: records 125 to 163 | `0xbf1e953ca6c0590c5c3b53a06a888ea7f4a5a7d16b499558c3063faeab810fc3` | 35,468,825 |
-| Safe: records 164 to 208 | `0x4412a335d2c42c054de6f64a6e904fa2fa3d2fddbfdf129721b927324cff3718` | 35,802,750 |
-| Safe: records 209 to 253 | `0x6e471b553ee30df591844754e7011754edaab5d1226fb5d26054a9121c081f2c` | 35,802,702 |
-| Safe: records 254 to 298 | `0xc8021b35fdafa20136ec2f6e519377028d8212c349fa5c5fdb24b9c43012eda2` | 35,802,666 |
-| Safe: records 299 to 343 | `0xba60410d0408ec679242eb91778000ca0fb2b4f4a4390deee94e7af65a1e3780` | 35,802,534 |
-| Safe: records 344 to 388 | `0x4b4a28d4527a92e158e68b813aed0ab16e399d8d510b7984438ea9203892ad8e` | 35,811,098 |
-| Safe: records 389 to 428 | `0xc8cc139c8c685ab5c29b40de9f5e3bb226f0eb9c3b8aa151f352d0308992f1ac` | 35,382,103 |
-| Safe: records 429 to 465 | `0x8f7bbe2e950e08f5cde4d0aae919c2c35e5d33b3eeb64e8cb2436eed6da71476` | 35,424,529 |
-| Safe: records 466 to 505 | `0x3ea65e9d946d23d35265e2db6c1799ec532dc01fa131e3fd3d63a940fc44fa54` | 36,036,291 |
-| Safe: records 506 to 545 | `0xdfaadaff4150ffc49975cd160529a7df490cf44fb510a2b3d5d71b8478fc00ba` | 35,372,291 |
-| Safe: records 546 to 586 | `0x29150130cce7f7e4670142b7c4e5fec2a0aeae5aa9d5cd3fc8a8672549725665` | 35,614,743 |
-| Safe: records 587 to 589, seal release 1 | `0xb7df18319462b2b895938f12971e8af9fca0ab58879fbf667c6c0795a67f9d6a` | 3,285,451 |
-| Safe: 9 V1.2 schemas, block 12,233,078 | `0x6ef864f3df70dc22d76b76abc61ff769f482347e61959edbaa16db182ffd7d2f` | 8,175,156 |
+| Step | Block | Transaction | Gas used |
+| --- | ---: | --- | ---: |
+| Deploy the registry | 12,271,232 | `0x19d4e17534d670ed35c82a07f8565282c5cfd99447a95b3a44fd322f2a3e4b26` | 37,015,619 |
+| Safe: 3 canonicalizations, 9 record types and 4 schemas | 12,271,332 | `0x4bef87e15ffe486bd800feae5b684b279d195efa811fa3b4ab0f31ed6f054954` | 9,063,387 |
+| Safe: 5 schemas | 12,271,333 | `0x15641d9a70d247f3f2ff99c24ed3af122b67f4a6fb3367396cd3f9e2511c7ffb` | 4,579,534 |
+| Safe: open release 1, records 1 to 41 | 12,271,335 | `0xaf277940821da5dfe2a7620c51620206a81d8eaf71aca06ce0445ebb0d90154d` | 35,276,778 |
+| Safe: records 3,462 to 3,467, seal release 1 | 12,271,496 | `0xb92df4ebfdcd160fa0a8940cf6fc0b2a08800afea1b77a21f251807656921db1` | 5,665,847 |
 
-The deployment and release 1 used 552,885,001 gas in all, in Sepolia blocks 12,229,904 to
-12,230,010; the total leaves out the later V1.2 registration. The V1.2 registration followed in
-block 12,233,078: nine `registerSchema` calls in one Safe transaction through MultiSendCallOnly, at
-Safe nonce 52. Two of the Safe's owners signed each Safe transaction and the deployer key submitted
-it. Before the owners signed, the registrations, the release and its 589 records were run through
-`eth_simulateV1` on Sepolia as calls from the Safe's address, by the operator's record.
-
-Release 2 followed on 29 November 2026, in 11 Safe transactions through MultiSendCallOnly:
-
-| Step | Transaction | Gas used |
-| --- | --- | ---: |
-| Safe: open release 2, records 1 to 57 | `0xb09515f1ed978b178aad75421f5793da3617873c4f5da3627ee3df236d938bdf` | 35,247,956 |
-| Safe: records 58 to 111 | `0xd4246cc0df804ced29ebd24c559b0892797fba4237e7e6a684a99af99768040a` | 35,568,262 |
-| Safe: records 112 to 160 | `0xfac3dc51e9c6517ff43eaac7e019c718b7d0e4070337bcedc1644d948e28f438` | 35,951,010 |
-| Safe: records 161 to 220 | `0x2b1a7a8dee06a4e86eedcb4a0958dc03a70a56b1830705dee123c86a01301f30` | 35,335,406 |
-| Safe: records 221 to 280 | `0x9bd7e84bc8188c3bec5404675e5ab36d81ee1c6d05c84f88c91ac74fbec8191d` | 35,335,418 |
-| Safe: records 281 to 340 | `0x7c749357044597afde5395179b08644119ced4e1afd6bd8a529d020b1cc35aac` | 35,335,262 |
-| Safe: records 341 to 400 | `0xb0283cfaf1c125b7e991a7dc3a59848fd98301555d8d790de54b6a069222e923` | 35,349,170 |
-| Safe: records 401 to 449 | `0xa56d6a71931f6e8373ffdfabf606593969f2a24e7b794d06402fa1b0c2afcce9` | 35,729,895 |
-| Safe: records 450 to 498 | `0x4f830c4c0b39ad9501930b8453ddff4a6390265f203e8ec652ac9814835382cd` | 35,837,484 |
-| Safe: records 499 to 552 | `0x5154db50d51f70719e82947849bab4112d4c4d72b6529a44d05019ef971fc615` | 35,567,902 |
-| Safe: records 553 to 589, seal release 2 | `0x3d0039fa2532ddd93ad28d2f723a0a53117fff70d9a166ddaa05687ade333f92` | 25,611,263 |
-
-Release 2 used 380,869,028 gas in all, in Sepolia blocks 12,234,267 to 12,234,291 (03:31:12 to
-03:36:12 UTC). Afterwards the registry held 2 releases and no open one, 1,178 sequences and 589
-subjects, each at version 2.
-
-Release 3 followed the same evening, in 74 Safe transactions through MultiSendCallOnly, of 34 to
-60 records each. The release record,
-[`sepolia-v1.0.0-beta.1.json`](../deployments/sepolia-v1.0.0-beta.1.json), lists all 74 with their
-blocks, gas and record ranges. The first and last:
-
-| Step | Transaction | Gas used |
-| --- | --- | ---: |
-| Safe: open release 3, records 1 to 54 | `0x76f3e326502d632e80d34970a782d4a6229f2048db75b28fa6b510a69cb99eda` | 35,296,717 |
-| Safe: records 3,288 to 3,321, seal release 3 | `0x4ecf5fe138e4f759cf10c9155d47aa602666dd36ec58e107303eb586e5f6a41d` | 31,636,605 |
-
-Release 3 used 2,634,775,913 gas in all, in Sepolia blocks 12,239,777 to 12,239,987 (23:08:24 to
-23:52:48 UTC). Afterwards the registry held 3 releases and no open one, 4,499 sequences and 3,447
-subjects.
+The deployment was mined at 18:55:36 UTC on 4 December 2026. The deployer sent it with a gas limit
+of 41,041,617. The Safe then sent 83 transactions, at Safe nonces 138 to 220, in blocks 12,271,332 to
+12,271,496 (19:16:36 to 19:53:48 UTC). 2 carried the 21 registrations, and 81 carried release 1's
+3,467 records, 6 to 45 per transaction. The 83 used 2,873,229,458 gas, and 2,910,245,077 with the
+deployment. Each is an `execTransaction` to MultiSendCallOnly v1.4.1 with `safeTxGas` 0, which the
+deployer key submitted after two of the Safe's owners signed. By the operator's record, each
+transaction's gas limit was Forge's estimate plus 30%. The release record lists all 83 with their
+blocks, gas and record ranges.
 
 ### How to check it
 
-For each record in a release's manifest, read the version it names with `getVersion`, fetch the
-payload by the version's CID, and recompute Keccak-256 and the raw CID of its RFC 8785 bytes
-([integrators.md](integrators.md#verify-a-record)). Then check the payload with the profile's
-checker. On 28 November 2026 all 589 matched, together with the code hash and the counts: 3
-canonicalizations, 9 record types, 9 schemas, 589 subjects, 1 release, 589 sequences. Every payload
-also passed the profile checker under V1.1. The V1.2 registration raised the schema count to 18 and
-changed nothing else. On 29 November 2026, at block 12,234,292, the toolkit's
-`RELEASE=2 node examples/verify-release.mjs --files` found release 2 sealed, and its manifest
-committed and reconciled with 589 matching rows. All 589 versions matched their digest, canonical
-form and CID, and all 702 files of the index matched. At block 12,239,992 the same command with
-`RELEASE=3`, from toolkit v0.4.2, found release 3 sealed, and its manifest committed and reconciled
-with 3,321 matching rows. All 3,321 versions matched their digest, canonical form and CID. The file
-index verified in its UnixFS layout, and all 6,345 of its files matched their size, SHA-256 and
-CID. The tooling that built the batches is not in this repository.
+The reads below name a past block, so they need an endpoint that keeps that block's state. On
+4 December 2026 Tenderly's public gateway, `https://sepolia.gateway.tenderly.co`, answered each
+of them. PublicNode's public endpoint, `https://ethereum-sepolia-rpc.publicnode.com`, answered some
+reads at the deployment block and refused others, with `Archive requests require a personal token`
+or `historical state ... is not available`. `cast codehash` at the deployment block failed on both
+(`distance to target block exceeds maximum proof window`), so the commands hash the code instead.
+
+```bash
+RPC_URL=https://sepolia.gateway.tenderly.co
+REGISTRY=0xD21b24aE64D82685B0752db11Fe6af473999A55C
+cast receipt 0x19d4e17534d670ed35c82a07f8565282c5cfd99447a95b3a44fd322f2a3e4b26 status --rpc-url $RPC_URL
+cast call $REGISTRY "owner()(address)" --block 12271232 --rpc-url $RPC_URL
+cast call $REGISTRY "pendingOwner()(address)" --block 12271232 --rpc-url $RPC_URL
+cast code $REGISTRY --block 12271232 --rpc-url $RPC_URL | cast keccak
+```
+
+They print `true`, the Safe, the zero address and the runtime code hash
+`0x8db79d74b0818f766048928187d7d186a7688f0e1c3494bc6db122830207b958`. When the endpoint has
+dropped the block's state, `cast code` fails and `cast keccak` prints the hash of empty input,
+`0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470`.
+
+Read release 1's header at the block that sealed it:
+
+```bash
+cast call $REGISTRY "getRelease(uint32)((uint32,bool,uint40,uint40,uint32,uint32,address,address,bytes,(uint16,bytes32,bytes32),bytes,bytes32,bytes20,string))" 1 --block 12271496 --rpc-url $RPC_URL
+```
+
+```text
+(1, true, 1796411832 [1.796e9], 1796414028 [1.796e9], 1, 3467, 0x87BD1Be4FbDEf9251C318b4870542217AA2AdB68, 0x87BD1Be4FbDEf9251C318b4870542217AA2AdB68, 0x015512202a1aa30783b7bffa991041202e542e105b219914cf08870705893e6dfe9b6571, (1, 0xf458a5d2bf2cf8a76702b5777ec99225494d823c2efe7928cbc4ab49e8f2fb3e, 0x886c7c89c308c459ca8a626e0ef36a5ea9f4c7a7b56aaf86c71a2ddf3b4f9044), 0x017012204e0fbc135ab4e1da05107e647f042b5ef90d563daa72df00dcd5ff3187d38524, 0x0000000000000000000000000000000000000000000000000000000000000000, 0xfd33769fcba051c42bc8bbd54112de08b257f08b, "6529 Network Museum catalog 6529NM-PUBCAT-fd33769, profile V1.2, release 1")
+```
+
+The release is sealed, starts at sequence 1 and holds 3,467 records. The Safe opened it at
+19:17:12 UTC and sealed it at 19:53:48 UTC. The two CIDs are in binary: `0x01551220…` is the
+manifest's `bafkreibkdk…`, and `0x01701220…` is the file index's `bafybeicob…`.
+
+To check the whole release, run the toolkit's verify script. It reconciles the manifest with the
+release, and fetches every version by its own CID to check it against its digest, canonical form
+and CID. It then fetches the file index and checks every file it lists by size, SHA-256 and CID.
+It trusts the endpoint for what the chain holds; your own node takes the endpoint out of what you
+trust.
+
+```bash
+git clone --branch v0.5.3 https://github.com/6529-Collections/6529-provenance-app.git
+cd 6529-provenance-app
+pnpm install --frozen-lockfile
+pnpm build
+SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co REGISTRY=0xD21b24aE64D82685B0752db11Fe6af473999A55C RELEASE=1 BLOCK=12271496 node examples/verify-release.mjs --files
+```
+
+On 4 December 2026 it printed:
+
+```text
+registry 0xD21b24aE64D82685B0752db11Fe6af473999A55C at block 12271496: build v1.0.0-beta.3
+release 1: 3467 records, sealed true, manifest bafkreibkdkrqpa5xx75jsecbeaxfilqqlmqzsfgpbcdqobmjhzw75g3foe
+manifest: committed true, header CID match, reconciled true, 3467 member rows, 3467 matching locators, 0 problems
+versions: 3467 of 3467 match their digest, canonical form and CID
+pairs: 3467 of 3467 use the hash algorithm their canonicalization page names; manifest named
+index: verified (dag-pb CIDv1, raw leaves, 1 MiB chunks, 1541483 bytes, RFC 8785)
+files: 6372 of 6372 match their size, SHA-256 and CID (403328091 bytes)
+OK
+```
+
+Toolkit `v0.5.2` printed the same lines, except `build unknown`: it predates `v1.0.0-beta.3` and
+does not know its code hash. Without `BLOCK`, the script reads the finalized block, which any
+endpoint serves; a block before 12,271,496 holds release 1 unsealed and part-published. The tooling
+that built the batches is not in this repository.
 
 ## Earlier test registries
 
-Three earlier test deployments, from builds before this release, stay on Sepolia with the same
-owner Safe. They hold test data only, and this release supersedes them.
+Four earlier test registries stay on Sepolia with the same owner Safe, from builds before this one.
+All four are verified on Sourcify (exact match) and Blockscout.
 
-| Registry | Build (runtime code hash) | What it held |
+| Registry | Build (runtime code hash) | What it holds |
 | --- | --- | --- |
+| [`0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03`](https://eth-sepolia.blockscout.com/address/0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03), the beta.1 registry | `v1.0.0-beta.1`, `0xcb3d55665a7e9385d97c0bcbf69f0b0b8f8aaa0285aeadb19dfaa5f2705a1bd5` | The catalog's three releases of 28 and 29 November 2026: 4,499 versions of 3,447 subjects, under profiles V1.1 and V1.2. Its release record is [`sepolia-v1.0.0-beta.1.json`](../deployments/sepolia-v1.0.0-beta.1.json). |
+| [`0xFF4d580292E85A9532E7653fadFD53F97cdA6B5e`](https://eth-sepolia.blockscout.com/address/0xFF4d580292E85A9532E7653fadFD53F97cdA6B5e) | `0xcda6420e706dcdcea09342b20168921b35f50ca3d87413665b700370f9fc50a9` | The catalog as provenance profile V1.0 records. The beta.1 registry's declaration names it as its predecessor. |
+| [`0xee91c45A1893fbb45ce8EeA170eF05d8d85bb850`](https://eth-sepolia.blockscout.com/address/0xee91c45A1893fbb45ce8EeA170eF05d8d85bb850) | `0x82c7eb55636df0586e996047eb6d92cb49de2181258b49eddad199d261af4842` | The catalog in the Museum's own record types, its texts as a draft document type, and the file index. 507 payloads of the current release 1 cite versions there as evidence. |
 | [`0x0e289576c7565D29018134517309668946Ffc912`](https://eth-sepolia.blockscout.com/address/0x0e289576c7565D29018134517309668946Ffc912) | `0x82c7eb55636df0586e996047eb6d92cb49de2181258b49eddad199d261af4842` | Three records from [`museum-vectors.json`](../test/fixtures/museum-vectors.json), a test of the deploy script and a Safe |
-| [`0xee91c45A1893fbb45ce8EeA170eF05d8d85bb850`](https://eth-sepolia.blockscout.com/address/0xee91c45A1893fbb45ce8EeA170eF05d8d85bb850) | `0x82c7eb55636df0586e996047eb6d92cb49de2181258b49eddad199d261af4842` | The same catalog in the Museum's own record types, its texts as a draft document type, and the file index |
-| [`0xFF4d580292E85A9532E7653fadFD53F97cdA6B5e`](https://eth-sepolia.blockscout.com/address/0xFF4d580292E85A9532E7653fadFD53F97cdA6B5e) | `0xcda6420e706dcdcea09342b20168921b35f50ca3d87413665b700370f9fc50a9` | The same catalog as provenance profile V1.0 records |
 
-All three are verified on Sourcify (exact match) and Blockscout. The release registry's
-declaration names the last of them as its predecessor. The first deployment attempt on Sepolia,
-on 22 November 2026, ran out of gas. Forge had set its gas limit from a local simulation of the
-Osaka rules, under which deployment costs about 5 million gas; Glamsterdam charged 35.6 million.
-The flags in [deploying.md](deploying.md#5-deploy) take the limit from the chain instead.
+On 4 December 2026, at block 12,271,523, the beta.1 registry named no successor and was not frozen.
+Its full entry, with each release's contents, transactions and checks, is in
+[deployments.md at `v1.0.0-beta.3`](https://github.com/6529-Collections/6529-provenance/blob/v1.0.0-beta.3/docs/deployments.md).
+
+The first deployment attempt on Sepolia, on 22 November 2026, ran out of gas. Forge had set its gas
+limit from a local simulation of the Osaka rules, under which deployment costs about 5 million gas;
+Glamsterdam charged 35.6 million. The flags in [deploying.md](deploying.md#5-deploy) take the limit
+from the chain instead.

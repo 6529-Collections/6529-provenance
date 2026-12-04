@@ -12,10 +12,11 @@ not check that a CID matches the content hash, that the content is pinned, or th
 follows its schema. Your release tooling makes those checks before anyone signs. Once a version
 is published, only a later version or a deletion can undo it, and both stay visible.
 
-The release registry's first release ran on Sepolia through a 2-of-3 Safe, with up to 45 records
-per transaction ([deployments.md](deployments.md)). Deletion, key changes and ownership transfer
-have not been sent on a live network, and no registry runs on mainnet. Run a full release on a
-test network through your own Safe before your first mainnet release.
+The Museum's Sepolia registry took its release 1, 3,467 records, through a 2-of-3 Safe in 81
+transactions of 6 to 45 records ([deployments.md](deployments.md#transactions)). Deletion, key
+changes and ownership transfer have not been sent on a live network, and no registry runs on
+mainnet. Run a full release on a test network through your own Safe before your first mainnet
+release.
 
 ## What one release contains
 
@@ -107,8 +108,8 @@ Under Glamsterdam a transaction's gas limit must be well above the gas it uses, 
 also funds state gas up front. In a simulation on Sepolia, a Safe batch publishing 30 new subjects
 used 30,514,576 gas. It reverted with a 40 million limit and succeeded with 60 million. The table
 above sizes the gas a batch uses. The gas limit comes from `eth_estimateGas`, which returns the
-limit that succeeds. The Sepolia registry's release was published with that estimate plus 30%
-([deployments.md](deployments.md)).
+limit that succeeds. The Sepolia Museum registry's release 1 was published with that estimate
+plus 30% ([deployments.md](deployments.md#transactions)).
 
 To size batches, pick a per-transaction budget well under the block gas limit of the network you
 publish on. Size each batch so the limit `eth_estimateGas` returns stays under the budget. Never

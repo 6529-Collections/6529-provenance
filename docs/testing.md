@@ -327,15 +327,15 @@ The prefix-only comparison of a 36-byte CID survived that check at first.
 ## What is not tested
 
 - No registry runs on mainnet. On Sepolia, under the Glamsterdam rules, the deployment script
-  deployed the release registry ([deployments.md](deployments.md)). A 2-of-3 Safe sent it 16
-  transactions with 21 registrations and release 1's 589 records, up to 45 per transaction. It then
-  sent one with the 9 V1.2 schema registrations, 11 with release 2, version 2 of all 589 records,
-  and 74 with release 3's 3,321 records, up to 60 per transaction. Earlier test registries took the
-  same path. No deletion, key
-  change, ownership transfer or freeze has been sent on a live network.
-- The Sepolia registries run `v1.0.0-beta.1`. The rules changed since, PUB-2's bound on
-  `effectiveAt`, PUB-4's and REL-3's 256-byte labels, PUB-6's record type change and PUB-7's test
-  of `effectiveAt`, have run in these tests and on local nodes only.
+  deployed the Museum's registry of `v1.0.0-beta.3` ([deployments.md](deployments.md)). A 2-of-3
+  Safe sent it 83 transactions: 2 with 21 registrations, and 81 with release 1's 3,467 records, up
+  to 45 per transaction. The beta.1 registry and the earlier test registries took the same path. No
+  deletion, key change, ownership transfer or freeze has been sent on a live network.
+- The beta.3 registry runs the current rules, but its release 1 holds only first versions, with
+  labels of at most 113 bytes. PUB-4's and REL-3's 256-byte labels, PUB-6's record type change,
+  PUB-7's test of `effectiveAt` and AUT-4's freeze time have run in these tests and on local nodes
+  only. Each of the 3,467 versions passed PUB-2's bound on `effectiveAt`, and no version on
+  Sepolia has met its revert.
 - The Halmos proofs cover every value of their inputs within the bounds in
   [Symbolic proofs](#symbolic-proofs): four versions per subject, and the listed CID and literal
   lengths. No proof covers an unbounded history, and no other prover, such as Certora or

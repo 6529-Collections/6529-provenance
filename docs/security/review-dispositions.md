@@ -7,8 +7,9 @@ it stays and who can change it.
 
 An outside review attacked contract commit `a1b4e6f`, the `v1.0.0-beta.1` build. Each of its
 findings about this repository was still present on `main` after `v1.0.0-beta.2`, at commit
-`ce1a096`. The contract fix is in the build for `v1.0.0-beta.3`. The Sepolia registry stays on
-`v1.0.0-beta.1` with its records, and keeps that build's rules.
+`ce1a096`. The contract fix is in the build for `v1.0.0-beta.3`. The beta.1 Sepolia registry keeps
+its records and that build's rules. Since 4 December 2026 the Museum's catalog is on a registry of
+`v1.0.0-beta.3` ([deployments.md](../deployments.md)).
 
 | Finding | Disposition |
 | --- | --- |
@@ -20,14 +21,16 @@ findings about this repository was still present on `main` after `v1.0.0-beta.2`
 
 The deployment record format in [deploying.md](../deploying.md#6-check-the-deployment) adds the
 creation code hash, the init code hash and the second person's check. The release record of the
-Sepolia registry stays as its operator wrote it.
+beta.1 registry stays as its operator wrote it. The beta.3 registry's record has every field. Its
+`secondCheck` records that the values were recomputed in two clones on one machine, with no second
+person.
 
 ## HugoFaz's comments of 1 December 2026
 
 HugoFaz, who runs a second reader, sent four points to settle before mainnet, since a registry
 cannot be upgraded. They were read against contract commit `a1b4e6f`. Three are contract changes,
 made in the build for the next release candidate; the fourth is a fix to `publishing.md`. The
-Sepolia registry stays on `v1.0.0-beta.1` with its records, and keeps that build's rules.
+beta.1 Sepolia registry keeps its records and that build's rules.
 
 | Finding | Disposition |
 | --- | --- |
@@ -53,13 +56,13 @@ to the contract's behavior, storage, events or errors, and the runtime code hash
 | CONTRIBUTING.md understates the review bypass | Documented. The bypass lifts the whole review rule set, and every update of `main` goes through it. A review rule without bypass is a repository-settings change for the owner. |
 | The writing check's `negative-close` hit a paragraph that ends on a recovery step | Fixed, with a test on that paragraph as written. |
 | Small rewordings pass each structural rule | Kept as a known limit, in [WRITING.md](https://github.com/6529-Collections/6529-provenance/blob/v1.0.0-beta.2/docs/WRITING.md#the-check). Three generalizations were added with tests, and no current page gained a hit. |
-| deployments.md lists release 2's changes in part | Fixed. Release 2's entry adds the revision and `effective_at` changes, the term counts and the file index both releases share. |
+| deployments.md lists release 2's changes in part | Fixed. Release 2's entry adds the revision and `effective_at` changes, the term counts and the file index both releases share. The entry is in [deployments.md at `v1.0.0-beta.3`](https://github.com/6529-Collections/6529-provenance/blob/v1.0.0-beta.3/docs/deployments.md#what-it-holds). |
 | REVIEWING.md implied the 6529.io page runs the toolkit | Fixed. deployments.md, README and REVIEWING call the page an independent reader of the same registry. |
 
 The NatSpec at the head of `ProvenanceRegistry.sol` said the contract calls no other contract.
 A comment in `src/` is part of the runtime code's metadata hash, so it waited for a change to the
 contract. The build for the next release candidate names the SHA-256 precompile there. The
-Sepolia registry's build keeps the earlier comment. [SECURITY.md](../../SECURITY.md) and
+beta.1 registry's build keeps the earlier comment. [SECURITY.md](../../SECURITY.md) and
 [specification.md](../specification.md) carry the exact statement.
 
 The writing check now counts `lacks`, `lacking`, `unable to` and `no way to` as negations and as

@@ -12,7 +12,9 @@ registry by chain ID and address, and check that its owner is the institution's 
 that chain ([integrators.md](integrators.md#check-an-address)).
 
 The steps below were run against a local Anvil node with the Osaka hardfork, and on Sepolia for
-the test registries in [deployments.md](deployments.md).
+the test registries in [deployments.md](deployments.md). For the current Sepolia registry, step 3
+ran in two clones on one machine, with no second person
+([deployments.md](deployments.md#sepolia-museum-registry)).
 
 ## Before you start
 
@@ -45,8 +47,8 @@ the test registries in [deployments.md](deployments.md).
 - An RPC endpoint for the target chain.
 - A deployer account with enough ether for the transaction's gas limit at its maximum fee per
   gas. A node rejects a transaction whose sender cannot pay for the whole limit. Deploying the
-  current code used 5,226,726 gas on Anvil under the Osaka rules. Release `v1.0.0-beta.1` used
-  36,757,278 on Sepolia, which runs Glamsterdam ([gas.md](gas.md)). The limit Forge sets is
+  current code used 5,226,726 gas on Anvil under the Osaka rules. Release `v1.0.0-beta.3` used
+  37,015,619 on Sepolia, which runs Glamsterdam ([gas.md](gas.md)). The limit Forge sets is
   higher, by 10% with the flags in step 5. The deployer has no power over the registry after the
   transaction, so any funded account works.
   Keep its key in Foundry's keystore (`cast wallet import deployer --interactive`), never in a
