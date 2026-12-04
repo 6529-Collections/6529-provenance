@@ -57,7 +57,7 @@ to the contract's behavior, storage, events or errors, and the runtime code hash
 | The writing check's `negative-close` hit a paragraph that ends on a recovery step | Fixed, with a test on that paragraph as written. |
 | Small rewordings pass each structural rule | Kept as a known limit, in [WRITING.md](https://github.com/6529-Collections/6529-provenance/blob/v1.0.0-beta.2/docs/WRITING.md#the-check). Three generalizations were added with tests, and no current page gained a hit. |
 | deployments.md lists release 2's changes in part | Fixed. Release 2's entry adds the revision and `effective_at` changes, the term counts and the file index both releases share. The entry is in [deployments.md at `v1.0.0-beta.3`](https://github.com/6529-Collections/6529-provenance/blob/v1.0.0-beta.3/docs/deployments.md#what-it-holds). |
-| REVIEWING.md implied the 6529.io page runs the toolkit | Fixed. deployments.md, README and REVIEWING say the page has a reader of its own, and deployments.md adds that it has no dependency on the toolkit. The page read the beta.1 registry, the one this review read, and on 4 December 2026 it still did. |
+| REVIEWING.md implied the 6529.io page runs the toolkit | Fixed. deployments.md, README and REVIEWING say the page has a reader of its own; deployments.md adds that it does not use the toolkit. The page reads the beta.1 registry, which this review read, and still did on 4 December 2026. |
 
 The NatSpec at the head of `ProvenanceRegistry.sol` said the contract calls no other contract.
 A comment in `src/` is part of the runtime code's metadata hash, so it waited for a change to the
