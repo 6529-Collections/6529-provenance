@@ -33,6 +33,7 @@ about 60 lines between them. They are written here so that an auditor reads ever
 | Slither | 0.11.6, in `requirements-tools.in`, installed with hashes from `requirements-tools.txt` | Static analysis in CI, and `slither-mutate` for the mutation campaign |
 | Halmos | 0.3.3, in `requirements-symbolic.in` | Symbolic proofs, nightly |
 | Medusa | 1.5.1 | The second fuzzer, nightly |
+| 6529 Writer | 0.10.0, pinned in `.github/workflows/writing.yml` | The writing check. Install it with `pip install "git+https://github.com/6529-Collections/6529-writer@v0.10.0"`. |
 
 The deployed bytecode depends on all of the compiler settings above and on every byte of the
 source, comments included, through the metadata hash. Changing any of them changes the CREATE2
@@ -51,9 +52,9 @@ python tools/check_natspec.py
 python tools/check_links.py
 python tools/check_rules.py
 python tools/check_snapshots.py
-python tools/check_writing.py --strict banned,emdash,exclaim,emoji,ids,process,glossary,opening,defensive-heading,mind-reading,self-reference,what-why,opening-caveat,slogan-opener,pointer-ending,disclaimer-pile,negative-close
 python -m unittest tools.test_tools
 python tools/check_slither.py
+6529-writer check --diff origin/main
 ```
 
 `check_slither.py` needs Slither. Install it with `python -m pip install -r requirements-tools.in`.
@@ -72,8 +73,8 @@ Medusa, Halmos, the Safe fork test and the mutation campaign.
 | `check_links.py` | A relative link or `#anchor` in a Markdown file does not resolve |
 | `check_rules.py` | A rule in the [specification](specification.md) names no test, or names a test function or file that does not exist, or an invariant has no `invariant_` function |
 | `check_snapshots.py` | The ABI, storage layout or runtime code hash differs from `test/snapshots/`, or the runtime code is over 24,000 bytes. After an agreed change, `python tools/check_snapshots.py --update` rewrites the snapshots. |
-| `check_writing.py --strict ...` | A page breaks a strict rule of [`tools/check_writing.py`](../tools/check_writing.py): a word fault such as a banned word, or a structural fault such as an opening that describes the page |
 | `check_slither.py` | Slither reports a High or Medium finding without a row in [security/slither-triage.md](security/slither-triage.md) |
+| `6529-writer check --diff origin/main` | A strict 6529 Writer rule hits a line the change touches. CI runs it as the `writing` job, which is not a required check, so a failure there does not block a merge. |
 
 ## Code size
 
