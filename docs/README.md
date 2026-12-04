@@ -12,7 +12,7 @@
 | Change the code | [development.md](development.md), then [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | Report a vulnerability, or read the known limits | [SECURITY.md](../SECURITY.md) |
 | See what changed after each external review | [security/review-dispositions.md](security/review-dispositions.md) |
-| Write a page or a comment | [WRITING.md](WRITING.md) and the [glossary](glossary.md) |
+| Look up a term | [glossary.md](glossary.md) |
 | Know what the design guarantees, the mechanism behind each guarantee, and how it compares with EAS | [design.md](design.md) |
 | Know how planned Ethereum changes affect the registry, and the rules for contracts built now | [ethereum-roadmap.md](ethereum-roadmap.md) |
 | Read the design record written before the code | [history/SCOPE.md](history/SCOPE.md) |

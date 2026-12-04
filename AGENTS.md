@@ -29,8 +29,6 @@ below as well.
 
 ## Rules for text
 
-- Follow [WRITING.md](docs/WRITING.md). Run `python tools/check_writing.py` on every page you
-  touch and read each hit.
 - Numbers come from a run on the current build. Commands are run before they are written down.
 - Each fact has one owner page ([docs/README.md](docs/README.md#where-each-fact-lives)); update the
   owner, link from elsewhere.

@@ -1,8 +1,5 @@
 # Glossary
 
-Pages, NatSpec and comments use one name for each idea: the term in this table.
-[WRITING.md](WRITING.md#8-use-the-glossarys-words-one-name-per-idea) gives the rule.
-
 | Term | Meaning |
 | --- | --- |
 | Registry | One deployed `ProvenanceRegistry` contract. Each institution has its own. |
@@ -32,14 +29,3 @@ Pages, NatSpec and comments use one name for each idea: the term in this table.
 | Freeze | The owner's permanent end to publishing, registration and key changes. Deletion and ownership transfer still work. |
 | Successor | A later registry the owner names, once, to continue the record; naming it freezes this registry if it is not frozen yet. |
 | Indexer | Off-chain software that rebuilds the registry from its events. |
-
-## Words we do not use
-
-| Instead of | Write | Why |
-| --- | --- | --- |
-| immutable record, permanently stored | what stays and where (lineage in state, content on IPFS or Arweave) | The owner can delete content; the claim needs its limit |
-| retract, retraction | delete, deletion | The contract has one removal operation |
-| erase | delete, and say what remains | A blockchain keeps its history; nothing is erased |
-| tombstoned | deleted | One word for one state |
-| trustless | name what a reader does not have to trust, and what they still do | Readers still trust the owner's key management and the content hosts |
-| NFT registry | registry | The registry holds records about works; it holds no tokens |
