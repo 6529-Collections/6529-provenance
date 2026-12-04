@@ -60,7 +60,8 @@ python tools/check_slither.py
 
 `check_slither.py` needs Slither. Install it with `python -m pip install -r requirements-tools.in`.
 CI installs `requirements-tools.txt`, the same packages locked with hashes for Linux and Python
-3.12.
+3.12. `python -m unittest tools.test_tools` fails when a pin in a `requirements-*.in` file is
+missing from its `.txt` lock, has another version there, or has no hash.
 
 The [nightly workflow](testing.md#nightly-campaigns) runs the long campaigns: deep fuzzing,
 Medusa, Halmos, the Safe fork test and the mutation campaign.

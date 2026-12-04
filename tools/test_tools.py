@@ -618,6 +618,38 @@ class ReleaseRecordTest(unittest.TestCase):
                     self.assertEqual(release["after"]["subjectCount"], subjects)
 
 
+class RequirementsLockTest(unittest.TestCase):
+    """Each `requirements-*.in` pin is in its `requirements-*.txt` lock at the same version, with
+    hashes, so a pin changed in one file and not regenerated in the other fails here."""
+
+    ROOT = pathlib.Path(__file__).resolve().parent.parent
+    PIN = re.compile(r"^([A-Za-z0-9_.-]+)==(\S+)\s*$")
+
+    @staticmethod
+    def _name(name: str) -> str:
+        # PEP 503 normalization: case, `-`, `_` and `.` do not distinguish package names.
+        return re.sub(r"[-_.]+", "-", name).lower()
+
+    def test_every_pin_is_locked_with_hashes(self):
+        sources = sorted(self.ROOT.glob("requirements-*.in"))
+        self.assertTrue(sources)
+        for source in sources:
+            with self.subTest(source.name):
+                lock = source.with_suffix(".txt").read_text(encoding="utf-8")
+                locked = {}
+                for block in re.split(r"\n(?=\S)", lock):
+                    m = re.match(r"([A-Za-z0-9_.-]+)==(\S+)", block)
+                    if m:
+                        locked[self._name(m.group(1))] = (m.group(2), block.count("--hash=sha256:"))
+                pins = [self.PIN.match(line) for line in source.read_text(encoding="utf-8").splitlines()]
+                pins = [m for m in pins if m]
+                self.assertTrue(pins)
+                for m in pins:
+                    version, hashes = locked.get(self._name(m.group(1)), (None, 0))
+                    self.assertEqual(version, m.group(2), m.group(1))
+                    self.assertGreater(hashes, 0, m.group(1))
+
+
 class FoundryLockTest(unittest.TestCase):
     """foundry.lock names each submodule by its path in .gitmodules, with forward slashes, at the
     commit the repository records for it. Forge reads a backslash in the path as part of a file
