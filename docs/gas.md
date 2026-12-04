@@ -77,11 +77,12 @@ From cold storage, with the CALL itself:
 Every row was measured on 4 December 2026 on the current code, with
 `forge test --match-path test/Gas.t.sol -vv` under Foundry 1.7.1, which prints each figure. The
 whole-transaction table was measured the same day on the same code, 23,573 bytes of runtime
-code. Against release `v1.0.0-beta.2`, every row is the same. `freeze` and `declareSuccessor`
-cost 33 gas more each in `forge test --gas-report`, for the check that keeps the freeze time
-from being 0 (rule AUT-4), and the deployment costs 4,322 more. Against release
-`v1.0.0-beta.1`, each record costs 59 gas more, for the check on `effectiveAt` (rule PUB-2), and
-the deployment 36,126 more.
+code. Against release `v1.0.0-beta.2`, every row of the execution table is the same, and so is
+every row of the whole-transaction table but the deployment, which costs 4,322 gas more.
+`freeze` and `declareSuccessor` cost 33 gas more each in `forge test --gas-report`, for the check
+that keeps the freeze time from being 0 (rule AUT-4). Against release `v1.0.0-beta.1`, each
+record costs 59 gas more, for the check on `effectiveAt` (rule PUB-2), and the deployment 36,126
+more.
 
 Most of a record's cost is new storage, at 22,100 gas per word written for the first time. A
 version writes 4 words with a 36-byte CID, and a new subject writes 2 more; the

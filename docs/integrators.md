@@ -258,7 +258,7 @@ log order:
 | `PublisherSet` | Set the key's authorization, and append the change to the publisher log. Its `changeIndex` is the change's position in that log. |
 | `OwnershipTransferStarted` | Set the pending owner. A pending owner of zero means the owner cancelled the transfer. |
 | `OwnerChanged` | Set the owner and append it to the owner log; no transfer is pending. Its `ownerIndex` is the owner's position in that log. |
-| `Frozen` | Mark the registry frozen, and store the freeze time. |
+| `Frozen` | Store the freeze time, and mark the registry frozen. In `v1.0.0-beta.2` and earlier builds, a `Frozen` time of 0 leaves the registry open, so do not mark it frozen ([Frozen registries](#frozen-registries-and-successors)). |
 | `SuccessorDeclared` | Store the successor and its declaration time. |
 
 An open release's record count is the sequence count plus 1, minus its `firstSequence`.
