@@ -33,7 +33,7 @@ to the contract's behavior, storage, events or errors, and the runtime code hash
 | CONTRIBUTING.md describes the DCO rule as what the DCO app enforces | Fixed. The project's rule and the app's published behavior are described apart. |
 | CONTRIBUTING.md understates the review bypass | Documented. The bypass lifts the whole review rule set, and every update of `main` goes through it. A review rule without bypass is a repository-settings change for the owner. |
 | The writing check's `negative-close` hit a paragraph that ends on a recovery step | Fixed, with a test on that paragraph as written. |
-| Small rewordings pass each structural rule | Kept as a known limit, in [WRITING.md](../WRITING.md#the-check). Three generalizations were added with tests, and no current page gained a hit. |
+| Small rewordings pass each structural rule | Kept as a known limit, in [`tools/check_writing.py`](../../tools/check_writing.py). Three generalizations were added with tests, and no current page gained a hit. |
 | deployments.md lists release 2's changes in part | Fixed. Release 2's entry adds the revision and `effective_at` changes, the term counts and the file index both releases share. |
 | REVIEWING.md implied the 6529.io page runs the toolkit | Fixed. deployments.md, README and REVIEWING call the page an independent reader of the same registry. |
 

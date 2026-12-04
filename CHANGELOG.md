@@ -52,7 +52,8 @@ tell the builds apart. The Sepolia Museum registry stays on `v1.0.0-beta.1` and 
   planned; SECURITY.md gives the reasons, and `docs/security/audit-scope.md` is now
   [review-scope.md](docs/security/review-scope.md).
 - `tools/check_writing.py` has five strict structural rules: `opening-caveat`, `slogan-opener`,
-  `pointer-ending`, `disclaimer-pile` and `negative-close`. [WRITING.md](docs/WRITING.md#the-check)
+  `pointer-ending`, `disclaimer-pile` and `negative-close`.
+  [WRITING.md](https://github.com/6529-Collections/6529-provenance/blob/v1.0.0-beta.2/docs/WRITING.md#the-check)
   describes each. An irregular past tense, such as "made", now counts as a verb in an opening.
 - README.md's Museum standards section, in 6529's wording, and
   [docs/museum-standards.md](docs/museum-standards.md): what CIDOC CRM, Linked Art, the Getty

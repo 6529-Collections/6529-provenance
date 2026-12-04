@@ -86,11 +86,9 @@ that author to sign it off.
 - A new High or Medium Slither finding is fixed, or gets a row with its reason in
   [slither-triage.md](docs/security/slither-triage.md).
 
-## Writing
+## Commit messages
 
-Pages, NatSpec, comments and commit messages follow [WRITING.md](docs/WRITING.md) and use the
-[glossary](docs/glossary.md)'s words. A commit's first line names the area and what changed, in
-under 72 characters.
+A commit's first line names the area and what changed, in under 72 characters.
 
 ## Conduct
 

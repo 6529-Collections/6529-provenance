@@ -72,7 +72,7 @@ Medusa, Halmos, the Safe fork test and the mutation campaign.
 | `check_links.py` | A relative link or `#anchor` in a Markdown file does not resolve |
 | `check_rules.py` | A rule in the [specification](specification.md) names no test, or names a test function or file that does not exist, or an invariant has no `invariant_` function |
 | `check_snapshots.py` | The ABI, storage layout or runtime code hash differs from `test/snapshots/`, or the runtime code is over 24,000 bytes. After an agreed change, `python tools/check_snapshots.py --update` rewrites the snapshots. |
-| `check_writing.py --strict ...` | A page breaks a strict rule of [WRITING.md](WRITING.md#the-check): a word fault such as a banned word, or a structural fault such as an opening that describes the page |
+| `check_writing.py --strict ...` | A page breaks a strict rule of [`tools/check_writing.py`](../tools/check_writing.py): a word fault such as a banned word, or a structural fault such as an opening that describes the page |
 | `check_slither.py` | Slither reports a High or Medium finding without a row in [security/slither-triage.md](security/slither-triage.md) |
 
 ## Code size
