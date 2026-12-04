@@ -48,6 +48,13 @@ keeps its rules.
   event. `check_FreezeStopsEveryOtherWrite` takes any block time.
 - [review-dispositions.md](docs/security/review-dispositions.md) records the attack review of
   `v1.0.0-beta.1`.
+- 6529 Writer 0.10.0 checks the repository's writing. `.6529-writer.json` gives each page its
+  voice, freezes the changelog and the design record, names the glossary and lists the claims that
+  are untrue here. The `Writing` workflow runs it on the lines a pull request changes, and it is not
+  a required check. [development.md](docs/development.md#checks) has the command.
+- `docs/WRITING.md`, the glossary's "Words we do not use" table and `tools/check_writing.py` are
+  gone, with the checker's strict step in CI and its tests. The `glossary_patterns` in
+  `.6529-writer.json` keep the glossary's retired words.
 
 ## 1.0.0-beta.2 (2026-12-04)
 

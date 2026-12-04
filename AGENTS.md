@@ -12,7 +12,7 @@ below as well.
 - **Maturity: not audited, no audit planned, not on mainnet.** The contract moves no money, each
   registry has one owner, and an owner can move to a fixed registry ([SECURITY.md](SECURITY.md)).
   The only deployments are Sepolia test registries ([deployments.md](docs/deployments.md)). Never
-  write that the contract is audited or deployed on mainnet, or that an audit is coming.
+  write that the contract is audited or deployed on mainnet, or that an audit is coming. <!-- writing: allow false-claim: the sentence forbids these claims -->
 
 ## Rules for code
 
@@ -26,6 +26,23 @@ below as well.
   handler and the reference indexer in the same change.
 - Gas ceilings in `test/Gas.t.sol` only go up with a stated reason, and [gas.md](docs/gas.md)
   changes with them.
+
+## Writing
+
+Before writing or editing any text, run `6529-writer guide --voice <voice>` and follow it; run
+`6529-writer check --diff origin/main` before you hand over.
+
+[`.6529-writer.json`](.6529-writer.json) gives each page its voice:
+
+- `solidity`: `src/`, SECURITY.md, and specification.md, design.md, gas.md, ethereum-roadmap.md
+  and `security/` under `docs/`. NatSpec and comments in `src/` use it too; the check reads only
+  Markdown, so read them against the guide yourself.
+- `developer`: AGENTS.md, CONTRIBUTING.md, development.md, testing.md, `.github/` and `.claude/`.
+- `technical`: every other page.
+
+Install the release CI pins with
+`pip install "git+https://github.com/6529-Collections/6529-writer@v0.10.0"`. The
+[6529-writer skill](.claude/skills/6529-writer/SKILL.md) gives the same steps.
 
 ## Rules for text
 

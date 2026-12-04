@@ -25,5 +25,6 @@ mutation_campaign/
 mutation_campaign.log
 mutation-*.log
 
-# Local agent state and worktrees
-.claude/
+# Local agent state and worktrees; the agent skills are tracked
+.claude/*
+!.claude/skills/
