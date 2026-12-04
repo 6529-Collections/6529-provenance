@@ -210,13 +210,24 @@ All four are verified on Sourcify (exact match) and Blockscout.
 
 | Registry | Build (runtime code hash) | What it holds |
 | --- | --- | --- |
-| [`0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03`](https://eth-sepolia.blockscout.com/address/0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03), the beta.1 registry | `v1.0.0-beta.1`, `0xcb3d55665a7e9385d97c0bcbf69f0b0b8f8aaa0285aeadb19dfaa5f2705a1bd5` | The catalog's three releases of 28 and 29 November 2026: 4,499 versions of 3,447 subjects, under profiles V1.1 and V1.2. Its release record is [`sepolia-v1.0.0-beta.1.json`](../deployments/sepolia-v1.0.0-beta.1.json). |
+| [`0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03`](https://eth-sepolia.blockscout.com/address/0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03), the beta.1 registry | `v1.0.0-beta.1`, `0xcb3d55665a7e9385d97c0bcbf69f0b0b8f8aaa0285aeadb19dfaa5f2705a1bd5` | The catalog's three releases of 28 and 29 November 2026: 4,499 versions of 3,447 subjects, under profiles V1.1 and V1.2. Its release record is [`sepolia-v1.0.0-beta.1.json`](../deployments/sepolia-v1.0.0-beta.1.json). Frozen since 4 December 2026, with the beta.3 registry as its successor. |
 | [`0xFF4d580292E85A9532E7653fadFD53F97cdA6B5e`](https://eth-sepolia.blockscout.com/address/0xFF4d580292E85A9532E7653fadFD53F97cdA6B5e) | `0xcda6420e706dcdcea09342b20168921b35f50ca3d87413665b700370f9fc50a9` | The catalog as provenance profile V1.0 records. The beta.1 registry's declaration names it as its predecessor. |
 | [`0xee91c45A1893fbb45ce8EeA170eF05d8d85bb850`](https://eth-sepolia.blockscout.com/address/0xee91c45A1893fbb45ce8EeA170eF05d8d85bb850) | `0x82c7eb55636df0586e996047eb6d92cb49de2181258b49eddad199d261af4842` | The catalog in the Museum's own record types, its texts as a draft document type, and the file index. 507 payloads of the current release 1 cite versions there as evidence. |
 | [`0x0e289576c7565D29018134517309668946Ffc912`](https://eth-sepolia.blockscout.com/address/0x0e289576c7565D29018134517309668946Ffc912) | `0x82c7eb55636df0586e996047eb6d92cb49de2181258b49eddad199d261af4842` | Three records from [`museum-vectors.json`](../test/fixtures/museum-vectors.json), a test of the deploy script and a Safe |
 
-On 4 December 2026, at block 12,271,523, the beta.1 registry named no successor and was not frozen.
-Its full entry, with each release's contents, transactions and checks, is in
+On 4 December 2026 the owner Safe declared the beta.3 registry the beta.1 registry's successor,
+which also froze it: transaction
+[`0x3646e2228dd0071948e678c1e70cf1c697bfd4d42acebaf4e69c9b2fa1135117`](https://eth-sepolia.blockscout.com/tx/0x3646e2228dd0071948e678c1e70cf1c697bfd4d42acebaf4e69c9b2fa1135117),
+block 12,272,235. From that block, `successor()` returns
+`0xD21b24aE64D82685B0752db11Fe6af473999A55C`, `frozen()` returns true and `frozenAt()` returns
+1796423916. The beta.1 registry keeps its three releases.
+
+```bash
+cast call 0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03 "successor()(address)" --rpc-url $RPC_URL
+cast call 0x10e1c00D13c9281d9aed0c8581C41fEA95C2bc03 "frozen()(bool)" --rpc-url $RPC_URL
+```
+
+The beta.1 registry's full entry, with each release's contents, transactions and checks, is in
 [deployments.md at `v1.0.0-beta.3`](https://github.com/6529-Collections/6529-provenance/blob/v1.0.0-beta.3/docs/deployments.md).
 
 The first deployment attempt on Sepolia, on 22 November 2026, ran out of gas. Forge had set its gas

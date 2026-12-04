@@ -17,6 +17,9 @@ No change to the contract; the runtime code hash stays `0x8db7…b958`.
 - README.md, REVIEWING.md, deploying.md, gas.md, integrators.md, publishing.md, testing.md and
   review-dispositions.md give the beta.3 registry's figures and links where they gave the beta.1
   registry's, and SECURITY.md describes the `v1.0.0-beta.3` build.
+- [deployments.md](docs/deployments.md) and `deployments/sepolia-v1.0.0-beta.3.json`: the beta.1
+  registry is frozen. Its owner declared the beta.3 registry its successor on 4 December 2026, in
+  block 12,272,235.
 
 ## 1.0.0-beta.3 (2026-12-04)
 

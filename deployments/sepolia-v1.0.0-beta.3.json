@@ -31,7 +31,8 @@
     "release": "v1.0.0-beta.1",
     "record": "deployments/sepolia-v1.0.0-beta.1.json",
     "namedBy": "The registry declaration of release 1 (body.predecessor) and the release 1 manifest (predecessor), both as eip155:11155111:0x10e1c00d13c9281d9aed0c8581c41fea95c2bc03.",
-    "stateOn4December2026": "Read at block 12271523: 3 releases, none open, 4,499 sequences and 3,447 subjects; successor() the zero address and frozen() false."
+    "stateOn4December2026": "Read at block 12271523: 3 releases, none open, 4,499 sequences and 3,447 subjects; successor() the zero address and frozen() false.",
+    "successorDeclared": "On 4 December 2026 the owner Safe called declareSuccessor(0xD21b24aE64D82685B0752db11Fe6af473999A55C) on the beta.1 registry, which also froze it: transaction 0x3646e2228dd0071948e678c1e70cf1c697bfd4d42acebaf4e69c9b2fa1135117, block 12272235, status 1, 192,999 gas, submitted by the deployer key with two owner signatures. From that block successor() returns this registry, frozen() returns true and frozenAt() returns 1796423916."
   },
   "deployment": {
     "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
