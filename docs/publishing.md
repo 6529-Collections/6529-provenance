@@ -236,8 +236,8 @@ mistake or from a stolen key, the Safe gives it the right one:
 
 The registry takes that version's type as the subject's from then on (rule PUB-6). The subject
 keeps its ID and its version numbers, and the deleted versions keep their lineage. A publisher key
-cannot change an existing subject's record type, so step 2 needs the Safe. While any version is live, the Safe cannot set
-one either, and the call reverts with `RecordTypeMismatch`.
+cannot change an existing subject's record type, so step 2 needs the Safe. While any version is
+live, the Safe cannot set one either, and the call reverts with `RecordTypeMismatch`.
 
 If your subject IDs are derived from the record type, as the Museum's are
 ([integrators.md](integrators.md#find-a-record)), the wrong type sat on an ID derived from the

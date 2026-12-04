@@ -45,8 +45,9 @@ the test registries in [deployments.md](deployments.md).
 - A deployer account with enough ether for the transaction's gas limit at its maximum fee per
   gas. A node rejects a transaction whose sender cannot pay for the whole limit. Deploying the
   current code used 5,222,404 gas on Anvil under the Osaka rules. Release `v1.0.0-beta.1` used
-  36,757,278 on Sepolia, which runs Glamsterdam ([gas.md](gas.md)). The limit Forge sets is higher, by 10% with the flags in step 4. The
-  deployer has no power over the registry after the transaction, so any funded account works.
+  36,757,278 on Sepolia, which runs Glamsterdam ([gas.md](gas.md)). The limit Forge sets is
+  higher, by 10% with the flags in step 4. The deployer has no power over the registry after the
+  transaction, so any funded account works.
   Keep its key in Foundry's keystore (`cast wallet import deployer --interactive`), never in a
   shell variable or file.
 

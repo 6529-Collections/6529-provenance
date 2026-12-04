@@ -12,7 +12,7 @@ forge test
 ```
 
 The full suite runs 211 tests, including the stateful invariants at 256 runs of 128 calls each.
-It skips the Safe fork tests unless `FORK_RPC_URL` is set. On 28 November 2026 it took 57 seconds
+It skips the Safe fork tests unless `FORK_RPC_URL` is set. On 4 December 2026 it took 63 seconds
 on a 48-thread Windows machine. The invariants take most of that time; to skip them:
 
 ```bash
@@ -267,7 +267,9 @@ in the tests, all in `findCurrent`: a start at the latest version by its number,
 and `test_FindCurrentReadsPast16Bits` now catch them. Nightly run
 [46152620824](https://github.com/6529-Collections/6529-provenance/actions/runs/46152620824) of
 28 November 2026 compiled 1,741 mutants and caught 1,571. Its 170 survivors are equivalent or
-unreachable, in 132 triage rows.
+unreachable, in 132 triage rows. A run of `check_mutants.py --run` on a 48-thread Windows machine,
+on the current code, ended on 4 December 2026: 1,755 mutants compiled, 1,585 caught, and the 170
+survivors match the same 132 rows.
 
 On 16 November 2026, 1,551 mutants compiled and the suite caught 1,369. The 182 survivors were
 read one by one. 24 changed a result a caller can see, and each got a test. Re-run against the
