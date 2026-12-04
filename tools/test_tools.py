@@ -297,16 +297,19 @@ class SnapshotsTest(unittest.TestCase):
         seen = []
         record = check_snapshots.code_record(
             "0x600160ff",
+            "0x60806040600160ff",
             {"supportsInterface(bytes4)": "01ffc9a7", "a()": "0x0000000f", "b()": "0x000000f0"},
-            hasher=lambda data: seen.append(data) or "0xhash",
+            hasher=lambda data: seen.append(data) or f"0xhash{len(seen)}",
         )
-        self.assertEqual(seen, ["0x600160ff"])
-        self.assertEqual(record["runtimeCodeHash"], "0xhash")
+        self.assertEqual(seen, ["0x60806040600160ff", "0x600160ff"])
+        self.assertEqual(record["creationCodeHash"], "0xhash1")
+        self.assertEqual(record["creationCodeBytes"], 8)
+        self.assertEqual(record["runtimeCodeHash"], "0xhash2")
         self.assertEqual(record["runtimeCodeBytes"], 4)
         self.assertEqual(record["interfaceIds"], {"IERC165": "0x01ffc9a7", "IProvenanceRegistry": "0x000000ff"})
-        for bad in ("0x", "0x601"):
+        for runtime, creation in (("0x", "0x60"), ("0x601", "0x60"), ("0x60", "0x"), ("0x60", "0x601")):
             with self.assertRaises(ValueError):
-                check_snapshots.code_record(bad, {}, hasher=str)
+                check_snapshots.code_record(runtime, creation, {}, hasher=str)
 
     @unittest.skipUnless(shutil.which("cast"), "needs Foundry's cast on PATH")
     def test_keccak_matches_known_vectors(self):
@@ -613,6 +616,67 @@ class ReleaseRecordTest(unittest.TestCase):
                     subjects += release["newSubjects"]
                     self.assertEqual(release["after"]["sequenceCount"], sequences)
                     self.assertEqual(release["after"]["subjectCount"], subjects)
+
+
+class RequirementsLockTest(unittest.TestCase):
+    """Each `requirements-*.in` pin is in its `requirements-*.txt` lock at the same version, with
+    hashes, so a pin changed in one file and not regenerated in the other fails here."""
+
+    ROOT = pathlib.Path(__file__).resolve().parent.parent
+    PIN = re.compile(r"^([A-Za-z0-9_.-]+)==(\S+)\s*$")
+
+    @staticmethod
+    def _name(name: str) -> str:
+        # PEP 503 normalization: case, `-`, `_` and `.` do not distinguish package names.
+        return re.sub(r"[-_.]+", "-", name).lower()
+
+    def test_every_pin_is_locked_with_hashes(self):
+        sources = sorted(self.ROOT.glob("requirements-*.in"))
+        self.assertTrue(sources)
+        for source in sources:
+            with self.subTest(source.name):
+                lock = source.with_suffix(".txt").read_text(encoding="utf-8")
+                locked = {}
+                for block in re.split(r"\n(?=\S)", lock):
+                    m = re.match(r"([A-Za-z0-9_.-]+)==(\S+)", block)
+                    if m:
+                        locked[self._name(m.group(1))] = (m.group(2), block.count("--hash=sha256:"))
+                pins = [self.PIN.match(line) for line in source.read_text(encoding="utf-8").splitlines()]
+                pins = [m for m in pins if m]
+                self.assertTrue(pins)
+                for m in pins:
+                    version, hashes = locked.get(self._name(m.group(1)), (None, 0))
+                    self.assertEqual(version, m.group(2), m.group(1))
+                    self.assertGreater(hashes, 0, m.group(1))
+
+
+class FoundryLockTest(unittest.TestCase):
+    """foundry.lock names each submodule by its path in .gitmodules, with forward slashes, at the
+    commit the repository records for it. Forge reads a backslash in the path as part of a file
+    name on Linux, finds no dependency there and skips its revision check."""
+
+    ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+    def test_lock_names_each_submodule_by_its_path(self):
+        lock = json.loads((self.ROOT / "foundry.lock").read_text(encoding="utf-8"))
+        gitmodules = (self.ROOT / ".gitmodules").read_text(encoding="utf-8")
+        paths = re.findall(r"^\s*path\s*=\s*(\S+)\s*$", gitmodules, re.M)
+        self.assertTrue(paths)
+        self.assertEqual(sorted(lock), sorted(paths))
+        for path in lock:
+            self.assertNotIn("\\", path)
+
+    @unittest.skipUnless(shutil.which("git"), "needs git on PATH")
+    def test_lock_pins_the_commit_the_repository_records(self):
+        lock = json.loads((self.ROOT / "foundry.lock").read_text(encoding="utf-8"))
+        for path, entry in lock.items():
+            with self.subTest(path):
+                (pin,) = entry.values()
+                # A submodule is a gitlink in the index: mode 160000 and the commit it points to.
+                staged = subprocess.run(
+                    ["git", "ls-files", "--stage", "--", path], cwd=self.ROOT, check=True, capture_output=True, text=True
+                ).stdout.split()
+                self.assertEqual(staged[:2], ["160000", pin["rev"]])
 
 
 if __name__ == "__main__":

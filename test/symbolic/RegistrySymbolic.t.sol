@@ -71,12 +71,18 @@ contract RegistrySymbolicTest is RegistryFixture {
         assert(!registry.frozen() && registry.schemaCount() == 2);
     }
 
-    /// AUT-4: after a freeze every write but deletion, ownership transfer and a first
-    /// `declareSuccessor` reverts with `RegistryFrozen`, for the owner and for publisher keys.
-    function check_FreezeStopsEveryOtherWrite(bool asPublisher, uint8 action) public {
+    /// AUT-4: after a freeze at any block time, by `freeze` or by a first `declareSuccessor`,
+    /// `frozen` is true, `frozenAt` is not 0, and every write but deletion, ownership transfer and
+    /// a first `declareSuccessor` reverts with `RegistryFrozen`, for the owner and for publisher
+    /// keys.
+    function check_FreezeStopsEveryOtherWrite(bool asPublisher, uint8 action, uint256 time, bool viaSuccessor) public {
         publishInRelease(record(SUBJECT_A, "a", 0));
+        address next = address(new ProvenanceRegistry(owner));
+        vm.warp(time);
         vm.prank(owner);
-        registry.freeze();
+        if (viaSuccessor) registry.declareSuccessor(next);
+        else registry.freeze();
+        assert(_and(registry.frozen(), registry.frozenAt() != 0));
 
         address caller = asPublisher && action < 3 ? publisher : owner;
         bytes memory data;

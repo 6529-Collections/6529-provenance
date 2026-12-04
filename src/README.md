@@ -43,7 +43,8 @@ library that stores schema documents as contract code. Rule IDs below, such as `
 - `publish` reads and writes the counters word once per batch. `_sequenceCount`,
   `_releaseCount` and `_openReleaseId` share slot 2 with `_successor`, and the loop keeps the
   sequence in a local variable. The freeze time and the successor's declaration time share
-  slot 3; a registry is frozen when the freeze time is not 0.
+  slot 3; a registry is frozen when the freeze time is not 0. `_freeze` stores 1 when the block
+  time cuts to 0 as a `uint40`, so a freeze holds at any block time (AUT-4).
 - `_checkChanged` reads only the digest unless it matches the latest version's, so an ordinary
   update pays for one storage read on top of its writes.
 - `_advanceSubject` checks who may set a record type only when the input's type differs from the

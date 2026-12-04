@@ -49,7 +49,7 @@ it holds so far.
 | PUB-6 | The first version sets a subject's record type. A version with another type reverts with `RecordTypeMismatch` unless the owner sends it while no version of the subject is live; it then sets the type. Publisher keys cannot. | `test_Publish_RevertsOnRecordTypeChange`, `test_OwnerSetsRecordTypeWhenNoVersionIsLive`, `test_PublisherCannotSetRecordType`, `test_OwnerCannotSetRecordTypeWhileAVersionIsLive`, `test_RecordTypeSetEarlierInTheBatchHolds`, `check_OnlyTheOwnerSetsARecordTypeWithNoLiveVersion`, INV-5 |
 | PUB-7 | An input identical to the subject's latest version reverts with `UnchangedRecord`. Identical means the same schema, hash algorithm, digest, canonicalization, `effectiveAt`, CID, Arweave ID and label, with the latest version not deleted. | `test_Publish_RevertsOnUnchangedRecord`, `test_Publish_SameDigestWithAnyOtherChangeIsAccepted`, `test_Publish_SameContentAfterDeletionIsAccepted`, `test_Publish_UnchangedCheckHonorsDeletedFlag`, `check_UnchangedRuleIsExact`, `test_Publish_NewDigestAloneIsAccepted`, `test_Publish_NewEffectiveAtAloneIsAccepted` |
 | PUB-8 | A version is numbered from 1 per subject and gets the next sequence of the registry. The registry records the caller as `publisher` and the block timestamp as `publishedAt`. A new subject is appended to the subject list. | `test_Publish_NumbersVersionsPerSubjectAndSequencesGlobally`, `test_Publish_RecordsPublisherAndTime`, INV-4, `check_PublishedFieldsReadBackExactly` |
-| PUB-9 | `RecordPublished` carries every stored field of the version. | `test_Publish_StoresEveryFieldAndEmits`, EVT-1 |
+| PUB-9 | `RecordPublished` carries every stored field of the version. | `test_Publish_StoresEveryFieldAndEmits`, `test_Publish_NonstandardCalldataStoresWhatTheRegistryRead`, EVT-1 |
 
 Rule PUB-2 checks these fields of each input and reverts with the error beside each one:
 
@@ -131,7 +131,7 @@ nothing and returns the start as `resumeAt`.
 | AUT-1 | The constructor sets the owner and emits `OwnerChanged(0, owner, 0, time)`. A zero owner reverts. | `test_Constructor_*` |
 | AUT-2 | The owner calls `transferOwnership(next)`, then `next` calls `acceptOwnership`. Zero cancels a pending transfer. Nomination gives an account no power. Transfer works after a freeze and leaves publisher keys as they are. Ownership cannot be renounced. | `test_TransferOwnership_*`, `test_AcceptOwnership_RevertsWithNoPendingOwner`, `test_AcceptOwnership_KeepsPublisherKeys`, `check_OnlyThePendingOwnerAccepts`, `check_DeletionAndTransferSurviveFreeze` |
 | AUT-3 | The owner grants or revokes publisher keys with `setPublisher`. A zero key reverts (`InvalidAddress`), so does a call that changes nothing (`PublisherUnchanged`). Not available after a freeze. A revoked key's versions keep it as their publisher. | `test_SetPublisher_GrantRevokeAndGuards`, `test_RevokedPublisherHistoryRemains`, `check_SetPublisherChangesOrReverts`, `test_SafeAuthorizesAndRevokesAPublisherKey` |
-| AUT-4 | `freeze` is owner-only and needs no open release (`ReleaseStillOpen`). After it, `openRelease`, `publish`, `sealRelease`, every `register*`, `setPublisher` and `freeze` revert with `RegistryFrozen`. Deletion, ownership transfer and a first `declareSuccessor` still work. It cannot be undone. | `test_Freeze_*`, INV-7, `check_FreezeStopsEveryOtherWrite` |
+| AUT-4 | `freeze` is owner-only and needs no open release (`ReleaseStillOpen`). After it, at any block time, `openRelease`, `publish`, `sealRelease`, every `register*`, `setPublisher` and `freeze` revert with `RegistryFrozen`. Deletion, ownership transfer and a first `declareSuccessor` still work. It cannot be undone. | `test_Freeze_*`, `test_DeclareSuccessor_FreezesWhenTheTimeCutsToZero`, `testFuzz_FreezeHoldsAtEveryBlockTime`, INV-7, `check_FreezeStopsEveryOtherWrite` |
 | AUT-5 | `declareSuccessor` names, once, an address with code other than the registry (`InvalidAddress`; then `SuccessorAlreadyDeclared`), and freezes the registry unless already frozen. It works after `freeze`, and reverts with `ReleaseStillOpen` while a release is open. | `test_DeclareSuccessor_*`, `test_Freeze_RevertsWhileReleaseOpen`, `check_SuccessorIsWrittenOnce` |
 | AUT-6 | The owner log, the publisher log, the freeze time and the successor's declaration time are kept in state. `OwnerChanged` and `PublisherSet` carry each entry's log index as `uint256`, the type the logs and their reads use. | `test_TransferOwnership_TwoSteps`, `test_SetPublisher_GrantRevokeAndGuards`, `test_Freeze_BlocksWrites`, INV-1, `test_LogIndexesPast16Bits`, `test_LogIndexesPast32Bits` |
 
@@ -146,6 +146,14 @@ registry.
 Under AUT-6, the owner log holds every owner from deployment on, with the time it took
 ownership. The publisher log holds every grant and revocation of a publisher key, with its time.
 `frozenAt` and `successorDeclaredAt` return the two times.
+
+Every block time the registry stores, such as `publishedAt` or `frozenAt`, is the timestamp cut
+to a `uint40`. The cut value returns to 0 at each multiple of 2^40 seconds, the first in the year
+36812. The freeze time is the one time the registry reads as a flag, with 0 for not frozen. A
+freeze in a block whose time cuts to 0 records 1, and `Frozen` carries the same value. From the
+freeze on, at any block time, `frozen` returns true and `frozenAt` is not 0 (AUT-4). Every other
+time keeps the cut value, 0 included: a successor is declared when `successor` is not zero,
+whatever `successorDeclaredAt` returns.
 
 ## Reads
 
@@ -182,8 +190,8 @@ signatures and topic hashes are in [integrators.md](integrators.md#events).
 
 The stateful suite in [`RegistryInvariants.t.sol`](../test/invariant/RegistryInvariants.t.sol)
 runs random histories of releases, batches, single and range deletions, subject deletions, key
-changes, owner rotations, schema registrations and freezes. It checks these invariants after
-every call.
+changes, owner rotations, schema registrations and freezes. About half of its freezes fall in a
+block whose time cuts to 0 as a `uint40`. It checks these invariants after every call.
 
 | ID | Invariant |
 | --- | --- |
@@ -193,7 +201,7 @@ every call.
 | INV-4 | Sequences are 1 to `sequenceCount`, each used once; version counts add up to `sequenceCount`; versions are numbered 1, 2, 3 per subject. |
 | INV-5 | A subject's record type is its first version's until the owner publishes a version with another type while no version of the subject is live. A subject appears once in the subject list. |
 | INV-6 | Releases cover the sequences in order without gaps, and only the last release can be open. Each version lies inside its release's range. |
-| INV-7 | A freeze is permanent and leaves no release open. A successor, once declared, never changes. |
+| INV-7 | A freeze is permanent and leaves no release open, and the freeze time of a frozen registry is not 0. A successor, once declared, never changes. |
 | INV-8 | The owner is the constructor's owner until a transfer is accepted, then the last account that accepted. The pending owner is the account last proposed, until it accepts or the owner cancels; nomination gives it no power meanwhile (AUT-2). |
 | INV-9 | A subject's live version count equals its versions not deleted. Every deleted version names a deletion of the same subject whose range covers it. The deletion log's removal counts add up to the deleted versions. |
 

@@ -4,10 +4,50 @@
 as test registries ([deployments.md](docs/deployments.md)); no release is deployed on Ethereum
 mainnet.
 
-## Unreleased
+## 1.0.0-beta.3 (2026-12-04)
 
-No change to the contract; the runtime code hash stays `0x46f6…29c9`.
+A release candidate with one contract change before mainnet. Runtime code hash
+`0x8db79d74b0818f766048928187d7d186a7688f0e1c3494bc6db122830207b958`, 23,573 bytes. The code
+snapshot now records the creation code too: 24,014 bytes, with the hash
+`0x8122d59ae0291703e9dedcd72b949a77145bc68e56cad8e16f5f69a8344441ed`. No function, event, error or
+storage slot changed, so the interface ID of `IProvenanceRegistry` stays `0xbaf53c64`; compare
+code hashes to tell the builds apart. The Sepolia Museum registry stays on `v1.0.0-beta.1` and
+keeps its rules.
 
+### Contract
+
+- A freeze in a block whose time cuts to 0 as a `uint40`, at each multiple of 2^40 seconds from
+  the year 36812 on, records 1 as its time and emits `Frozen(1)`. It recorded 0, which `frozen`
+  and the writes a freeze stops read as not frozen, so the registry stayed open (AUT-4, INV-7).
+  `freeze` and a first `declareSuccessor` both freeze this way. The NatSpec of `Frozen` and
+  `frozenAt` states the rule.
+- Gas: `freeze` and `declareSuccessor` cost 33 gas more each, and the deployment 4,322 more
+  ([gas.md](docs/gas.md)). Every figure in `Gas.t.sol` is unchanged, and no gas ceiling changed.
+
+### Docs and tools
+
+- [integrators.md](docs/integrators.md#transaction-input): state and events are the source of
+  truth for what a registry holds, and the input of the publishing transaction is not. The
+  registry accepts calldata encodings that some ABI decoders refuse, and stores and emits what it
+  read. `test_Publish_NonstandardCalldataStoresWhatTheRegistryRead` publishes two such encodings.
+- [deploying.md](docs/deploying.md#3-have-a-second-person-recompute-the-values): before the
+  Safe's owners accept the deployment values, a second person recomputes the commit, the code
+  hashes, the init code hash and the address from a clone of their own on another machine. The
+  script's approvals come from the release record, and the page lists the record's fields.
+- `ProvenanceRegistry.code.json` holds the creation code hash and size, which
+  `check_snapshots.py` checks like the runtime hash. `Deploy.s.sol` has `creationCodeHash()` and
+  prints the creation and init code hashes before it deploys.
+- The nightly workflow installs `sigstore` 4.5.1, which checks the Medusa download, from
+  `requirements-sigstore.txt`, with it and its 28 dependencies pinned by hash, in a virtual
+  environment of its own.
+- `foundry.lock` names forge-std as `lib/forge-std`, where it named `lib\forge-std`, which Forge on
+  Linux did not find. `tools/test_tools.py` checks the lock's paths and commits against the
+  submodules.
+- The invariant handler freezes about half of its registries at a block time that cuts to 0, and
+  INV-7 checks the freeze time. The reference indexer marks the registry frozen from the `Frozen`
+  event. `check_FreezeStopsEveryOtherWrite` takes any block time.
+- [review-dispositions.md](docs/security/review-dispositions.md) records the attack review of
+  `v1.0.0-beta.1`.
 - 6529 Writer 0.10.0 checks the repository's writing. `.6529-writer.json` gives each page its
   voice, freezes the changelog and the design record, names the glossary and lists the claims that
   are untrue here. The `Writing` workflow runs it on the lines a pull request changes, and it is not

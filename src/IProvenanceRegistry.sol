@@ -283,7 +283,7 @@ interface IProvenanceRegistry is IERC165 {
 
     /// @notice The registry was frozen: no release, record, registration or key change can follow.
     /// @dev Deletion and ownership transfer stay available after a freeze.
-    /// @param frozenAt The block timestamp.
+    /// @param frozenAt The block timestamp, or 1 when the timestamp cut to 40 bits is 0 (rule AUT-4).
     event Frozen(uint40 frozenAt);
 
     /// @notice The owner named a successor registry. The registry is frozen with it, or was
@@ -614,8 +614,9 @@ interface IProvenanceRegistry is IERC165 {
     /// @return The block timestamp of the declaration.
     function successorDeclaredAt() external view returns (uint40);
 
-    /// @notice When the registry was frozen, or 0.
-    /// @return The block timestamp of the freeze.
+    /// @notice When the registry was frozen, or 0 when it is not frozen.
+    /// @return The block timestamp of the freeze, or 1 when the timestamp cut to 40 bits is 0, so
+    /// a frozen registry never returns 0 (rule AUT-4).
     function frozenAt() external view returns (uint40);
 
     /// @notice The number of owners the registry has had, the current one included.

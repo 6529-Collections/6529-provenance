@@ -14,6 +14,8 @@ contract RegistryIndexer is Test {
     address internal _owner;
     address internal _pendingOwner;
     address internal _successor;
+    /// Set by the `Frozen` event itself, not read from its time (rule AUT-4).
+    bool internal _frozen;
     uint40 internal _frozenAt;
     uint40 internal _successorDeclaredAt;
     uint32 internal _sequenceCount;
@@ -170,6 +172,7 @@ contract RegistryIndexer is Test {
             assertEq(index, _owners.length, "indexer: owner index");
             _owners.push(IProvenanceRegistry.OwnerRecord({owner: _owner, since: since}));
         } else if (sig == IProvenanceRegistry.Frozen.selector) {
+            _frozen = true;
             _frozenAt = abi.decode(log.data, (uint40));
         } else if (sig == IProvenanceRegistry.SuccessorDeclared.selector) {
             _successor = address(uint160(uint256(log.topics[1])));
@@ -202,7 +205,7 @@ contract RegistryIndexer is Test {
         assertEq(r.pendingOwner(), _pendingOwner, "pendingOwner");
         assertEq(r.successor(), _successor, "successor");
         assertEq(r.successorDeclaredAt(), _successorDeclaredAt, "successorDeclaredAt");
-        assertEq(r.frozen(), _frozenAt != 0, "frozen");
+        assertEq(r.frozen(), _frozen, "frozen");
         assertEq(r.frozenAt(), _frozenAt, "frozenAt");
         assertEq(r.ownerCount(), _owners.length, "ownerCount");
         for (uint256 i; i < _owners.length; ++i) {

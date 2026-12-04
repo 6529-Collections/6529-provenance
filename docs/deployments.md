@@ -42,7 +42,7 @@ How the deployment was run is the operator's statement, in the release record
 confirm it. By that record, [`Deploy.s.sol`](../script/Deploy.s.sol) ran with all four approvals
 set and `PROVENANCE_TEST_NETWORK` unset: chain ID 11155111, the predicted address, the runtime
 code hash and the owner Safe. The deployment was sent with `--skip-simulation`
-([deploying.md](deploying.md#4-deploy) gives the reason), from a commit of the earlier development
+([deploying.md](deploying.md#5-deploy) gives the reason), from a commit of the earlier development
 repository whose `src/` and snapshots are identical to the tag.
 
 ### What it holds
@@ -219,4 +219,4 @@ All three are verified on Sourcify (exact match) and Blockscout. The release reg
 declaration names the last of them as its predecessor. The first deployment attempt on Sepolia,
 on 22 November 2026, ran out of gas. Forge had set its gas limit from a local simulation of the
 Osaka rules, under which deployment costs about 5 million gas; Glamsterdam charged 35.6 million.
-The flags in [deploying.md](deploying.md#4-deploy) take the limit from the chain instead.
+The flags in [deploying.md](deploying.md#5-deploy) take the limit from the chain instead.

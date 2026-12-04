@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Checks the registry's ABI, storage layout and runtime code against the committed snapshots.
+"""Checks the registry's ABI, storage layout, runtime code and creation code against the
+committed snapshots.
 
 Usage (Python 3.10 or later, standard library only; needs Foundry's `forge` and `cast` on PATH):
 
@@ -11,10 +12,13 @@ test/snapshots/ProvenanceRegistry.storage.json and test/snapshots/ProvenanceRegi
 The ABI snapshot holds every function, event and error with its selector or topic hash, so a renamed parameter, a changed event or a new error
 shows in review as a one-line diff. The storage snapshot holds the slot, offset and type of every
 state variable and of every member of every stored struct, with the compiler's AST IDs removed,
-so it changes only when the layout does. The code snapshot holds the runtime code's Keccak-256
-hash and size, and the ERC-165 interface IDs the registry answers. A registry has no immutables,
-so every registry deployed from this build has this code hash, which anyone can read with
-`extcodehash`; any change to the source or the compiler settings changes it.
+so it changes only when the layout does. The code snapshot holds the Keccak-256 hash and size of
+the runtime code and of the creation code, and the ERC-165 interface IDs the registry answers. A
+registry has no immutables, so every registry deployed from this build has this runtime code
+hash, which anyone can read with `extcodehash`; any change to the source or the compiler settings
+changes it. The creation code is what a deployment sends before the constructor's argument, the
+owner. With the owner and the salt it fixes the CREATE2 address. The runtime hash does not pin
+it: a constructor that also writes other state can return the same runtime code.
 
 It also fails when the runtime code is larger than CODE_SIZE_CEILING, 24,000 bytes, which is
 CODE_SIZE_MARGIN (576 bytes) under the 24,576-byte EIP-170 limit. Exits 0 when all three
@@ -142,12 +146,19 @@ def keccak(hex_data: str) -> str:
     return run(["cast", "keccak"], stdin=hex_data)
 
 
-def code_record(code: str, registry_selectors: dict[str, str], hasher=keccak) -> dict:
-    """The code snapshot for runtime code `code` (0x-prefixed hex) and the selectors Forge lists
-    for `IProvenanceRegistry`."""
+def _hex_body(code: str, name: str) -> str:
+    """The hex digits of 0x-prefixed code, which must be whole bytes and not empty."""
     body = code.removeprefix("0x")
     if not body or len(body) % 2:
-        raise ValueError(f"runtime code is not whole bytes: {len(body)} hex digits")
+        raise ValueError(f"{name} code is not whole bytes: {len(body)} hex digits")
+    return body
+
+
+def code_record(code: str, creation: str, registry_selectors: dict[str, str], hasher=keccak) -> dict:
+    """The code snapshot for runtime code `code` and creation code `creation` (0x-prefixed hex),
+    and the selectors Forge lists for `IProvenanceRegistry`."""
+    body = _hex_body(code, "runtime")
+    creation_body = _hex_body(creation, "creation")
     # Forge lists inherited functions too. `supportsInterface` is inherited from IERC165, and
     # ERC-165, like Solidity's type(IProvenanceRegistry).interfaceId, leaves inherited functions
     # out of an interface's ID.
@@ -155,6 +166,8 @@ def code_record(code: str, registry_selectors: dict[str, str], hasher=keccak) ->
         sig: "0x" + sel.removeprefix("0x") for sig, sel in registry_selectors.items() if sig != IERC165_FUNCTION
     }
     return {
+        "creationCodeHash": hasher("0x" + creation_body),
+        "creationCodeBytes": len(creation_body) // 2,
         "runtimeCodeHash": hasher("0x" + body),
         "runtimeCodeBytes": len(body) // 2,
         "interfaceIds": {
@@ -165,9 +178,11 @@ def code_record(code: str, registry_selectors: dict[str, str], hasher=keccak) ->
 
 
 def code_snapshot() -> dict:
-    """The runtime code hash and size, and the interface IDs `supportsInterface` answers."""
+    """The runtime and creation code hashes and sizes, and the interface IDs `supportsInterface`
+    answers."""
     code = run(["forge", "inspect", CONTRACT, "deployedBytecode"])
-    return code_record(code, forge_inspect_contract("IProvenanceRegistry", "methodIdentifiers"))
+    creation = run(["forge", "inspect", CONTRACT, "bytecode"])
+    return code_record(code, creation, forge_inspect_contract("IProvenanceRegistry", "methodIdentifiers"))
 
 
 def code_size_problem(record: dict) -> str | None:
@@ -236,14 +251,14 @@ def main(argv: list[str]) -> int:
         print(d)
     if diffs:
         print(
-            "The ABI, storage layout or runtime code changed. If the change is agreed, run "
+            "The ABI, storage layout, runtime code or creation code changed. If the change is agreed, run "
             "`python tools/check_snapshots.py --update` and commit the snapshots with it."
         )
     if too_large:
         print(too_large)
     if diffs or too_large:
         return 1
-    print("ABI, storage layout and runtime code match the snapshots")
+    print("ABI, storage layout, runtime code and creation code match the snapshots")
     print(
         f"runtime code {record['runtimeCodeBytes']:,} bytes, "
         f"{CODE_SIZE_CEILING - record['runtimeCodeBytes']:,} under the ceiling of {CODE_SIZE_CEILING:,}"

@@ -181,6 +181,54 @@ contract AuthorityTest is RegistryFixture {
         vm.stopPrank();
     }
 
+    // AUT-4: at a block time that cuts to 0 as a uint40, 2^40 seconds or the year 36812, the
+    // freeze records 1, so `frozen` and every write it stops still read it as frozen.
+    function test_Freeze_HoldsWhenTheTimeCutsToZero() public {
+        vm.warp(uint256(1) << 40);
+        vm.expectEmit(address(registry));
+        emit IProvenanceRegistry.Frozen(1);
+        vm.prank(owner);
+        registry.freeze();
+        assertTrue(registry.frozen());
+        assertEq(registry.frozenAt(), 1);
+
+        vm.startPrank(owner);
+        vm.expectRevert(IProvenanceRegistry.RegistryFrozen.selector);
+        registry.openRelease(header());
+        vm.expectRevert(IProvenanceRegistry.RegistryFrozen.selector);
+        registry.setPublisher(stranger, true);
+        vm.expectRevert(IProvenanceRegistry.RegistryFrozen.selector);
+        registry.freeze();
+        vm.stopPrank();
+    }
+
+    // AUT-4: the freeze time is the block time when that is not 0 after the cut.
+    function test_Freeze_RecordsTheBlockTime() public {
+        vm.warp(1_800_000_123);
+        vm.prank(owner);
+        registry.freeze();
+        assertEq(registry.frozenAt(), 1_800_000_123);
+    }
+
+    // AUT-4: a freeze, by `freeze` or by a first `declareSuccessor`, holds at every block time.
+    // The time is a multiple of 2^40 plus an offset, which the fuzzer sets to 0 in some runs.
+    function testFuzz_FreezeHoldsAtEveryBlockTime(uint216 wraps, uint40 offset, bool viaSuccessor) public {
+        address next = address(new ProvenanceRegistry(owner));
+        vm.warp((uint256(wraps) << 40) + offset);
+        uint40 expected = offset == 0 ? 1 : offset;
+        vm.expectEmit(address(registry));
+        emit IProvenanceRegistry.Frozen(expected);
+        vm.prank(owner);
+        if (viaSuccessor) registry.declareSuccessor(next);
+        else registry.freeze();
+
+        assertTrue(registry.frozen());
+        assertEq(registry.frozenAt(), expected);
+        vm.prank(publisher);
+        vm.expectRevert(IProvenanceRegistry.RegistryFrozen.selector);
+        registry.openRelease(header());
+    }
+
     // AUT-4
     function test_Freeze_RevertsWhileReleaseOpen() public {
         uint32 id = openRelease();
@@ -215,6 +263,28 @@ contract AuthorityTest is RegistryFixture {
         assertEq(registry.successor(), address(next));
         assertEq(registry.successorDeclaredAt(), block.timestamp);
         assertTrue(registry.frozen());
+    }
+
+    // AUT-4, AUT-5: a declaration at a block time that cuts to 0 freezes the registry, with a
+    // freeze time of 1. The declaration time keeps the cut value; `successor` shows the
+    // declaration.
+    function test_DeclareSuccessor_FreezesWhenTheTimeCutsToZero() public {
+        ProvenanceRegistry next = new ProvenanceRegistry(owner);
+        vm.warp(uint256(3) << 40);
+        vm.expectEmit(address(registry));
+        emit IProvenanceRegistry.SuccessorDeclared(address(next), 0);
+        vm.expectEmit(address(registry));
+        emit IProvenanceRegistry.Frozen(1);
+        vm.prank(owner);
+        registry.declareSuccessor(address(next));
+        assertEq(registry.successor(), address(next));
+        assertEq(registry.successorDeclaredAt(), 0);
+        assertTrue(registry.frozen());
+        assertEq(registry.frozenAt(), 1);
+
+        vm.prank(publisher);
+        vm.expectRevert(IProvenanceRegistry.RegistryFrozen.selector);
+        registry.openRelease(header());
     }
 
     // AUT-5: a frozen registry can still name its successor, once; the freeze time stays.
