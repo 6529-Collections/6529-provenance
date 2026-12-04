@@ -43,7 +43,7 @@ FOUNDRY_PROFILE=deep forge test
 | Interface | `snapshots/`, `tools/check_snapshots.py` | The ABI, with every selector and topic hash, the storage layout of every state variable and stored struct, and the runtime code hash and ERC-165 interface IDs, against committed snapshots, and the [code size](development.md#code-size). |
 | Integrator example | `Examples.t.sol`, `examples/ProvenanceCheck.sol` | The [integrators.md](integrators.md#use-from-solidity) example against a real registry: acceptance by code hash or by a list of interface IDs, a contract that answers true for every ID, and `isCurrent` across versions and deletion. |
 | Traceability | `tools/check_rules.py` | Every rule in the specification names at least one test, and every test it names exists. |
-| Tools | `tools/test_tools.py` | The NatSpec, Slither, link, rule, snapshot, mutation and writing checkers, including that each one reports the faults it exists to find. |
+| Tools | `tools/test_tools.py` | The NatSpec, Slither, link, rule, snapshot and mutation checkers, including that each one reports the faults it exists to find. |
 
 The handler's histories cover releases, batches, single and range deletions, subject deletions,
 record type changes, key changes, owner transfers left pending, accepted or cancelled, all three

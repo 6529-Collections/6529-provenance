@@ -1,0 +1,45 @@
+{
+  "writer": "0.10.0",
+  "default_voice": "technical",
+  "voices": {
+    "src/**": "solidity",
+    "SECURITY.md": "solidity",
+    "docs/specification.md": "solidity",
+    "docs/design.md": "solidity",
+    "docs/gas.md": "solidity",
+    "docs/ethereum-roadmap.md": "solidity",
+    "docs/security/**": "solidity",
+    "AGENTS.md": "developer",
+    "CONTRIBUTING.md": "developer",
+    "docs/development.md": "developer",
+    "docs/testing.md": "developer",
+    ".github/**": "developer",
+    ".claude/**": "developer"
+  },
+  "frozen": {
+    "CHANGELOG.md": "Its history names releases, tags and retired rules on purpose.",
+    "CLAUDE.md": "One line that includes AGENTS.md.",
+    "docs/history/SCOPE.md": "The dated design record written before the code, kept as written.",
+    "lib/": "forge-std, a git submodule this repository does not edit.",
+    ".claude/skills/6529-writer/SKILL.md": "Copied unchanged from the 6529 Writer release; 6529 Writer checks it in its own repository."
+  },
+  "glossary": "docs/glossary.md",
+  "glossary_patterns": [
+    "\\b(immutable records?|permanent(ly)? (stored|on-chain)|tombstoned|retract(ed|ion|s)?|eras(e|es|ed|ing)|trustless|NFT registry)\\b"
+  ],
+  "false_claims": [
+    {
+      "claim": "\\baudited\\b",
+      "why": "ProvenanceRegistry has not been audited, and no audit is planned."
+    },
+    {
+      "claim": "\\baudit (is|was) (planned|scheduled|booked|coming|underway|in progress)\\b|\\b(upcoming|planned|scheduled|pending) audit\\b",
+      "why": "No audit of ProvenanceRegistry is planned."
+    },
+    {
+      "claim": "\\b(registry|registries|contract|ProvenanceRegistry|release|it) (is|was|are|were|has been|have been|now) (deployed|live|running|launched|released) (on|to) (ethereum )?mainnet\\b|\\b(registry|registries|contract|ProvenanceRegistry) runs? on (ethereum )?mainnet\\b|\\bdeployed (on|to) (ethereum )?mainnet\\b",
+      "why": "The only deployments are Sepolia test registries; no release is deployed on Ethereum mainnet."
+    }
+  ],
+  "raise": ["false-claim"]
+}
