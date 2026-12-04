@@ -146,7 +146,13 @@ contract RegistryHandler is Test {
             vm.prank(publisher);
             try registry.publish(releaseId, batch) {
                 ghostUnauthorizedWrite = true;
-            } catch {}
+            } catch (bytes memory reason) {
+                // The type check runs before the restore check (DEL-6), so a deleted subject
+                // refuses the key with `RecordTypeMismatch` too, and only that error counts.
+                assertEq(
+                    bytes4(reason), IProvenanceRegistry.RecordTypeMismatch.selector, "key refused for another reason"
+                );
+            }
             vm.getRecordedLogs();
             ++refusedRecordTypeChanges;
         }
