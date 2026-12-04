@@ -41,16 +41,17 @@ them using [CIDOC CRM](https://cidoc-crm.org/) or [Linked Art](https://linked.ar
 
 ## See it
 
-The 6529 Network Museum's catalog is the first record: 3,447 subjects in three releases on the
-Sepolia test network.
-[6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) shows it with a reader of
-its own, and your browser checks each record against the chain, and each image against its hash,
-before showing it.
+The 6529 Network Museum's catalog is the first record: 3,467 records, all in release 1 of a
+registry on the Sepolia test network.
+[6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) shows the catalog with a
+reader of its own, and your browser checks each record against the chain, and each image against
+its hash, before showing it. On 4 December 2026 the page still read the earlier beta.1 registry.
 The verify script in
 [6529-provenance-app](https://github.com/6529-Collections/6529-provenance-app#check-the-live-release-yourself)
-checks a whole release from the chain and IPFS: for release 3, all 3,321 records and 6,345 files.
+checks a whole release from the chain and IPFS: for the current release 1, all 3,467 records and
+6,372 files ([deployments.md](docs/deployments.md#how-to-check-it)).
 
-**Status:** release `v1.0.0-beta.1` runs on Sepolia only, while the community tests it. It has not
+**Status:** release `v1.0.0-beta.3` runs on Sepolia only, while the community tests it. It has not
 been audited, and no audit is planned: it moves no money, each registry has one owner, and an owner
 who finds a flaw moves to a fixed registry ([SECURITY.md](SECURITY.md)). The registry and its
 transactions are in [deployments.md](docs/deployments.md).

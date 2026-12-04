@@ -24,11 +24,11 @@ reading and publishing, and the draft record profile, are reviewed in
 | [docs/gas.md](docs/gas.md) | Measured costs, the gas ceilings in [`test/Gas.t.sol`](test/Gas.t.sol), and [Glamsterdam](docs/gas.md#under-glamsterdam); batch sizes are in [publishing.md](docs/publishing.md#batch-size) |
 | [CHANGELOG.md](CHANGELOG.md) and [docs/development.md](docs/development.md#toolchain) | The release, its runtime code hash, and the pinned compiler. `python tools/check_snapshots.py` compares the ABI, storage layout and runtime code with the committed snapshots |
 | [docs/deploying.md](docs/deploying.md) and [`script/Deploy.s.sol`](script/Deploy.s.sol) | The CREATE2 deployment and its checks |
-| [docs/deployments.md](docs/deployments.md) | The Sepolia registry with its address, code hash, source verification, transactions and gas, and the earlier test registries |
+| [docs/deployments.md](docs/deployments.md) | The Sepolia registry of `v1.0.0-beta.3` with its address, code hashes, source verification, release 1, transactions and gas, the commands that check it, and the earlier test registries |
 | [docs/security/review-scope.md](docs/security/review-scope.md) | What a security review covers, the known issues, and [where to look first](docs/security/review-scope.md#where-to-look-first) |
 | [docs/security/review-dispositions.md](docs/security/review-dispositions.md) | Each finding of an earlier external review and what changed, or why it stays |
 | [docs/integrators.md](docs/integrators.md) | ERC-165, reads from state, [rebuilding from logs](docs/integrators.md#rebuild-from-logs), and [verifying a record](docs/integrators.md#verify-a-record) |
-| [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) | The Sepolia Museum registry, read in a browser that checks each record against the chain and each image against its hash before showing it. The website has its own reader and verifier, independent of the toolkit ([deployments.md](docs/deployments.md)) |
+| [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) | The Museum's catalog, read in a browser that checks each record against the chain and each image against its hash. The website's reader and verifier are its own. On 4 December 2026 it still read the earlier beta.1 registry ([deployments.md](docs/deployments.md)) |
 | [docs/museum-standards.md](docs/museum-standards.md) | How records line up with CIDOC CRM, Linked Art, LIDO, Spectrum, PREMIS and IIIF, and the toolkit's optional exports |
 | [CONTRIBUTING.md](CONTRIBUTING.md), [.github/workflows](.github/workflows) | Sign-off, review and merge rules, and what CI runs on each pull request |
 

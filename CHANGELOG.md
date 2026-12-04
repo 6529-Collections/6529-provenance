@@ -4,6 +4,20 @@
 as test registries ([deployments.md](docs/deployments.md)); no release is deployed on Ethereum
 mainnet.
 
+## Unreleased
+
+No change to the contract; the runtime code hash stays `0x8db7…b958`.
+
+- [deployments.md](docs/deployments.md) and `deployments/sepolia-v1.0.0-beta.3.json`: the Museum's
+  catalog is on a Sepolia registry of `v1.0.0-beta.3`,
+  `0xD21b24aE64D82685B0752db11Fe6af473999A55C`, deployed on 4 December 2026. Its release 1 holds
+  the whole catalog, 3,467 records at version 1, and the page gives the commands that check it. The
+  beta.1 registry, which the new registry's declaration names as its predecessor, and the earlier
+  test registries form one history section.
+- README.md, REVIEWING.md, deploying.md, gas.md, integrators.md, publishing.md, testing.md and
+  review-dispositions.md give the beta.3 registry's figures and links where they gave the beta.1
+  registry's, and SECURITY.md describes the `v1.0.0-beta.3` build.
+
 ## 1.0.0-beta.3 (2026-12-04)
 
 A release candidate with one contract change before mainnet. Runtime code hash

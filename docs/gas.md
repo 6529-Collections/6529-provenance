@@ -145,20 +145,23 @@ about 350 new versions per release ([SCOPE.md](history/SCOPE.md), section 0.4).
 
 ## Under Glamsterdam
 
-Sepolia has run Glamsterdam since 6 October 2026. The release registry measured the first four
-of these whole transactions there on 28 November 2026 ([deployments.md](deployments.md)); an
-earlier test registry measured the last two on 22 November:
+Sepolia has run Glamsterdam since 6 October 2026. The Museum's current registry measured the
+first of these whole transactions there on 4 December 2026 ([deployments.md](deployments.md)). The
+beta.1 registry measured the next four on 28 November 2026
+([deployments.md](deployments.md#earlier-test-registries)), and an earlier test registry the last
+two on 22 November:
 
 | Transaction on Sepolia | Gas used | Estimate below |
 | --- | ---: | ---: |
-| Deploy `ProvenanceRegistry`, 23,406 bytes of runtime code | 36,757,278 | |
+| Deploy `ProvenanceRegistry` `v1.0.0-beta.3`, 23,573 bytes of runtime code | 37,015,619 | |
+| Deploy `ProvenanceRegistry` `v1.0.0-beta.1`, 23,406 bytes of runtime code | 36,757,278 | |
 | Through a 2-of-3 Safe: register 3 canonicalizations, 9 record types and 9 schemas by hash and CID | 13,560,006 | |
 | Through the Safe: open a release and publish 43 new subjects with labels, Museum catalog records | 35,866,163 | |
 | Through the Safe: publish 45 new subjects with labels | 35,802,750 | |
 | Earlier test registry, through the Safe: register a canonicalization, three schemas (one with its 21,984-byte document on-chain) and three record types | 39,196,416 | |
 | Earlier test registry, through the Safe: open a release, publish three new subjects with labels, seal | 3,810,633 | about 3.1 million for the three records, before the release and Safe costs |
 
-The deployment, the release transactions and the earlier registrations exceed the 16,777,216 cap
+The deployments, the release transactions and the earlier registrations exceed the 16,777,216 cap
 on a transaction's gas (EIP-7825). They were included because state gas does not count against
 the cap. The Safe's own share of these transactions was not separated from the registry's. Under
 these rules a new storage word costs 87,920 gas more than under Osaka, and a rewrite of an
