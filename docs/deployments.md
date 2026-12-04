@@ -39,6 +39,8 @@ address. The constructor made the Safe the owner, so no ownership transfer follo
 `supportsInterface` answered true for `0x01ffc9a7` (ERC-165) and `0xbaf53c64`
 (`IProvenanceRegistry`), and false for `0xffffffff`.
 
+### How it was deployed
+
 How the deployment was run is the operator's statement, in the release record, and the chain
 cannot confirm it. By that record, [`Deploy.s.sol`](../script/Deploy.s.sol) ran from a clean clone
 of the tag with all four approvals set and `PROVENANCE_TEST_NETWORK` unset, and the deployment was
@@ -85,7 +87,8 @@ registry, which this registry's declaration names as its predecessor.
   Museum catalog 6529NM-PUBCAT-fd33769, profile V1.2, release 1".
 - The file index, named in the header's `rootCid`:
   `bafybeicob66bgwvu4hnaked6mr7qik267egvmpnkolpqbxgv74yypu4feq`. It maps 6,372 paths to their
-  `sha256`, size and IPFS `cid`, 403,328,091 bytes of files in all. The index is 1,541,483 bytes,
+  `sha256`, size and IPFS `cid`, 403,328,091 bytes counted path by path. 248 paths hold the same
+  bytes as another path, so the index names 6,124 distinct CIDs. The index is 1,541,483 bytes,
   too large for one raw block of at most 1 MiB. It is a UnixFS file under a dag-pb root, with raw
   leaves and 1 MiB chunks, the layout the profile's
   [file-index.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/file-index.md)
@@ -93,15 +96,19 @@ registry, which this registry's declaration names as its predecessor.
 
 Release 1's payloads name the Museum's files by the IPFS CID of their exact bytes, as `ipfs://`
 URIs or in `cid` fields. One payload also cites a file as `https://media.6529.io/ipfs/` followed by
-its CID, an address on 6529's IPFS gateway. The payloads name no GitHub address: no payload, and neither the manifest nor the
-file index, contains `github.com` or `githubusercontent.com`. 3,356 of the 3,467 payloads name at
-least one file of the release's file index, and together they name 3,371 of its 6,124 distinct
-CIDs. The other 111 name no file: 90 events (58 transfers, 23 sales and 9 mints), 12 relations, 4
-agents, 3 observations, 1 rights statement and the registry declaration. The payloads also name 118
-CIDs outside the index. 6 are folders of Museum files on 6529's IPFS node. The other 112 are the
-metadata, media and licence files of the works' tokens, at the addresses the token contracts and
-their metadata give. Sources outside IPFS, such as Getty vocabulary terms, Wikidata items and token
-pages, are named by their `https` addresses.
+its CID, an address on 6529's IPFS gateway. The payloads name no GitHub address: no payload, and
+neither the manifest nor the file index, contains `github.com` or `githubusercontent.com`.
+
+3,356 of the 3,467 payloads name at least one file of the release's file index. The other 111 name
+no file: 90 events (58 transfers, 23 sales and 9 mints), 12 relations, 4 agents, 3 observations, 1
+rights statement and the registry declaration. Together the payloads name 3,371 of the index's
+6,124 distinct CIDs. The index alone names the other 2,753, files no payload cites, most of them
+evidence files, record files and media.
+
+The payloads also name 118 CIDs outside the index. 6 are folders of Museum files on 6529's IPFS
+node. The other 112 are the metadata, media and licence files of the works' tokens, at the
+addresses the token contracts and their metadata give. Sources outside IPFS, such as Getty
+vocabulary terms, Wikidata items and token pages, are named by their `https` addresses.
 
 By the operator's record, 6529's IPFS service pins the 3,467 payloads, the manifest, the file
 index and its 6,372 files, and each was read back and matched its CID. The 9 schema documents and

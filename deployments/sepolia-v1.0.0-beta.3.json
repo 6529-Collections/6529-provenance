@@ -113,7 +113,7 @@
     "manifestKeccak256": "0xf458a5d2bf2cf8a76702b5777ec99225494d823c2efe7928cbc4ab49e8f2fb3e",
     "manifestBytes": 1046213,
     "rootCid": "bafybeicob66bgwvu4hnaked6mr7qik267egvmpnkolpqbxgv74yypu4feq",
-    "rootCidIs": "the file index of the catalog's 6,372 files, 403,328,091 bytes; the index is a 1,541,483-byte UnixFS file under a dag-pb root, with raw leaves and 1 MiB chunks",
+    "rootCidIs": "the file index of the catalog's files: 6,372 paths, 403,328,091 bytes counted path by path, and 6,124 distinct CIDs, since 248 paths hold the same bytes as another path; the index is a 1,541,483-byte UnixFS file under a dag-pb root, with raw leaves and 1 MiB chunks",
     "sourceCommit": "6529-Collections/6529networkmuseum fd33769fcba051c42bc8bbd54112de08b257f08b (catalog 6529NM-PUBCAT-fd33769fcba051c42bc8bbd54112de08b257f08b)",
     "label": "6529 Network Museum catalog 6529NM-PUBCAT-fd33769, profile V1.2, release 1",
     "declarationCid": "bafkreigbekyf6igffyhmfrg46zvu7fa3zzacm3dmpzlm3buh2xroxbjctu",

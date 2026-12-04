@@ -45,7 +45,7 @@ The 6529 Network Museum's catalog is the first record: 3,467 records, all in rel
 registry on the Sepolia test network.
 [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) shows the catalog with a
 reader of its own, and your browser checks each record against the chain, and each image against
-its hash, before showing it. On 4 December 2026 the page still read the catalog's earlier registry.
+its hash, before showing it. On 4 December 2026 the page still read the earlier beta.1 registry.
 The verify script in
 [6529-provenance-app](https://github.com/6529-Collections/6529-provenance-app#check-the-live-release-yourself)
 checks a whole release from the chain and IPFS: for the current release 1, all 3,467 records and

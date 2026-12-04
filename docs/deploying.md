@@ -14,7 +14,7 @@ that chain ([integrators.md](integrators.md#check-an-address)).
 The steps below were run against a local Anvil node with the Osaka hardfork, and on Sepolia for
 the test registries in [deployments.md](deployments.md). For the current Sepolia registry, step 3
 ran in two clones on one machine, with no second person
-([deployments.md](deployments.md#sepolia-museum-registry)).
+([deployments.md](deployments.md#how-it-was-deployed)).
 
 ## Before you start
 
