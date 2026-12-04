@@ -7,22 +7,21 @@ it stays and who can change it.
 
 HugoFaz, who runs a second reader, sent four points to settle before mainnet, since a registry
 cannot be upgraded. They were read against contract commit `a1b4e6f`. Three are contract changes,
-which wait for a new release candidate because they change behavior; the fourth is a fix to
-`publishing.md`. The Sepolia registry stays on
-`v1.0.0-beta.1` with its records.
+made in the build for the next release candidate; the fourth is a fix to `publishing.md`. The
+Sepolia registry stays on `v1.0.0-beta.1` with its records, and keeps that build's rules.
 
 | Finding | Disposition |
 | --- | --- |
-| A subject's first publish fixes its record type for ever, and deleting the subject does not release it, so a faulty key or a mistake can burn the next accession numbers | Planned for the next release candidate: when the owner publishes to a subject with no live version, that publish may set the record type. A publisher key still cannot. PUB-6 and INV-5 change with it. |
-| `effectiveAt` takes any non-zero `uint64` and cannot be corrected on its own; a time in milliseconds writes a year near 58,000 | Planned for the next release candidate: values above the `uint40` maximum revert, and a different `effectiveAt` counts as a change under PUB-7. |
-| The label is 128 bytes, about 42 characters in Chinese, Japanese, Korean or Thai, and one label over the limit reverts the whole batch | Planned for the next release candidate: 256 bytes for versions and release headers. The toolkit's planner refuses an over-long label before it is sent. |
+| A subject's first publish fixes its record type for ever, and deleting the subject does not release it, so a faulty key or a mistake can burn the next accession numbers | Fixed in the contract. A version the owner publishes while the subject has no live version can set another record type; a publisher key cannot (PUB-6, INV-5). [publishing.md](../publishing.md#correct-a-subjects-record-type) gives the steps. |
+| `effectiveAt` takes any non-zero `uint64` and cannot be corrected on its own; a time in milliseconds writes a year near 58,000 | Fixed in the contract. A value above 2^40 - 1 reverts with `InvalidEffectiveAt(effectiveAt)` (PUB-2), and a different `effectiveAt` alone makes a new version (PUB-7). |
+| The label is 128 bytes, about 42 characters in Chinese, Japanese, Korean or Thai, and one label over the limit reverts the whole batch | Fixed in the contract. Versions and release headers take labels of up to 256 bytes (PUB-4, REL-3). Registries of `v1.0.0-beta.1` keep 128, so a planner checks the limit of the build it publishes to. |
 | `publishing.md` gives a call order that reverts on a first release | Fixed. The registrations come before `openRelease`, which needs the manifest hash's canonicalization registered. |
 
 ## Follow-up review of 29 November 2026
 
 The review read contract commit `17c9649`, toolkit commit `c5bddff` (package 0.4.1) and the
 Sepolia Museum registry at block 12,236,845. Its findings about this repository needed no change
-to the contract's behavior, storage, events or errors, and the runtime code hash stays
+to the contract's behavior, storage, events or errors, and the runtime code hash stayed
 `0xcb3d55665a7e9385d97c0bcbf69f0b0b8f8aaa0285aeadb19dfaa5f2705a1bd5`.
 
 | Finding | Disposition |
@@ -38,11 +37,11 @@ to the contract's behavior, storage, events or errors, and the runtime code hash
 | deployments.md lists release 2's changes in part | Fixed. Release 2's entry adds the revision and `effective_at` changes, the term counts and the file index both releases share. |
 | REVIEWING.md implied the 6529.io page runs the toolkit | Fixed. deployments.md, README and REVIEWING call the page an independent reader of the same registry. |
 
-The NatSpec at the head of `ProvenanceRegistry.sol` still says the contract calls no other
-contract. It stays as it is, because a change to a comment in `src/` changes the metadata hash
-in the runtime code, and with it the code hash the Sepolia registry runs.
-[SECURITY.md](../../SECURITY.md) and [specification.md](../specification.md) carry the exact
-statement.
+The NatSpec at the head of `ProvenanceRegistry.sol` said the contract calls no other contract.
+A comment in `src/` is part of the runtime code's metadata hash, so it waited for a change to the
+contract. The build for the next release candidate names the SHA-256 precompile there. The
+Sepolia registry's build keeps the earlier comment. [SECURITY.md](../../SECURITY.md) and
+[specification.md](../specification.md) carry the exact statement.
 
 The writing check now counts `lacks`, `lacking`, `unable to` and `no way to` as negations and as
 limits. It knows more phrasings of an audit or deployment disclaimer, and counts "do not use it in

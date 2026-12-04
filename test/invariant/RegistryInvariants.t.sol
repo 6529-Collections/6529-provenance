@@ -8,7 +8,8 @@ import {RegistryHandler} from "./RegistryHandler.sol";
 import {RegistryOracles} from "../utils/RegistryOracles.sol";
 
 /// @dev Stateful invariants INV-1 to INV-9 in docs/specification.md, over random histories of
-/// releases, batches, deletions, key changes, owner rotations, schema registrations and freezes.
+/// releases, batches, deletions, record type changes, key changes, owner rotations, schema
+/// registrations and freezes.
 contract RegistryInvariantsTest is RegistryOracles {
     ProvenanceRegistry internal registry;
     RegistryIndexer internal indexer;
@@ -98,7 +99,8 @@ contract RegistryInvariantsTest is RegistryOracles {
         assertEq(sum, total, "version counts");
     }
 
-    /// INV-5: a subject keeps the record type of its first version, and appears once in the list.
+    /// INV-5: a subject's record type is its first version's until the owner sets another while
+    /// no version is live, and a subject appears once in the list.
     function invariant_SubjectsAreStable() public view {
         bytes32[] memory ids = registry.subjects(0, type(uint256).max);
         for (uint256 i; i < ids.length; ++i) {
@@ -157,6 +159,12 @@ contract RegistryInvariantsTest is RegistryOracles {
             handler.deleteSubject(seed);
             handler.publishBatch(seed * 2, 5);
         }
+        // A publisher key's attempt to set a record type is refused; the owner sets it (PUB-6).
+        if (!registry.isPublisher(handler.publisher())) handler.togglePublisher();
+        for (uint256 seed; handler.recordTypeChanges() == 0 && seed < 64; ++seed) {
+            handler.deleteSubject(seed);
+            handler.setRecordType(seed);
+        }
         handler.sealRelease(1);
         handler.strangerWrites(7);
         for (uint256 i; handler.calls() <= 96; ++i) {
@@ -172,6 +180,8 @@ contract RegistryInvariantsTest is RegistryOracles {
         assertGt(handler.deletions(), 0);
         assertTrue(handler.ghostFrozen());
         assertGt(handler.refusedRestores(), 0);
+        assertGt(handler.recordTypeChanges(), 0);
+        assertGt(handler.refusedRecordTypeChanges(), 0);
         assertTrue(handler.ghostSuccessor() != address(0));
         assertFalse(handler.ghostUnauthorizedWrite());
         indexer.assertMatchesRegistry();

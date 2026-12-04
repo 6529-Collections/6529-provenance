@@ -74,7 +74,10 @@ contract LogReplayTest is RegistryFixture {
         vm.stopPrank();
         sync();
 
-        publishInRelease(record(SUBJECT_B, "b3", 2));
+        // The owner restores the deleted subject under another record type (PUB-6).
+        IProvenanceRegistry.RecordInput memory b3 = record(SUBJECT_B, "b3", 2);
+        b3.recordType = publicRelation;
+        publishInRelease(b3);
         sync();
 
         address next = makeAddr("next owner");

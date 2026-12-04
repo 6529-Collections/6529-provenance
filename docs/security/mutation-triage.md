@@ -91,7 +91,7 @@ operator, SBR Solidity-specific replacement, UOR unary operator.
 | ROR | `input.subjectId == bytes32(0)` | `input.subjectId <= bytes32(0)` | 1 | Equivalent. The operands are unsigned, so the two comparisons agree on every value. |
 | ROR | `typePosition == 0` | `typePosition <= 0` | 1 | Equivalent. The operands are unsigned, so the two comparisons agree on every value. |
 | ROR | `schemaPosition == 0` | `schemaPosition <= 0` | 1 | Equivalent. The operands are unsigned, so the two comparisons agree on every value. |
-| ROR | `input.effectiveAt == 0` | `input.effectiveAt <= 0` | 1 | Equivalent. The operands are unsigned, so the two comparisons agree on every value. |
+| ROR | `effectiveAt == 0 \|\| effectiveAt > type(uint40).max` | `effectiveAt <= 0 \|\| effectiveAt > type(uint40).max` | 1 | Equivalent. The operands are unsigned, so the two comparisons agree on every value. |
 | ROR | `input.cid.length != 0` | `input.cid.length >= 0` | 1 | Equivalent. When the original condition is false the value is empty or zero, and writing it to its slot, which is empty, leaves state unchanged. |
 | ROR | `input.cid.length != 0` | `input.cid.length > 0` | 1 | Equivalent. The operands are unsigned, so the two comparisons agree on every value. |
 | ROR | `input.arweaveId != bytes32(0)` | `input.arweaveId >= bytes32(0)` | 1 | Equivalent. When the original condition is false the value is empty or zero, and writing it to its slot, which is empty, leaves state unchanged. |
@@ -115,7 +115,7 @@ operator, SBR Solidity-specific replacement, UOR unary operator.
 | SBR | `uint256 internal constant MAX_CHUNK_BYTES = 24_575` | `uint128 internal constant MAX_CHUNK_BYTES = 24_575` | 1 | Equivalent. The constant fits the narrower type, and each use converts it back. |
 | SBR | `uint16 internal constant HASH_KECCAK256 = 1` | `uint8 internal constant HASH_KECCAK256 = 1` | 1 | Equivalent. The constant fits the narrower type, and each use converts it back. |
 | SBR | `uint16 internal constant HASH_SHA256 = 2` | `uint8 internal constant HASH_SHA256 = 2` | 1 | Equivalent. The constant fits the narrower type, and each use converts it back. |
-| SBR | `uint256 internal constant MAX_LABEL_BYTES = 128` | `uint128 internal constant MAX_LABEL_BYTES = 128` | 1 | Equivalent. The constant fits the narrower type, and each use converts it back. |
+| SBR | `uint256 internal constant MAX_LABEL_BYTES = 256` | `uint128 internal constant MAX_LABEL_BYTES = 256` | 1 | Equivalent. The constant fits the narrower type, and each use converts it back. |
 | SBR | `uint256 internal constant MAX_LITERAL_BYTES = 128` | `uint128 internal constant MAX_LITERAL_BYTES = 128` | 1 | Equivalent. The constant fits the narrower type, and each use converts it back. |
 | SBR | `uint256 internal constant MIN_CID_BYTES = 34` | `uint128 internal constant MIN_CID_BYTES = 34` | 1 | Equivalent. The constant fits the narrower type, and each use converts it back. |
 | SBR | `uint256 internal constant MAX_CID_BYTES = 64` | `uint128 internal constant MAX_CID_BYTES = 64` | 1 | Equivalent. The constant fits the narrower type, and each use converts it back. |

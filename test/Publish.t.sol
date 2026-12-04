@@ -148,7 +148,24 @@ contract PublishTest is RegistryFixture {
     function test_Publish_RevertsOnZeroEffectiveAt() public {
         IProvenanceRegistry.RecordInput memory r = record(SUBJECT_A, "a1", 0);
         r.effectiveAt = 0;
-        expectPublishRevert(r, abi.encodeWithSelector(IProvenanceRegistry.InvalidEffectiveAt.selector));
+        expectPublishRevert(r, abi.encodeWithSelector(IProvenanceRegistry.InvalidEffectiveAt.selector, uint64(0)));
+    }
+
+    // PUB-2: `effectiveAt` is at most 2^40 - 1 seconds, so a time in milliseconds reverts.
+    function test_Publish_EffectiveAtUpToUint40Max() public {
+        IProvenanceRegistry.RecordInput memory r = record(SUBJECT_A, "a1", 0);
+        r.effectiveAt = type(uint40).max;
+        publishOne(releaseId, r);
+        assertEq(registry.latest(SUBJECT_A).effectiveAt, type(uint40).max);
+
+        r = record(SUBJECT_B, "b1", 0);
+        r.effectiveAt = uint64(type(uint40).max) + 1;
+        expectPublishRevert(r, abi.encodeWithSelector(IProvenanceRegistry.InvalidEffectiveAt.selector, r.effectiveAt));
+        // EFFECTIVE_AT in milliseconds.
+        r.effectiveAt = EFFECTIVE_AT * 1000;
+        expectPublishRevert(r, abi.encodeWithSelector(IProvenanceRegistry.InvalidEffectiveAt.selector, r.effectiveAt));
+        r.effectiveAt = type(uint64).max;
+        expectPublishRevert(r, abi.encodeWithSelector(IProvenanceRegistry.InvalidEffectiveAt.selector, r.effectiveAt));
     }
 
     // PUB-2: effectiveAt is asserted, not ordered.
@@ -256,13 +273,28 @@ contract PublishTest is RegistryFixture {
     }
 
     // PUB-4
-    function test_Publish_LabelUpTo128Bytes() public {
+    function test_Publish_LabelUpTo256Bytes() public {
         IProvenanceRegistry.RecordInput memory r = record(SUBJECT_A, "a1", 0);
-        r.label = string(new bytes(128));
+        r.label = string(new bytes(256));
         publishOne(releaseId, r);
+        assertEq(bytes(registry.latest(SUBJECT_A).label).length, 256);
         r = record(SUBJECT_B, "b1", 0);
-        r.label = string(new bytes(129));
-        expectPublishRevert(r, abi.encodeWithSelector(IProvenanceRegistry.LabelTooLong.selector, uint256(129)));
+        r.label = string(new bytes(257));
+        expectPublishRevert(r, abi.encodeWithSelector(IProvenanceRegistry.LabelTooLong.selector, uint256(257)));
+    }
+
+    // PUB-4: 256 bytes hold 85 characters of three bytes each in UTF-8, such as Chinese,
+    // Japanese, Korean or Thai.
+    function test_Publish_LabelOf85ThreeByteCharacters() public {
+        bytes memory label;
+        for (uint256 i; i < 85; ++i) {
+            label = abi.encodePacked(label, unicode"字");
+        }
+        assertEq(label.length, 255);
+        IProvenanceRegistry.RecordInput memory r = record(SUBJECT_A, "a1", 0);
+        r.label = string(label);
+        publishOne(releaseId, r);
+        assertEq(registry.latest(SUBJECT_A).label, string(label));
     }
 
     // PUB-5
@@ -303,6 +335,142 @@ contract PublishTest is RegistryFixture {
         );
     }
 
+    // PUB-6: the owner sets a new record type with a version it publishes while the subject has
+    // no live version, whether the subject is deleted or only each of its versions is.
+    function test_OwnerSetsRecordTypeWhenNoVersionIsLive() public {
+        IProvenanceRegistry.RecordInput[] memory batch = new IProvenanceRegistry.RecordInput[](2);
+        batch[0] = record(SUBJECT_A, "a1", 0);
+        batch[1] = record(SUBJECT_B, "b1", 0);
+        vm.prank(publisher);
+        registry.publish(releaseId, batch);
+        vm.startPrank(owner);
+        uint32 deletionId = registry.deleteSubject(SUBJECT_A, bytes32(0));
+        registry.deleteVersion(SUBJECT_B, 1, bytes32(0));
+        vm.stopPrank();
+
+        // The same content as the deleted version, under the new type. The event carries the new
+        // type in topic 2 and every field of version 2.
+        IProvenanceRegistry.RecordInput memory a = record(SUBJECT_A, "a1", 1);
+        a.recordType = publicRelation;
+        IProvenanceRegistry.Version memory expected = IProvenanceRegistry.Version({
+            version: 2,
+            sequence: 3,
+            releaseId: releaseId,
+            schemaId: a.schemaId,
+            contentHash: a.contentHash,
+            effectiveAt: a.effectiveAt,
+            publishedAt: uint40(block.timestamp),
+            publisher: owner,
+            deleted: false,
+            deletionId: 0,
+            cid: a.cid,
+            arweaveId: bytes32(0),
+            label: ""
+        });
+        vm.expectEmit(address(registry));
+        emit IProvenanceRegistry.RecordPublished(SUBJECT_A, publicRelation, releaseId, expected);
+        publishOne(releaseId, a);
+        assertEq(keccak256(abi.encode(registry.latest(SUBJECT_A))), keccak256(abi.encode(expected)));
+        IProvenanceRegistry.Subject memory s = registry.subject(SUBJECT_A);
+        assertEq(s.recordType, publicRelation);
+        assertFalse(s.deleted);
+        assertEq(s.deletionId, deletionId);
+        assertEq(s.versionCount, 2);
+        assertEq(s.liveVersionCount, 1);
+        assertEq(s.firstSequence, 1);
+        assertTrue(registry.getVersion(SUBJECT_A, 1).deleted);
+        assertEq(registry.current(SUBJECT_A).version, 2);
+        assertEq(registry.subjectCount(), 2);
+
+        IProvenanceRegistry.RecordInput memory b = record(SUBJECT_B, "b2", 1);
+        b.recordType = publicRelation;
+        publishOne(releaseId, b);
+        assertEq(registry.subject(SUBJECT_B).recordType, publicRelation);
+
+        // The new type holds while a version is live.
+        expectPublishRevert(
+            record(SUBJECT_A, "a3", 2),
+            abi.encodeWithSelector(
+                IProvenanceRegistry.RecordTypeMismatch.selector, SUBJECT_A, publicRelation, publicEntity
+            )
+        );
+    }
+
+    // PUB-6: a publisher key cannot set a new record type, even when no version is live. It can
+    // still publish under the subject's own type (DEL-6).
+    function test_PublisherCannotSetRecordType() public {
+        publishOne(releaseId, record(SUBJECT_A, "a1", 0));
+        vm.prank(owner);
+        registry.deleteVersion(SUBJECT_A, 1, bytes32(0));
+
+        IProvenanceRegistry.RecordInput memory r = record(SUBJECT_A, "a2", 1);
+        r.recordType = publicRelation;
+        vm.prank(publisher);
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                IProvenanceRegistry.RecordTypeMismatch.selector, SUBJECT_A, publicEntity, publicRelation
+            )
+        );
+        registry.publish(releaseId, one(r));
+
+        // Over a deleted subject too, where the key cannot restore either.
+        vm.prank(owner);
+        registry.deleteSubject(SUBJECT_A, bytes32(0));
+        vm.prank(publisher);
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                IProvenanceRegistry.RecordTypeMismatch.selector, SUBJECT_A, publicEntity, publicRelation
+            )
+        );
+        registry.publish(releaseId, one(r));
+        assertEq(registry.subject(SUBJECT_A).recordType, publicEntity);
+        assertEq(registry.subject(SUBJECT_A).versionCount, 1);
+    }
+
+    // PUB-6: while any version is live, the owner cannot change the record type either, even
+    // when the latest version is deleted.
+    function test_OwnerCannotSetRecordTypeWhileAVersionIsLive() public {
+        publishOne(releaseId, record(SUBJECT_A, "a1", 0));
+        publishOne(releaseId, record(SUBJECT_A, "a2", 1));
+        IProvenanceRegistry.RecordInput memory r = record(SUBJECT_A, "a3", 2);
+        r.recordType = publicRelation;
+        bytes memory mismatch = abi.encodeWithSelector(
+            IProvenanceRegistry.RecordTypeMismatch.selector, SUBJECT_A, publicEntity, publicRelation
+        );
+        expectPublishRevert(r, mismatch);
+
+        vm.prank(owner);
+        registry.deleteVersion(SUBJECT_A, 2, bytes32(0));
+        expectPublishRevert(r, mismatch);
+        assertEq(registry.subject(SUBJECT_A).recordType, publicEntity);
+    }
+
+    // PUB-6: in one batch, the owner's version that sets the type makes a version live, so the
+    // next input for that subject needs the new type.
+    function test_RecordTypeSetEarlierInTheBatchHolds() public {
+        publishOne(releaseId, record(SUBJECT_A, "a1", 0));
+        vm.prank(owner);
+        registry.deleteSubject(SUBJECT_A, bytes32(0));
+
+        IProvenanceRegistry.RecordInput[] memory batch = new IProvenanceRegistry.RecordInput[](2);
+        batch[0] = record(SUBJECT_A, "a2", 1);
+        batch[0].recordType = publicRelation;
+        batch[1] = record(SUBJECT_A, "a3", 2);
+        vm.prank(owner);
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                IProvenanceRegistry.RecordTypeMismatch.selector, SUBJECT_A, publicRelation, publicEntity
+            )
+        );
+        registry.publish(releaseId, batch);
+
+        batch[1].recordType = publicRelation;
+        vm.prank(owner);
+        registry.publish(releaseId, batch);
+        assertEq(registry.subject(SUBJECT_A).recordType, publicRelation);
+        assertEq(registry.subject(SUBJECT_A).liveVersionCount, 2);
+    }
+
     // PUB-7
     function test_Publish_RevertsOnUnchangedRecord() public {
         IProvenanceRegistry.RecordInput memory r = record(SUBJECT_A, "a1", 0);
@@ -310,9 +478,28 @@ contract PublishTest is RegistryFixture {
         publishOne(releaseId, r);
         r.expectedVersion = 1;
         expectPublishRevert(r, abi.encodeWithSelector(IProvenanceRegistry.UnchangedRecord.selector, SUBJECT_A));
-        // A different effectiveAt alone does not make a new version.
+    }
+
+    // PUB-7: a new `effectiveAt` with every other field unchanged is a new version, so a wrong
+    // time can be corrected on its own, earlier or later.
+    function test_Publish_NewEffectiveAtAloneIsAccepted() public {
+        IProvenanceRegistry.RecordInput memory r = record(SUBJECT_A, "a1", 0);
+        r.label = "Label";
+        publishOne(releaseId, r);
+
+        r.expectedVersion = 1;
         r.effectiveAt = EFFECTIVE_AT + 1;
+        publishOne(releaseId, r);
+
+        r.expectedVersion = 2;
+        r.effectiveAt = EFFECTIVE_AT - 1;
+        publishOne(releaseId, r);
+        assertEq(registry.latest(SUBJECT_A).effectiveAt, EFFECTIVE_AT - 1);
+
+        // The corrected version is now the one an identical input repeats.
+        r.expectedVersion = 3;
         expectPublishRevert(r, abi.encodeWithSelector(IProvenanceRegistry.UnchangedRecord.selector, SUBJECT_A));
+        assertEq(registry.subject(SUBJECT_A).versionCount, 3);
     }
 
     // PUB-7: the same content with a new location, label or schema is a new version.

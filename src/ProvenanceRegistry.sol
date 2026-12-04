@@ -10,15 +10,16 @@ import {SSTORE2} from "./SSTORE2.sol";
 /// normally a Safe, and the publisher keys it authorizes publish versioned records in releases.
 /// Each version commits to the record's content hash and names where the content is stored: an
 /// IPFS CID, an Arweave transaction, or both.
-/// @dev The rules, with their IDs, are in docs/specification.md. The contract holds no funds,
-/// calls no other contract and has no upgrade path; the only other accounts it touches are the
-/// data contracts it creates and reads for schema documents. Every fact a reader needs is in
-/// state with a read function, because ordinary nodes stop serving old logs (EIP-4444). Every
-/// write also emits an event carrying every stored field, for indexers.
+/// @dev The rules, with their IDs, are in docs/specification.md. The contract holds no funds and
+/// has no upgrade path. The only other accounts it touches are the data contracts it creates and
+/// reads for schema documents, and the SHA-256 precompile, which checks a schema document hashed
+/// with SHA-256. Every fact a reader needs is in state with a read function, because ordinary
+/// nodes stop serving old logs (EIP-4444). Every write also emits an event carrying every stored
+/// field, for indexers.
 contract ProvenanceRegistry is IProvenanceRegistry {
     uint16 internal constant HASH_KECCAK256 = 1;
     uint16 internal constant HASH_SHA256 = 2;
-    uint256 internal constant MAX_LABEL_BYTES = 128;
+    uint256 internal constant MAX_LABEL_BYTES = 256;
     uint256 internal constant MAX_LITERAL_BYTES = 128;
     uint256 internal constant MIN_CID_BYTES = 34;
     uint256 internal constant MAX_CID_BYTES = 64;
@@ -750,12 +751,15 @@ contract ProvenanceRegistry is IProvenanceRegistry {
         schemaPosition = _schemas[input.schemaId].position;
         if (schemaPosition == 0) revert UnknownSchema(input.schemaId);
         canonicalizationPosition = _checkHash(input.contentHash);
-        if (input.effectiveAt == 0) revert InvalidEffectiveAt();
+        // Seconds up to the year 36812 (rule PUB-2). Every time in milliseconds after 3 November
+        // 2004 is above the bound, so a tool that sends milliseconds is refused.
+        uint64 effectiveAt = input.effectiveAt;
+        if (effectiveAt == 0 || effectiveAt > type(uint40).max) revert InvalidEffectiveAt(effectiveAt);
         _checkLocation(input.cid, input.arweaveId);
         _checkLabel(input.label);
     }
 
-    /// @dev Rules PUB-5 to PUB-7 and DEL-5. Returns the new version number.
+    /// @dev Rules PUB-5 to PUB-7 and DEL-6. Returns the new version number.
     function _advanceSubject(
         RecordInput calldata input,
         uint32 typePosition,
@@ -773,7 +777,12 @@ contract ProvenanceRegistry is IProvenanceRegistry {
             _subjectList.push(subjectId);
         } else {
             if (s.recordTypePosition != typePosition) {
-                revert RecordTypeMismatch(subjectId, _recordTypeIds[s.recordTypePosition - 1], input.recordType);
+                // Only the owner sets a new record type, and only while no version is live, so a
+                // subject published under the wrong type can be corrected (rule PUB-6).
+                if (msg.sender != _owner || s.liveVersionCount != 0) {
+                    revert RecordTypeMismatch(subjectId, _recordTypeIds[s.recordTypePosition - 1], input.recordType);
+                }
+                s.recordTypePosition = typePosition;
             }
             _checkChanged(_versions[subjectId][count], input, schemaPosition, canonicalizationPosition);
         }
@@ -832,8 +841,8 @@ contract ProvenanceRegistry is IProvenanceRegistry {
         if (
             previous.schemaPosition == schemaPosition && previous.algorithm == input.contentHash.algorithm
                 && previous.canonicalizationPosition == canonicalizationPosition
-                && previous.arweaveId == input.arweaveId && _sameCid(previous, input.cid)
-                && keccak256(bytes(previous.label)) == keccak256(bytes(input.label))
+                && previous.effectiveAt == input.effectiveAt && previous.arweaveId == input.arweaveId
+                && _sameCid(previous, input.cid) && keccak256(bytes(previous.label)) == keccak256(bytes(input.label))
         ) revert UnchangedRecord(input.subjectId);
     }
 

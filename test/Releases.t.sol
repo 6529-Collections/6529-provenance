@@ -91,10 +91,19 @@ contract ReleasesTest is RegistryFixture {
         registry.openRelease(h);
 
         h = header();
-        h.label = string(new bytes(129));
+        h.label = string(new bytes(257));
         vm.prank(owner);
-        vm.expectRevert(abi.encodeWithSelector(IProvenanceRegistry.LabelTooLong.selector, uint256(129)));
+        vm.expectRevert(abi.encodeWithSelector(IProvenanceRegistry.LabelTooLong.selector, uint256(257)));
         registry.openRelease(h);
+    }
+
+    // REL-3: a release label of 256 bytes, the limit versions have (PUB-4), is accepted.
+    function test_OpenRelease_AcceptsLabelOf256Bytes() public {
+        IProvenanceRegistry.ReleaseInput memory h = header();
+        h.label = string(new bytes(256));
+        vm.prank(owner);
+        uint32 releaseId = registry.openRelease(h);
+        assertEq(bytes(registry.getRelease(releaseId).label).length, 256);
     }
 
     // REL-4

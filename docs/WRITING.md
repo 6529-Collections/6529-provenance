@@ -209,7 +209,7 @@ otherwise lacks.
 
 ### 15. Numbers over adjectives
 
-Give the number, the size or the limit: "labels of up to 128 bytes", not "short labels".
+Give the number, the size or the limit: "labels of up to 256 bytes", not "short labels".
 
 ## Structure
 

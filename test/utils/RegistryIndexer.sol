@@ -59,9 +59,14 @@ contract RegistryIndexer is Test {
             IProvenanceRegistry.Subject storage s = _subjects[subjectId];
             if (s.versionCount == 0) {
                 _subjectList.push(subjectId);
-                s.recordType = log.topics[2];
                 s.firstSequence = v.sequence;
+            } else if (s.recordType != log.topics[2]) {
+                // A new record type comes only from the owner, while no version is live (PUB-6).
+                assertEq(v.publisher, _owner, "indexer: record type set by a key");
+                assertEq(s.liveVersionCount, 0, "indexer: record type set over a live version");
             }
+            // Topic 2 is the subject's record type from this version on.
+            s.recordType = log.topics[2];
             assertEq(v.version, s.versionCount + 1, "indexer: version gap");
             assertEq(v.sequence, _sequenceCount + 1, "indexer: sequence gap");
             assertEq(uint256(log.topics[3]), v.releaseId, "indexer: release topic");
