@@ -274,8 +274,11 @@ and `test_FindCurrentReadsPast16Bits` now catch them. Nightly run
 28 November 2026 compiled 1,741 mutants and caught 1,571. Its 170 survivors are equivalent or
 unreachable, in 132 triage rows. A run of `check_mutants.py --run` on a 48-thread Windows machine,
 on the code of `v1.0.0-beta.2`, ended on 4 December 2026: 1,755 mutants compiled, 1,585 caught, and
-the 170 survivors match the same 132 rows. The freeze time check in `v1.0.0-beta.3` adds a row for
-one equivalent mutant, `time == 0` to `time <= 0`. No campaign has run on that code yet.
+the 170 survivors match the same 132 rows. The freeze time check in `v1.0.0-beta.3` adds one
+equivalent mutant, `time == 0` to `time <= 0`, and its row. Nightly run
+[47367224576](https://github.com/6529-Collections/6529-provenance/actions/runs/47367224576) of
+4 December 2026, on the `v1.0.0-beta.3` code, compiled 1,765 mutants and caught 1,594. Its 171
+survivors match the 133 rows.
 
 On 16 November 2026, 1,551 mutants compiled and the suite caught 1,369. The 182 survivors were
 read one by one. 24 changed a result a caller can see, and each got a test. Re-run against the
