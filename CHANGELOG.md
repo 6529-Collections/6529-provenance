@@ -4,9 +4,9 @@
 as test registries ([deployments.md](docs/deployments.md)); no release is deployed on Ethereum
 mainnet.
 
-## Unreleased
+## 1.0.0-beta.2 (2026-12-04)
 
-The contract changes below are for the next release candidate, `1.0.0-beta.2`. Runtime code hash
+A release candidate with three contract changes before mainnet. Runtime code hash
 `0x46f68fc80d2e8bb2c7581aea3418a6e1c8d5a3f5dd0a2fc123ff16154cd429c9`, 23,553 bytes. No function
 changed, so the interface ID of `IProvenanceRegistry` stays `0xbaf53c64`; compare code hashes to
 tell the builds apart. The Sepolia Museum registry stays on `v1.0.0-beta.1` and keeps its rules.

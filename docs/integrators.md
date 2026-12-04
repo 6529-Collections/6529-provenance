@@ -35,7 +35,8 @@ ID, and a registry answers false for the IDs of every other ABI:
 
 | Build (runtime code hash) | Interface ID | ABI |
 | --- | --- | --- |
-| `v1.0.0-beta.1` (`0xcb3d55665a7e9385d97c0bcbf69f0b0b8f8aaa0285aeadb19dfaa5f2705a1bd5`) | `0xbaf53c64` | This release |
+| `v1.0.0-beta.2` (`0x46f68fc80d2e8bb2c7581aea3418a6e1c8d5a3f5dd0a2fc123ff16154cd429c9`) | `0xbaf53c64` | This release |
+| `v1.0.0-beta.1` (`0xcb3d55665a7e9385d97c0bcbf69f0b0b8f8aaa0285aeadb19dfaa5f2705a1bd5`) | `0xbaf53c64` | The same functions and events; its `InvalidEffectiveAt()` error carries no value |
 | Earlier test build (`0x289d0f912d04c9f31bc285e1a8683dd03a4de46e4ab649d906309722aa78e957`) | `0x6b8147c2` | Without `findCurrent` |
 | Earlier test builds (`0x82c7eb55636df0586e996047eb6d92cb49de2181258b49eddad199d261af4842`, `0xcda6420e706dcdcea09342b20168921b35f50ca3d87413665b700370f9fc50a9`) | `0x5d79f565` | Without `findCurrent` and `successorDeclaredAt` |
 
