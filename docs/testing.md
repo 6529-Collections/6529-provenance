@@ -40,15 +40,16 @@ FOUNDRY_PROFILE=deep forge test
 | Real data | `MuseumVectors.t.sol`, `fixtures/museum-vectors.json` | Three 6529 Network Museum records and the real `PUBLIC_ENTITY_V1` schema: their IDs, Keccak-256 digests and raw-block CIDs, published and read back. |
 | Gas | `Gas.t.sol` | Execution gas per operation from cold storage, under ceilings about 2% above the measured figures. |
 | Deployment | `Deploy.t.sol` | The CREATE2 prediction, each approval `script/Deploy.s.sol` requires, test-network mode refused on mainnet and every unlisted chain, and re-runs. |
-| Interface | `snapshots/`, `tools/check_snapshots.py` | The ABI, with every selector and topic hash, the storage layout of every state variable and stored struct, and the runtime code hash and ERC-165 interface IDs, against committed snapshots, and the [code size](development.md#code-size). |
+| Interface | `snapshots/`, `tools/check_snapshots.py` | The ABI, with every selector and topic hash, the storage layout of every state variable and stored struct, and the runtime and creation code hashes and ERC-165 interface IDs, against committed snapshots, and the [code size](development.md#code-size). |
 | Integrator example | `Examples.t.sol`, `examples/ProvenanceCheck.sol` | The [integrators.md](integrators.md#use-from-solidity) example against a real registry: acceptance by code hash or by a list of interface IDs, a contract that answers true for every ID, and `isCurrent` across versions and deletion. |
 | Traceability | `tools/check_rules.py` | Every rule in the specification names at least one test, and every test it names exists. |
 | Tools | `tools/test_tools.py` | The NatSpec, Slither, link, rule, snapshot, mutation and writing checkers, including that each one reports the faults it exists to find. |
 
 The handler's histories cover releases, batches, single and range deletions, subject deletions,
 record type changes, key changes, owner transfers left pending, accepted or cancelled, all three
-registrations, freezes and successors. Labels run from 0 to 256 bytes and `effectiveAt` from 1 to
-2^40 - 1. It also makes these calls, each of which must revert:
+registrations, freezes and successors. About half of the freezes, by `freeze` or by a successor,
+fall in a block whose time cuts to 0 as a `uint40`. Labels run from 0 to 256 bytes and
+`effectiveAt` from 1 to 2^40 - 1. It also makes these calls, each of which must revert:
 
 - every write, as a stranger;
 - every owner-only write, as a publisher key and as a pending owner;
@@ -80,6 +81,8 @@ the loop bound to 140, so the 129-byte literal case is unrolled in full. Each pr
 bounds:
 
 - The authority and freeze proofs take any caller and any pending owner.
+  `check_FreezeStopsEveryOtherWrite` also takes any block time, so it covers a freeze in a block
+  whose time cuts to 0 as a `uint40`.
 - `check_UnchangedRuleIsExact` takes any two inputs. Each has any digest, algorithm, schema,
   canonicalization, `effectiveAt`, Arweave ID and CID content, a 36-byte or 34-byte CID or none,
   and one of three labels.
@@ -120,7 +123,9 @@ medusa fuzz --timeout 1800
 
 `medusa.json` holds the settings. The nightly job downloads Medusa 1.5.1 from the `crytic/medusa`
 releases, with the Sigstore bundle published beside it. `sigstore` 4.5.1 checks that Medusa's
-`ci.yml` workflow, at that tag, signed the binary, and the job runs no other binary.
+`ci.yml` workflow, at that tag, signed the binary, and the job runs no other binary. The job
+installs `sigstore` and the 28 packages it needs from `requirements-sigstore.txt`, each pinned with
+its hashes, in a virtual environment of its own.
 
 Forge runs the same harness on every pull request, in `RegistryMedusa.t.sol`, at 64 runs of 64
 calls. `test_HarnessActionsReachState` checks that each action changes state. Four bugs were
@@ -268,8 +273,9 @@ and `test_FindCurrentReadsPast16Bits` now catch them. Nightly run
 [46152620824](https://github.com/6529-Collections/6529-provenance/actions/runs/46152620824) of
 28 November 2026 compiled 1,741 mutants and caught 1,571. Its 170 survivors are equivalent or
 unreachable, in 132 triage rows. A run of `check_mutants.py --run` on a 48-thread Windows machine,
-on the current code, ended on 4 December 2026: 1,755 mutants compiled, 1,585 caught, and the 170
-survivors match the same 132 rows.
+on the code of `v1.0.0-beta.2`, ended on 4 December 2026: 1,755 mutants compiled, 1,585 caught, and
+the 170 survivors match the same 132 rows. The freeze time check in `v1.0.0-beta.3` adds a row for
+one equivalent mutant, `time == 0` to `time <= 0`. No campaign has run on that code yet.
 
 On 16 November 2026, 1,551 mutants compiled and the suite caught 1,369. The 182 survivors were
 read one by one. 24 changed a result a caller can see, and each got a test. Re-run against the

@@ -40,6 +40,15 @@ contract DeployTest is Test {
         });
     }
 
+    /// The init code is the creation code, whose hash the code snapshot records, followed by the
+    /// owner as one ABI word.
+    function test_InitCodeIsTheCreationCodeAndTheOwner() public view {
+        bytes memory creation = type(ProvenanceRegistry).creationCode;
+        assertEq(script.creationCodeHash(), keccak256(creation));
+        assertEq(script.initCode(owner), abi.encodePacked(creation, abi.encode(owner)));
+        assertEq(script.initCodeHash(owner), keccak256(abi.encodePacked(creation, abi.encode(owner))));
+    }
+
     function test_DeploysWithEveryApprovedValue() public {
         Deploy.Params memory p = _approved(owner, SALT);
         ProvenanceRegistry registry = script.deploy(p);

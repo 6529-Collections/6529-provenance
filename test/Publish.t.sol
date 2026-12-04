@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 pragma solidity 0.8.37;
 
+import {Vm} from "forge-std/Test.sol";
 import {RegistryFixture} from "./utils/RegistryFixture.sol";
 import {IProvenanceRegistry} from "../src/IProvenanceRegistry.sol";
 
@@ -55,6 +56,79 @@ contract PublishTest is RegistryFixture {
         assertEq(registry.sequenceCount(), 1);
         assertEq(registry.subjectCount(), 1);
         assertEq(registry.subjectAt(0), SUBJECT_A);
+    }
+
+    // PUB-9: the registry reads a calldata struct one field at a time, so it accepts layouts that
+    // a strict ABI decoder refuses. State and `RecordPublished` hold the values the registry read
+    // (docs/integrators.md#transaction-input).
+    function test_Publish_NonstandardCalldataStoresWhatTheRegistryRead() public {
+        // The label's offset word: the selector, the release ID, the array's offset and length and
+        // the record's offset come first, then the record's head, where the label is word 9.
+        uint256 labelWord = 4 + 32 * 4 + 32 * 9;
+        uint256 cidWord = 4 + 32 * 4 + 32 * 7;
+
+        // An offset of 2^255 is negative to the bounds check, which compares signed numbers. The
+        // label is then read past the end of the calldata, as empty.
+        IProvenanceRegistry.RecordInput memory r = record(SUBJECT_A, "a1", 0);
+        r.label = "a label";
+        bytes memory data = abi.encodeCall(registry.publish, (releaseId, one(r)));
+        _setWord(data, labelWord, uint256(1) << 255);
+        assertFalse(_decodesStrictly(data));
+        IProvenanceRegistry.Version memory v = _publishRaw(data, SUBJECT_A);
+        assertEq(v.label, "");
+        assertEq(v.cid, r.cid);
+
+        // An offset that points back at the CID's bytes reads them as the label.
+        r = record(SUBJECT_B, "b1", 0);
+        r.label = "a label";
+        data = abi.encodeCall(registry.publish, (releaseId, one(r)));
+        _setWord(data, labelWord, _word(data, cidWord));
+        v = _publishRaw(data, SUBJECT_B);
+        assertEq(bytes(v.label), r.cid);
+    }
+
+    /// @dev Publishes raw calldata as the owner, and checks that the version `RecordPublished`
+    /// carries is the stored one.
+    function _publishRaw(bytes memory data, bytes32 subjectId) internal returns (IProvenanceRegistry.Version memory v) {
+        vm.recordLogs();
+        vm.prank(owner);
+        (bool ok,) = address(registry).call(data);
+        assertTrue(ok, "publish reverted");
+        Vm.Log[] memory logs = vm.getRecordedLogs();
+        assertEq(logs.length, 1);
+        assertEq(logs[0].topics[0], IProvenanceRegistry.RecordPublished.selector);
+        assertEq(logs[0].topics[1], subjectId);
+        v = registry.latest(subjectId);
+        assertEq(keccak256(logs[0].data), keccak256(abi.encode(v)));
+    }
+
+    /// @dev Whether Solidity's strict `abi.decode` accepts the arguments of `publish` calldata.
+    function _decodesStrictly(bytes memory data) internal view returns (bool ok) {
+        bytes memory args = new bytes(data.length - 4);
+        for (uint256 i; i < args.length; ++i) {
+            args[i] = data[i + 4];
+        }
+        (ok,) = address(this).staticcall(abi.encodeCall(this.decodePublishArgs, (args)));
+    }
+
+    function decodePublishArgs(bytes memory args)
+        external
+        pure
+        returns (uint32, IProvenanceRegistry.RecordInput[] memory)
+    {
+        return abi.decode(args, (uint32, IProvenanceRegistry.RecordInput[]));
+    }
+
+    function _word(bytes memory data, uint256 offset) internal pure returns (uint256 value) {
+        assembly ("memory-safe") {
+            value := mload(add(add(data, 0x20), offset))
+        }
+    }
+
+    function _setWord(bytes memory data, uint256 offset, uint256 value) internal pure {
+        assembly ("memory-safe") {
+            mstore(add(add(data, 0x20), offset), value)
+        }
     }
 
     // PUB-8

@@ -35,7 +35,8 @@ ID, and a registry answers false for the IDs of every other ABI:
 
 | Build (runtime code hash) | Interface ID | ABI |
 | --- | --- | --- |
-| `v1.0.0-beta.2` (`0x46f68fc80d2e8bb2c7581aea3418a6e1c8d5a3f5dd0a2fc123ff16154cd429c9`) | `0xbaf53c64` | This release |
+| `v1.0.0-beta.3` (`0x8db79d74b0818f766048928187d7d186a7688f0e1c3494bc6db122830207b958`) | `0xbaf53c64` | This release |
+| `v1.0.0-beta.2` (`0x46f68fc80d2e8bb2c7581aea3418a6e1c8d5a3f5dd0a2fc123ff16154cd429c9`) | `0xbaf53c64` | The same functions and events |
 | `v1.0.0-beta.1` (`0xcb3d55665a7e9385d97c0bcbf69f0b0b8f8aaa0285aeadb19dfaa5f2705a1bd5`) | `0xbaf53c64` | The same functions and events; its `InvalidEffectiveAt()` error carries no value |
 | Earlier test build (`0x289d0f912d04c9f31bc285e1a8683dd03a4de46e4ab649d906309722aa78e957`) | `0x6b8147c2` | Without `findCurrent` |
 | Earlier test builds (`0x82c7eb55636df0586e996047eb6d92cb49de2181258b49eddad199d261af4842`, `0xcda6420e706dcdcea09342b20168921b35f50ca3d87413665b700370f9fc50a9`) | `0x5d79f565` | Without `findCurrent` and `successorDeclaredAt` |
@@ -189,15 +190,19 @@ this way ([deployments.md](deployments.md#sepolia-museum-registry)).
 
 ## Frozen registries and successors
 
-When `frozen()` returns true, no version, release, registration or key change can follow. The
-owner can still delete, transfer ownership and, if none is named yet, name a successor once. A
-`successor()` other than zero is the registry the owner named to continue the institution's
-record, from `successorDeclaredAt()` on; it never changes. The registry checks only that the address
-holds code, so check the successor's owner and history before you follow it, and read both
-registries. The owner can still move the record to a later registry that the old one cannot
-name. To find it, read the successor's own `successor()` and the institution's announcements.
-`isPublisher` can still return true for a key after a freeze, because `setPublisher` no longer
-works. No key can publish once the registry is frozen.
+When `frozen()` returns true, no version, release, registration or key change can follow, and
+`frozenAt()` is not 0. The owner can still delete, transfer ownership and, if none is named yet,
+name a successor once. A `successor()` other than zero is the registry the owner named to continue
+the institution's record, from `successorDeclaredAt()` on; it never changes. The registry checks
+only that the address holds code, so check the successor's owner and history before you follow
+it, and read both registries. The owner can still move the record to a later registry that the
+old one cannot name. To find it, read the successor's own `successor()` and the institution's
+announcements. `isPublisher` can still return true for a key after a freeze, because
+`setPublisher` no longer works. No key can publish once the registry is frozen.
+
+Registries of `v1.0.0-beta.2` and earlier builds record a freeze in a block whose time cuts to 0
+as a `uint40`, the first in the year 36812, as 0. `frozen()` then returns false, and the registry
+stays open ([specification](specification.md#authority)).
 
 ## Read the whole registry from state
 
@@ -213,7 +218,7 @@ state to build or check a full copy:
 | Deletions | `deletionCount`, then `deletion(deletionId)` from 1 |
 | Publisher key grants and revocations | `publisherChangeCount`, then `publisherChangeAt(index)` from 0 |
 | Owners | `ownerCount`, then `ownerAt(index)` from 0 |
-| Freeze and successor | `frozenAt`, `successor`, `successorDeclaredAt` |
+| Freeze and successor | `frozen`, `frozenAt`, `successor`, `successorDeclaredAt` |
 
 Ordinary Ethereum nodes can stop serving old block receipts, and so event logs, under history
 expiry ([EIP-4444](https://eips.ethereum.org/EIPS/eip-4444);
@@ -253,7 +258,7 @@ log order:
 | `PublisherSet` | Set the key's authorization, and append the change to the publisher log. Its `changeIndex` is the change's position in that log. |
 | `OwnershipTransferStarted` | Set the pending owner. A pending owner of zero means the owner cancelled the transfer. |
 | `OwnerChanged` | Set the owner and append it to the owner log; no transfer is pending. Its `ownerIndex` is the owner's position in that log. |
-| `Frozen` | Store the freeze time. |
+| `Frozen` | Mark the registry frozen, and store the freeze time. |
 | `SuccessorDeclared` | Store the successor and its declaration time. |
 
 An open release's record count is the sequence count plus 1, minus its `firstSequence`.
@@ -263,6 +268,20 @@ that emits every event and after random histories.
 
 Wait for finality before you treat a release as published. A reorganization can drop a
 transaction that is not final.
+
+## Transaction input
+
+State and events are the source of truth for what a registry holds. The input of the transaction
+that published a version is not, and it can say something else. The registry reads each field of a
+calldata struct at the offset the input gives, when the code uses it, and does not decode the whole
+input first. So it accepts encodings that some ABI decoders refuse or read differently: a `bytes`
+or `string` field of a struct whose offset points back at bytes another field uses, or whose
+offset is 2^255. The bounds check compares offsets as signed numbers, so 2^255 passes as a
+negative number and the field reads as empty. Solidity's own `abi.decode` refuses that input.
+What the registry stores and emits is always what it read, so state and events agree. A wallet or
+an explorer that decodes the transaction input can show an error, or other values, for a call that
+did publish. [`Publish.t.sol`](../test/Publish.t.sol) publishes both encodings in
+`test_Publish_NonstandardCalldataStoresWhatTheRegistryRead`.
 
 ## Events
 

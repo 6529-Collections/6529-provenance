@@ -48,6 +48,8 @@ contract RegistryHandler is Test {
     uint256 public refusedRestores;
     uint256 public recordTypeChanges;
     uint256 public refusedRecordTypeChanges;
+    /// Freezes, by `freeze` or `declareSuccessor`, at a block time that cuts to 0 as a `uint40`.
+    uint256 public cutTimeFreezes;
 
     constructor(ProvenanceRegistry registry_, RegistryIndexer indexer_, address owner_, address publisher_) {
         registry = registry_;
@@ -276,6 +278,7 @@ contract RegistryHandler is Test {
     function declareSuccessor(uint256 seed) external syncLogs {
         if (ghostSuccessor != address(0) || calls <= 96 || seed % 4 != 3 || registry.openReleaseId() != 0) return;
         address next = address(new ProvenanceRegistry(owner));
+        _maybeWarpToACutTime(seed);
         vm.prank(owner);
         registry.declareSuccessor(next);
         ghostSuccessor = next;
@@ -297,9 +300,18 @@ contract RegistryHandler is Test {
     /// even when the fuzzer feeds a seed of 0, and some runs end frozen.
     function freeze(uint256 seed) external syncLogs {
         if (ghostFrozen || calls <= 96 || seed % 4 != 1 || registry.openReleaseId() != 0) return;
+        _maybeWarpToACutTime(seed);
         vm.prank(owner);
         registry.freeze();
         ghostFrozen = true;
+    }
+
+    /// @dev For one seed in two, moves the clock to the next multiple of 2^40 seconds, where the
+    /// block time cuts to 0 as a `uint40`, before a call that can freeze the registry (AUT-4).
+    function _maybeWarpToACutTime(uint256 seed) internal {
+        if ((seed >> 2) % 2 != 0) return;
+        vm.warp(((block.timestamp >> 40) + 1) << 40);
+        if (!ghostFrozen) ++cutTimeFreezes;
     }
 
     /// @dev Every write by an account without authority, and every write after a freeze that the

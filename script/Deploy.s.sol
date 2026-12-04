@@ -108,6 +108,12 @@ contract Deploy is Script {
         return keccak256(type(ProvenanceRegistry).runtimeCode);
     }
 
+    /// @notice keccak256 of this build's creation code, the init code without the owner. It is
+    /// `creationCodeHash` in test/snapshots/ProvenanceRegistry.code.json.
+    function creationCodeHash() public pure returns (bytes32) {
+        return keccak256(type(ProvenanceRegistry).creationCode);
+    }
+
     function initCode(address owner) public pure returns (bytes memory) {
         return abi.encodePacked(type(ProvenanceRegistry).creationCode, abi.encode(owner));
     }
@@ -155,6 +161,10 @@ contract Deploy is Script {
         console.log("chain id:", block.chainid);
         console.log("runtime code hash:");
         console.logBytes32(runtimeHash());
+        console.log("creation code hash:");
+        console.logBytes32(creationCodeHash());
+        console.log("init code hash:");
+        console.logBytes32(initCodeHash(p.owner));
         console.log("predicted address:", predicted);
     }
 

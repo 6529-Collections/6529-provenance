@@ -15,7 +15,7 @@ checks below; [CONTRIBUTING.md](../CONTRIBUTING.md) has the rest of the workflow
 | `tools/` | Python checkers and generators, standard library only except `make_vectors.py` and the Slither runs in `check_slither.py` and `check_mutants.py`. |
 | `halmos.toml`, `medusa.json` | Settings for Halmos and Medusa; [testing.md](testing.md) has the commands. |
 | `docs/` | Everything else; [docs/README.md](README.md) is the index. |
-| `lib/forge-std` | forge-std v1.17.0, the only dependency, as a git submodule. |
+| `lib/forge-std` | forge-std v1.17.0, the only dependency, as a git submodule. `foundry.lock` names its tag and commit. `forge build` warns when the checkout is at another commit, and `python -m unittest tools.test_tools` fails when the lock's path or commit differs from the submodule's. |
 
 The contract has no other dependency. Two-step ownership and the data-contract library are
 about 60 lines between them. They are written here so that an auditor reads every line that runs.
@@ -33,6 +33,7 @@ about 60 lines between them. They are written here so that an auditor reads ever
 | Slither | 0.11.6, in `requirements-tools.in`, installed with hashes from `requirements-tools.txt` | Static analysis in CI, and `slither-mutate` for the mutation campaign |
 | Halmos | 0.3.3, in `requirements-symbolic.in` | Symbolic proofs, nightly |
 | Medusa | 1.5.1 | The second fuzzer, nightly |
+| Sigstore | 4.5.1, in `requirements-sigstore.in`, installed with hashes from `requirements-sigstore.txt` | Checks the Medusa download, nightly |
 
 The deployed bytecode depends on all of the compiler settings above and on every byte of the
 source, comments included, through the metadata hash. Changing any of them changes the CREATE2
@@ -71,7 +72,7 @@ Medusa, Halmos, the Safe fork test and the mutation campaign.
 | `check_natspec.py` | An external function, event or error under `src/` lacks a `@notice`, a `@param` or a `@return` |
 | `check_links.py` | A relative link or `#anchor` in a Markdown file does not resolve |
 | `check_rules.py` | A rule in the [specification](specification.md) names no test, or names a test function or file that does not exist, or an invariant has no `invariant_` function |
-| `check_snapshots.py` | The ABI, storage layout or runtime code hash differs from `test/snapshots/`, or the runtime code is over 24,000 bytes. After an agreed change, `python tools/check_snapshots.py --update` rewrites the snapshots. |
+| `check_snapshots.py` | The ABI, storage layout, runtime code hash or creation code hash differs from `test/snapshots/`, or the runtime code is over 24,000 bytes. After an agreed change, `python tools/check_snapshots.py --update` rewrites the snapshots. |
 | `check_writing.py --strict ...` | A page breaks a strict rule of [`tools/check_writing.py`](../tools/check_writing.py): a word fault such as a banned word, or a structural fault such as an opening that describes the page |
 | `check_slither.py` | Slither reports a High or Medium finding without a row in [security/slither-triage.md](security/slither-triage.md) |
 

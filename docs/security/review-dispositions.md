@@ -3,6 +3,25 @@
 Every finding an external review makes about this repository is fixed, or has a row that says why
 it stays and who can change it.
 
+## Attack review of `v1.0.0-beta.1`
+
+An outside review attacked contract commit `a1b4e6f`, the `v1.0.0-beta.1` build. Each of its
+findings about this repository was still present on `main` after `v1.0.0-beta.2`, at commit
+`ce1a096`. The contract fix is in the build for `v1.0.0-beta.3`. The Sepolia registry stays on
+`v1.0.0-beta.1` with its records, and keeps that build's rules.
+
+| Finding | Disposition |
+| --- | --- |
+| At a block time that is a multiple of 2^40 seconds, from the year 36812, `freeze` stored a freeze time of 0, emitted `Frozen(0)` and left the registry open | Fixed in the contract. A freeze at such a time records 1 (AUT-4, INV-7). Storage layout, events and the ABI are unchanged. |
+| The registry reads calldata structs one field at a time, so it accepts encodings a strict decoder refuses, and a wallet that decodes the input can show an error for a call that published | Documented in [integrators.md](../integrators.md#transaction-input): state and events are the source of truth, and they always agree. A test publishes two such encodings. |
+| The deployment approvals came from the clone that deploys, and no snapshot or record held the creation code hash | Fixed. The code snapshot holds the creation code hash, and [deploying.md](../deploying.md#3-have-a-second-person-recompute-the-values) has a second person recompute every value on another machine before the Safe's owners accept them. |
+| The nightly workflow installed `sigstore`, which checks the Medusa download, with its dependencies unpinned and unhashed | Fixed. `requirements-sigstore.txt` pins `sigstore` and its 28 dependencies by hash, and the job installs them with `--require-hashes` in a virtual environment of its own. |
+| `foundry.lock` named forge-std `lib\forge-std`, which Forge on Linux did not find, so it warned and skipped its revision check | Fixed. The lock names `lib/forge-std`, and a tool test checks its paths and commits against the submodules ([development.md](../development.md#layout)). |
+
+The deployment record format in [deploying.md](../deploying.md#6-check-the-deployment) adds the
+creation code hash, the init code hash and the second person's check. The release record of the
+Sepolia registry stays as its operator wrote it.
+
 ## HugoFaz's comments of 1 December 2026
 
 HugoFaz, who runs a second reader, sent four points to settle before mainnet, since a registry

@@ -5,7 +5,7 @@ is not a defect. [`tools/check_slither.py`](../../tools/check_slither.py) fails 
 Medium finding has no row. A row matches a finding by detector, function and the expression
 Slither flags, so a new finding in a function that already has a row still needs its own.
 
-On 3 December 2026, Slither 0.11.6 reported the Medium findings below on the code in `src/`, one
+On 4 December 2026, Slither 0.11.6 reported the Medium findings below on the code in `src/`, one
 row per flagged expression. It also reported Low
 `timestamp` findings on the same comparisons, and two Informational `assembly` findings for the
 two assembly blocks in `SSTORE2`, which the library's NatSpec explains. `tools/check_slither.py`
@@ -26,3 +26,4 @@ import the interfaces ([development.md](../development.md#toolchain)).
 | incorrect-equality | `latest` | `count == 0` | Tests whether a subject has any version. The version count shares the subject's storage word with the deletion ID, which Slither taints through the deletion log's `deletedAt` timestamp. |
 | incorrect-equality | `getVersion` | `count == 0` | Same test and reason as in `latest`. |
 | incorrect-equality | `getVersions` | `count == 0` | Same test and reason as in `latest`. |
+| incorrect-equality | `_freeze` | `time == 0` | Tests whether the block time cut to a `uint40` is 0, which would read as not frozen; the freeze then records 1 (AUT-4). The test is meant to be exact and never decides whether a call succeeds. |

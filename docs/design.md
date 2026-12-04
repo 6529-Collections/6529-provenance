@@ -174,6 +174,8 @@ wider field would add a fifth word to every version, and new storage is most of 
 - Publish, open, seal and registration times are `uint40` seconds, which last past the year
   36000. `effectiveAt` keeps 8 bytes, the `uint64` of the ABI, and the registry accepts it up to
   the same `uint40` maximum (PUB-2), which refuses a time in milliseconds.
+- A `uint40` time returns to 0 at each multiple of 2^40 seconds, the first in the year 36812. A
+  freeze time of 0 reads as not frozen, so a freeze at such a time records 1 and holds (AUT-4).
 
 `test/Widths.t.sol` takes positions, deletion IDs and log indexes past 16 bits and the counters
 to their 32-bit limits. The mutation campaign checks that a truncated width fails a test

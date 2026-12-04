@@ -116,14 +116,17 @@ contract RegistryInvariantsTest is RegistryOracles {
         _assertReleasesPartitionSequences(registry);
     }
 
-    /// INV-7: a freeze is permanent and leaves no release open.
+    /// INV-7: a freeze is permanent and leaves no release open. A frozen registry's freeze time
+    /// is not 0, also after a freeze at a block time that cuts to 0 as a `uint40` (AUT-4).
     function invariant_FreezeIsPermanent() public view {
         assertEq(registry.successor(), handler.ghostSuccessor(), "successor");
         if (handler.ghostFrozen()) {
             assertTrue(registry.frozen(), "unfrozen");
+            assertTrue(registry.frozenAt() != 0, "frozen at 0");
             assertEq(registry.openReleaseId(), 0, "open release after freeze");
         } else {
             assertFalse(registry.frozen(), "frozen without a freeze");
+            assertEq(registry.frozenAt(), 0, "freeze time without a freeze");
         }
     }
 
@@ -170,7 +173,10 @@ contract RegistryInvariantsTest is RegistryOracles {
         for (uint256 i; handler.calls() <= 96; ++i) {
             handler.togglePublisher();
         }
+        // Seed 1 freezes at a block time that cuts to 0 as a uint40.
         handler.freeze(1);
+        assertEq(handler.cutTimeFreezes(), 1);
+        assertEq(registry.frozenAt(), 1);
         handler.strangerWrites(6);
         handler.declareSuccessor(3);
         handler.strangerWrites(8);

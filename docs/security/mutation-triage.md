@@ -150,6 +150,7 @@ operator, SBR Solidity-specific replacement, UOR unary operator.
 | MIA | `n == 0` | `false` | 1 | Equivalent. In `schemaDocument` a schema with no chunks has a stored document length of 0, so the mutant allocates an empty document, copies nothing and returns the same empty bytes. |
 | ROR | `n == 0` | `n < 0` | 1 | Equivalent. `n` is unsigned, so `n < 0` is always false; the result is the `false` mutant's, which is equivalent. |
 | ROR | `_frozenAt == 0` | `_frozenAt <= 0` | 1 | Equivalent. `_frozenAt` is unsigned, so `<= 0` and `== 0` agree on every value. |
+| ROR | `time == 0` | `time <= 0` | 1 | Equivalent. In `_freeze`, `time` is unsigned, so `<= 0` and `== 0` agree on every value. |
 | ROR | `read < maxVersions` | `read != maxVersions` | 1 | Equivalent. `read` starts at 0 and rises by 1, so it reaches `maxVersions` exactly and the two conditions stop the loop at the same step. |
 | MIA | `v == 1` | `false` | 1 | Equivalent. In `findCurrent`, past version 1 the mutant reads version 0, which was never written and so reads as not deleted, and returns version 0 with `resumeAt` 0: the original's answer. |
 | ROR | `v == 1` | `v < 1` | 1 | Equivalent. `v` starts at 1 or more and the loop leaves before it would go below 1, so `v < 1` is always false: the `false` mutant, which is equivalent. |

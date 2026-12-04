@@ -71,10 +71,14 @@ jobs:
         # not publish a GitHub attestation. Its ci.yml workflow builds and signs the release: the
         # v1.5.1 certificate names ci.yml@refs/tags/v1.5.1. Check the certificate again when
         # MEDUSA_VERSION changes, in case Medusa moves signing to another workflow.
+        # Sigstore and each package it needs are pinned with hashes in requirements-sigstore.txt.
+        # They go in a virtual environment of their own, because requirements-tools.txt pins some
+        # of the same packages at other versions.
         run: |
-          python -m pip install --disable-pip-version-check sigstore==4.5.1
+          python -m venv "$RUNNER_TEMP/sigstore"
+          "$RUNNER_TEMP/sigstore/bin/python" -m pip install --disable-pip-version-check --require-hashes -r requirements-sigstore.txt
           gh release download "$MEDUSA_VERSION" --repo crytic/medusa --pattern 'medusa-linux-x64.tar.gz*'
-          python -m sigstore verify identity             --bundle medusa-linux-x64.tar.gz.sigstore.json             --cert-identity "https://github.com/crytic/medusa/.github/workflows/ci.yml@refs/tags/$MEDUSA_VERSION"             --cert-oidc-issuer https://token.actions.githubusercontent.com             medusa-linux-x64.tar.gz
+          "$RUNNER_TEMP/sigstore/bin/python" -m sigstore verify identity             --bundle medusa-linux-x64.tar.gz.sigstore.json             --cert-identity "https://github.com/crytic/medusa/.github/workflows/ci.yml@refs/tags/$MEDUSA_VERSION"             --cert-oidc-issuer https://token.actions.githubusercontent.com             medusa-linux-x64.tar.gz
           tar -xzf medusa-linux-x64.tar.gz
           sudo install medusa /usr/local/bin/medusa
           medusa --version

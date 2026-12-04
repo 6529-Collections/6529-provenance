@@ -99,7 +99,8 @@ contract ProvenanceRegistry is IProvenanceRegistry {
 
     // Read and written by every publish. The three counters share slot 2 with `_successor`;
     // `_frozenAt` and `_successorDeclaredAt` share slot 3. The registry is frozen when
-    // `_frozenAt` is not zero. Each counter stops at 2^32 - 1 with `RegistryFull` (rule LIM-1).
+    // `_frozenAt` is not zero, and `_freeze` never stores zero. Each counter stops at 2^32 - 1
+    // with `RegistryFull` (rule LIM-1).
     uint32 internal _sequenceCount;
     uint32 internal _releaseCount;
     uint32 internal _openReleaseId;
@@ -952,9 +953,14 @@ contract ProvenanceRegistry is IProvenanceRegistry {
         emit OwnerChanged(previousOwner, newOwner, _owners.length - 1, uint40(block.timestamp));
     }
 
+    /// @dev Stores 1 when the block time cuts to 0 as a `uint40`, at each multiple of 2^40
+    /// seconds, the first in the year 36812. `frozen` and `whenNotFrozen` read a freeze time of 0
+    /// as not frozen, so a freeze in such a block would leave the registry open (rule AUT-4).
     function _freeze() internal {
-        _frozenAt = uint40(block.timestamp);
-        emit Frozen(uint40(block.timestamp));
+        uint40 time = uint40(block.timestamp);
+        if (time == 0) time = 1;
+        _frozenAt = time;
+        emit Frozen(time);
     }
 
     function _writeChunks(bytes calldata document) internal returns (address[] memory chunks) {

@@ -24,9 +24,9 @@ registry directly. The compiler target and the execution rules are separate sett
 - The registry is compiled for Cancun (`evm_version` in `foundry.toml`), the bytecode that is
   deployed on every chain.
 - `gas_bench.py` executes that bytecode on an Anvil node set to Osaka, the rules mainnet has run
-  since the Fusaka fork of 3 December 2025. It last ran on 3 December 2026, on the current code.
+  since the Fusaka fork of 3 December 2025. It last ran on 4 December 2026, on the current code.
 - `forge test` executes with the compiler target, Cancun. Osaka changes no opcode or storage cost
-  these calls use: on 3 December 2026 every figure in `Gas.t.sol` was the same with
+  these calls use: on 4 December 2026 every figure in `Gas.t.sol` was the same with
   `--evm-version osaka`.
 
 The Glamsterdam figures were measured on Sepolia, including transactions sent through a Safe.
@@ -37,7 +37,7 @@ Anvil, Osaka hardfork, each record with a 36-byte CID and no Arweave ID:
 
 | Transaction | Gas used | Calldata bytes |
 | --- | ---: | ---: |
-| Deploy `ProvenanceRegistry` | 5,222,404 | 24,026 |
+| Deploy `ProvenanceRegistry` | 5,226,726 | 24,046 |
 | `registerCanonicalization` | 122,025 | 164 |
 | `registerRecordType` | 121,167 | 100 |
 | `registerSchema`, hash and CID only | 242,782 | 388 |
@@ -74,11 +74,14 @@ From cold storage, with the CALL itself:
 | `registerSchema` with a 21,984-byte document stored on-chain | 4,896,632 | 5,000,000 |
 | `supportsInterface`, called from another account | 3,646 | 3,750 |
 
-Every row was measured on 3 December 2026 on the current code, with
+Every row was measured on 4 December 2026 on the current code, with
 `forge test --match-path test/Gas.t.sol -vv` under Foundry 1.7.1, which prints each figure. The
-whole-transaction table was measured the same day on the same code, 23,553 bytes of runtime
-code. Against release `v1.0.0-beta.1`, each record costs 59 gas more, for the check on
-`effectiveAt` (rule PUB-2), and the deployment 31,804 more.
+whole-transaction table was measured the same day on the same code, 23,573 bytes of runtime
+code. Against release `v1.0.0-beta.2`, every row is the same. `freeze` and `declareSuccessor`
+cost 33 gas more each in `forge test --gas-report`, for the check that keeps the freeze time
+from being 0 (rule AUT-4), and the deployment costs 4,322 more. Against release
+`v1.0.0-beta.1`, each record costs 59 gas more, for the check on `effectiveAt` (rule PUB-2), and
+the deployment 36,126 more.
 
 Most of a record's cost is new storage, at 22,100 gas per word written for the first time. A
 version writes 4 words with a 36-byte CID, and a new subject writes 2 more; the
