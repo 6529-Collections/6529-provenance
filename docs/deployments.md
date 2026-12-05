@@ -1,19 +1,19 @@
 # Deployments
 
 The 6529 Network Museum's catalog is on one Sepolia registry of release `v1.0.0-beta.3`, in
-three releases of the draft provenance profile V1.2. Release 1, sealed on 4 December 2026, holds
-the whole catalog: 3,467 records, each at version 1. [Release 2](#release-2) and
-[release 3](#release-3), both sealed on 5 December 2026, hold 206 and 728 records: later versions
-of the subjects that changed, and 2 new subjects. No registry runs on Ethereum mainnet, and nothing
-here is audited.
+four releases of the draft provenance profile V1.2. Release 1, sealed on 4 December 2026, holds the
+whole catalog: 3,467 records, each at version 1. [Releases 2 to 4](#release-2), all sealed on
+5 December 2026, hold 206, 728 and 13 records: later versions of the subjects that changed, and 9
+new subjects. No registry runs on Ethereum mainnet, and nothing here is audited.
 
-Demo: [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) is a Sepolia test
-preview with a registry reader and verifier of its own and no dependency on the toolkit,
-`@6529-collections/provenance-core`. The browser checks each record it shows against the chain, and
-each image against the release's file index, before showing it. On 4 December 2026 the page still
-read the earlier [beta.1 registry](#earlier-test-registries): its `version` meta tag named
-[`6529seize-frontend` commit `81352c2`](https://github.com/6529-Collections/6529seize-frontend/blob/81352c2809f8beef6bd4168dcd99b6c6005304f4/lib/museum/onchain/constants.ts),
-whose reader names that registry.
+Demo: [6529.io/museum/network](https://6529.io/museum/network) is a Sepolia test preview with a
+registry reader and record verifier of its own. It copies the toolkit's code for the file index,
+CID parsing and the IIIF, LIDO and Linked Art exports. The browser checks each record it shows
+against the chain, and each image against the release's file index, before showing it. Since
+5 December 2026 the page reads this registry: its `version` meta tag names
+[`6529seize-frontend` commit `01feba8`](https://github.com/6529-Collections/6529seize-frontend/blob/01feba8cc6da8ec0bf04e9111f65b8075af07b23/lib/museum/onchain/constants.ts),
+whose reader names this registry. After release 4, its Verify read "Verified 3,476 of 3,476
+records", one for each subject.
 
 The content the registry points to is pinned on one service, 6529's IPFS node. The registry's
 hashes check a copy found anywhere else, but no copy is held outside 6529 yet, so the content stays
@@ -57,7 +57,7 @@ and no second machine, recomputed them.
 
 Release 1 is the Museum's catalog at Museum commit `fd33769`: every subject the catalog publishes,
 at its state at that commit, as version 1. A reader of the registry takes each subject's newest
-version across releases 1, 2 and 3. The earlier versions of the subjects release 1 carries, and the
+version across releases 1 to 4. The earlier versions of the subjects release 1 carries, and the
 corrections between them, stay on the beta.1 registry, which this registry's declaration names as
 its predecessor.
 
@@ -344,6 +344,80 @@ OK
 
 Block 12,275,379 was then the finalized block. At that block, `RELEASE=2` and `RELEASE=1` printed
 `OK` for all 206 and all 3,467 versions.
+
+### Release 4
+
+Release 4 is the Museum's catalog at Museum commit `d5123a4`, which records RegularDad's signed
+Statement of Purchasing Agent for Chromie Squiggle #6529 (accession lot `6529NM.2026.006`). The Safe
+opened and sealed it at 19:13:36 UTC on 5 December 2026, in one Safe transaction. It holds 13
+records, all `active`: 7 new subjects at version 1 (`initial`) and 6 second versions (`update`). By
+record type, 5 are documents, 4 relations, 2 observations, 1 decision and 1 entity. After it, the
+registry holds 4,414 versions of 3,476 subjects. No registration was needed.
+
+| Records | Change |
+| ---: | --- |
+| 1 | The signed statement's exact text, `6529NM.2026.006.STMT-02` |
+| 1 | The check of its EIP-191 signature, `STMT-02.SIG-01` |
+| 3 | Bindings of the statement to the three transactions it names: the Museum Safe's funding transfer (`FUNDS.02`), the purchase (`SALE.01`) and the Museum's receipt (`RECEIPT.01`), `STMT-02.BIND.001` to `.003` |
+| 1 | The amendment that records the statement, `6529NM.2026.006.STMT-AMD-02` |
+| 1 | The second-review count, `6529NM-REVIEW-d5123a495eb2` |
+| 4 | The lot's pages that cite the statement, `DOC-0218`, `DOC-0221`, `DOC-0224` and `DOC-0226` |
+| 2 | The acquisition `6529NM-CA-2026-008` and the relation `6529NM-REL-0402`, which cite a revised page by its CID |
+
+- The manifest is `bafkreiap36w64wvbuxg32lwos3a4ayecj6w5iuxew4chb5fqytm7fvoptu`, a 4,437-byte JCS
+  document (Keccak-256 `0x11b4196dc5c9305ab300b0399165799df8cc2a937a32afecb619ead175f7ce1e`). The
+  source commit is `d5123a495eb28e9b8d9221ad5e929e32cd557181`, and the label is "6529 Network
+  Museum catalog 6529NM-PUBCAT-d5123a4, profile V1.2, release 4".
+- The file index is `bafybeidhotmrmjxexgvpsgzm26mkqnt6e65twtvwnwsbm7m6fss2h7lq7i`. It maps 6,394
+  paths, 405,212,537 bytes, to 6,140 distinct CIDs, in a 1,546,898-byte index with release 1's
+  layout.
+- The payloads come to 105,942 bytes. By the operator's record, 6529's IPFS service pins them, the
+  manifest, the file index and the 28 files whose bytes are new since release 3. 14 of those are
+  new bytes at paths release 3 indexed, and 14 are at the index's 14 new paths. Each of these 43
+  items was read back and matched its CID.
+
+| Step | Block | Transaction | Gas used |
+| --- | ---: | --- | ---: |
+| Safe: open release 4, records 1 to 13, seal release 4 | 12,277,692 | `0xc51234cda3f479d11c59efd3adaeb92d617cfb359cfab606caa535d0cd77f480` | 12,202,728 |
+
+The transaction, at Safe nonce 240, was signed and sent as the earlier releases' were. With the
+toolkit at `v0.5.5`, set up as for [Release 2](#release-2):
+
+```bash
+SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co REGISTRY=0xD21b24aE64D82685B0752db11Fe6af473999A55C RELEASE=4 BLOCK=12277721 node examples/verify-release.mjs --files
+```
+
+On 5 December 2026 it printed:
+
+```text
+registry 0xD21b24aE64D82685B0752db11Fe6af473999A55C at block 12277721: build v1.0.0-beta.3
+release 4: 13 records, sealed true, manifest bafkreiap36w64wvbuxg32lwos3a4ayecj6w5iuxew4chb5fqytm7fvoptu
+manifest: committed true, header CID match, reconciled true, 13 member rows, 13 matching locators, 0 problems
+versions: 13 of 13 match their digest, canonical form and CID
+pairs: 13 of 13 use the hash algorithm their canonicalization page names; manifest named
+index: verified (dag-pb CIDv1, raw leaves, 1 MiB chunks, 1546898 bytes, RFC 8785)
+files: 6394 of 6394 match their size, SHA-256 and CID (405212537 bytes)
+OK
+```
+
+Block 12,277,721 was then the finalized block. At that block, `RELEASE=3`, `RELEASE=2` and
+`RELEASE=1` printed `OK` for all 728, 206 and 3,467 versions.
+
+### Profile V1.3 schemas
+
+On 5 December 2026 the owner Safe registered the nine `PRV_*_V1.3` schemas of the draft
+provenance profile V1.3. One Safe transaction at Safe nonce 239 made nine `registerSchema` calls
+through MultiSendCallOnly:
+[`0x7037db0f9e8dea228e2ad095bc74aa0d2536a22c36ea2cf9cd98c5bdccac9313`](https://eth-sepolia.blockscout.com/tx/0x7037db0f9e8dea228e2ad095bc74aa0d2536a22c36ea2cf9cd98c5bdccac9313),
+block 12,277,164, 8,175,180 gas. Each schema is registered by the Keccak-256 and raw CID of its
+RFC 8785 document, with no document on chain, as the V1.2 schemas are. Each literal, ID, digest and
+CID equals the toolkit's `profile/profile.json` at `v0.6.0`, and 6529's IPFS gateway serves each
+document by its CID. The registry now lists 18 schemas, 9 of V1.2 and 9 of V1.3. No release on it
+uses a V1.3 schema yet.
+
+On 5 December 2026, at block 12,277,164, toolkit v0.5.5's `readRegistrations` read 3
+canonicalizations, 9 record types and 18 schemas, and each matched `profile/profile.json` at toolkit
+commit `9f6a733`, whose literals, digests and CIDs `v0.6.0` keeps.
 
 ## Earlier test registries
 

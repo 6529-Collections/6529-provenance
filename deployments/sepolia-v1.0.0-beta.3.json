@@ -385,6 +385,91 @@
       "subjectCount": 3469
     }
   },
+  "release4": {
+    "profile": "PRV_PROFILE_V1.2 (draft)",
+    "records": 13,
+    "sealed": true,
+    "newSubjects": 7,
+    "content": "RegularDad's signed Statement of Purchasing Agent for lot 6529NM.2026.006 at Museum commit d5123a4: the statement, its signature check, three transaction bindings, the amendment and a review count (7 initial), and 6 second versions of the pages and records that cite it.",
+    "byReason": {
+      "initial": 7,
+      "update": 6
+    },
+    "byRecordType": {
+      "PRV_DOCUMENT": 5,
+      "PRV_RELATION": 4,
+      "PRV_OBSERVATION": 2,
+      "PRV_DECISION": 1,
+      "PRV_ENTITY": 1
+    },
+    "byStatus": {
+      "active": 13
+    },
+    "payloadBytes": 105942,
+    "manifestCid": "bafkreiap36w64wvbuxg32lwos3a4ayecj6w5iuxew4chb5fqytm7fvoptu",
+    "manifestKeccak256": "0x11b4196dc5c9305ab300b0399165799df8cc2a937a32afecb619ead175f7ce1e",
+    "manifestBytes": 4437,
+    "rootCid": "bafybeidhotmrmjxexgvpsgzm26mkqnt6e65twtvwnwsbm7m6fss2h7lq7i",
+    "rootCidIs": "the file index of the catalog's files: 6,394 paths, 405,212,537 bytes counted path by path, and 6,140 distinct CIDs; the index is a 1,546,898-byte UnixFS file under a dag-pb root, with raw leaves and 1 MiB chunks",
+    "sourceCommit": "6529-Collections/6529networkmuseum d5123a495eb28e9b8d9221ad5e929e32cd557181 (catalog 6529NM-PUBCAT-d5123a495eb28e9b8d9221ad5e929e32cd557181)",
+    "label": "6529 Network Museum catalog 6529NM-PUBCAT-d5123a4, profile V1.2, release 4",
+    "firstSequence": 4402,
+    "time": [
+      "2026-12-05T19:13:36Z",
+      "2026-12-05T19:13:36Z"
+    ],
+    "pinning": "By the operator's record, 6529's IPFS service pins the 13 payloads, the manifest, the file index and the 28 files whose bytes are new since release 3 (new bytes at 14 paths release 3 indexed, and at the index's 14 new paths), and each of these 43 items was read back and matched its CID.",
+    "signing": "As for releases 1 to 3: two of the Safe's three owners signed the Safe transaction, and the deployer key submitted it.",
+    "safeNonces": [
+      240,
+      240
+    ],
+    "steps": [
+      {
+        "step": "records 1 to 13, open release 4, seal release 4",
+        "transaction": "0xc51234cda3f479d11c59efd3adaeb92d617cfb359cfab606caa535d0cd77f480",
+        "block": 12277692,
+        "gasUsed": 12202728,
+        "records": 13
+      }
+    ],
+    "gasUsedTotal": 12202728,
+    "checks": [
+      {
+        "tool": "@6529-collections/provenance-core v0.5.5 (6529-Collections/6529-provenance-app 1a749345783246e27b9795269459558f5f6ab036), examples/verify-release.mjs --files",
+        "endpoint": "https://sepolia.gateway.tenderly.co",
+        "block": 12277721,
+        "result": "OK. Release 4: 13 records, sealed; 13 of 13 versions match their digest, canonical form and CID; index verified; 6394 of 6394 files match their size, SHA-256 and CID (405212537 bytes). At the same block, RELEASE=3, 2 and 1 OK (728, 206 and 3467 versions)."
+      }
+    ],
+    "after": {
+      "releaseCount": 4,
+      "openRelease": 0,
+      "sequenceCount": 4414,
+      "subjectCount": 3476
+    }
+  },
+  "schemaRegistrations": [
+    {
+      "profile": "PRV_PROFILE_V1.3 (draft)",
+      "step": "9 PRV_*_V1.3 schemas, by Keccak-256 and raw CID",
+      "transaction": "0x7037db0f9e8dea228e2ad095bc74aa0d2536a22c36ea2cf9cd98c5bdccac9313",
+      "block": 12277164,
+      "time": "2026-12-05T17:14:36Z",
+      "gasUsed": 8175180,
+      "safeNonce": 239,
+      "signing": "Two of the Safe's three owners signed one Safe transaction, a MultiSendCallOnly batch of nine registerSchema calls; the deployer key submitted it.",
+      "toolkit": {
+        "repository": "6529-Collections/6529-provenance-app",
+        "tag": "v0.6.0",
+        "commit": "6d5a5da64d4dc2e53911ee6f4b213be072638d88",
+        "registrations": "profile/profile.json at that commit: the nine PRV_*_V1.3 schemas' IDs, digests, canonicalization and CIDs"
+      },
+      "schemaCountAfter": 18,
+      "checkedAfter": "Read back 9 of 9 with the literal, document hash and CID profile.json gives; toolkit v0.5.5 readRegistrations at block 12277164, against profile.json at 9f6a733: 3 canonicalizations, 9 record types, 18 schemas, all match.",
+      "afterRelease": 3
+    }
+  ],
   "safeTransactions": {
     "signing": "Two of the Safe's three owners signed each Safe transaction: execTransaction to MultiSendCallOnly v1.4.1 (0x9641d764fc13c8B624c04430C7356C1C7C8102e2) with operation 1, safeTxGas 0, baseGas 0 and gasPrice 0. The deployer key submitted each one, with a gas limit of Forge's estimate plus 30% (--gas-estimate-multiplier 130).",
     "safeNonces": [
