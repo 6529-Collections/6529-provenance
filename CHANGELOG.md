@@ -20,6 +20,11 @@ No change to the contract; the runtime code hash stays `0x8db7…b958`.
 - [deployments.md](docs/deployments.md) and `deployments/sepolia-v1.0.0-beta.3.json`: the beta.1
   registry is frozen. Its owner declared the beta.3 registry its successor on 4 December 2026, in
   block 12,272,235.
+- [deployments.md](docs/deployments.md), `deployments/sepolia-v1.0.0-beta.3.json`, README.md and
+  testing.md: release 2 of the Museum's catalog on the beta.3 registry, 206 records sealed on
+  5 December 2026, with its transactions and how to check it.
+- [deployments.md](docs/deployments.md), `deployments/sepolia-v1.0.0-beta.3.json`, README.md and
+  testing.md: release 3 of the Museum's catalog, 728 records sealed on 5 December 2026.
 
 ## 1.0.0-beta.3 (2026-12-04)
 

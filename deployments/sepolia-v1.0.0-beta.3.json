@@ -148,6 +148,243 @@
       "canonicalizationCount": 3
     }
   },
+  "release2": {
+    "profile": "PRV_PROFILE_V1.2 (draft)",
+    "records": 206,
+    "sealed": true,
+    "newSubjects": 2,
+    "content": "New versions of the 6529 Network Museum catalog's subjects that changed after release 1, at Museum commit 4c7ea4f: 204 second versions and 2 new subjects at version 1.",
+    "byReason": {
+      "update": 198,
+      "correction": 6,
+      "initial": 2
+    },
+    "byRecordType": {
+      "PRV_ENTITY": 164,
+      "PRV_DOCUMENT": 29,
+      "PRV_DECISION": 12,
+      "PRV_EVENT": 1
+    },
+    "byStatus": {
+      "active": 206
+    },
+    "payloadBytes": 1864638,
+    "manifestCid": "bafkreicd3e5ywelhvh335aygxr3rguk7hhy54dhoigbqxbgzl53vw36yra",
+    "manifestKeccak256": "0x6034012456fe318f990dfda4d1ba39e992bfdcf3d0e4e8ce5eb7890f1addba10",
+    "manifestBytes": 61640,
+    "rootCid": "bafybeidqefxeoixewppz52btkazub5nb3yu4ddmvjqit5oqpr2hupt2uye",
+    "rootCidIs": "the file index of the catalog's files: 6,375 paths, 405,057,357 bytes counted path by path, and 6,127 distinct CIDs; the index is a 1,542,228-byte UnixFS file under a dag-pb root, with raw leaves and 1 MiB chunks",
+    "sourceCommit": "6529-Collections/6529networkmuseum 4c7ea4f7d952db8f30aa3419003f029aef22844a (catalog 6529NM-PUBCAT-4c7ea4f7d952db8f30aa3419003f029aef22844a)",
+    "label": "6529 Network Museum catalog 6529NM-PUBCAT-4c7ea4f, profile V1.2, release 2",
+    "firstSequence": 3468,
+    "time": [
+      "2026-12-05T05:18:12Z",
+      "2026-12-05T05:19:12Z"
+    ],
+    "pinning": "By the operator's record, 6529's IPFS service pins the 206 payloads, the manifest, the file index and the 45 files whose bytes are new since release 1 (new bytes at 44 paths release 1 indexed, and at 1 of the index's 3 new paths), and each of these 253 items was read back and matched its CID.",
+    "signing": "As for release 1: two of the Safe's three owners signed each Safe transaction, and the deployer key submitted it.",
+    "safeNonces": [
+      222,
+      225
+    ],
+    "steps": [
+      {
+        "step": "records 1 to 53, open release 2",
+        "transaction": "0x22cbeffff7a1c53b3acfc7318eba40a97d027608d895681fbfcacac9f8aff705",
+        "block": 12274032,
+        "gasUsed": 35997404,
+        "records": 53
+      },
+      {
+        "step": "records 54 to 112",
+        "transaction": "0xb9cf4fc861fbe1131b0e16ee4a7714ffc50e061f1ec009fdc620b7b9c250660e",
+        "block": 12274034,
+        "gasUsed": 35193295,
+        "records": 59
+      },
+      {
+        "step": "records 113 to 161",
+        "transaction": "0x24f2614a19047fea3d5748c972860b40d51ff5abdb0ebe31bea5daa106346769",
+        "block": 12274035,
+        "gasUsed": 35395891,
+        "records": 49
+      },
+      {
+        "step": "records 162 to 206, seal release 2",
+        "transaction": "0x52127eea5f968912f4edaaf14955f0cad4803b89a6c9716f6f1f2e90880dc756",
+        "block": 12274037,
+        "gasUsed": 31743368,
+        "records": 45
+      }
+    ],
+    "gasUsedTotal": 138329958,
+    "checks": [
+      {
+        "tool": "@6529-collections/provenance-core v0.5.5 (6529-Collections/6529-provenance-app 1a749345783246e27b9795269459558f5f6ab036), examples/verify-release.mjs --files",
+        "endpoint": "https://ethereum-sepolia-rpc.publicnode.com",
+        "block": 12274048,
+        "result": "OK. Release 2: 206 records, sealed; 206 of 206 versions match their digest, canonical form and CID; index verified; 6375 of 6375 files match their size, SHA-256 and CID (405057357 bytes). RELEASE=1 at the same block: OK, 3467 of 3467 versions."
+      },
+      {
+        "tool": "@6529-collections/provenance-core v0.5.5 (6529-Collections/6529-provenance-app 1a749345783246e27b9795269459558f5f6ab036), examples/verify-release.mjs --files",
+        "endpoint": "https://sepolia.gateway.tenderly.co",
+        "block": 12274048,
+        "result": "OK, with BLOCK=12274048 set: the same lines as the run at the finalized block."
+      }
+    ],
+    "after": {
+      "releaseCount": 2,
+      "openRelease": 0,
+      "sequenceCount": 3673,
+      "subjectCount": 3469
+    }
+  },
+  "release3": {
+    "profile": "PRV_PROFILE_V1.2 (draft)",
+    "records": 728,
+    "sealed": true,
+    "newSubjects": 0,
+    "content": "New versions of the 6529 Network Museum catalog's subjects that changed after release 2, at Museum commit b00e91d: 629 second versions and 99 third versions, no new subject.",
+    "byReason": {
+      "update": 728
+    },
+    "byRecordType": {
+      "PRV_ENTITY": 382,
+      "PRV_RELATION": 182,
+      "PRV_RIGHTS": 160,
+      "PRV_DOCUMENT": 4
+    },
+    "byStatus": {
+      "active": 728
+    },
+    "payloadBytes": 5292914,
+    "manifestCid": "bafkreiespbxejp3cavzy57f7xxsfoczurxmqzxkz7ls7axk7ifehlvnp5m",
+    "manifestKeccak256": "0xd7ebb374c994dfb958c93bb44b814160296237de0970a615ab6a9e4aabab186b",
+    "manifestBytes": 219725,
+    "rootCid": "bafybeiaztpseatzsfhnxjlul4wm7xn64bqmzv6j46aippilquj3effwakq",
+    "rootCidIs": "the file index of the catalog's files: 6,380 paths, 405,110,382 bytes counted path by path, and 6,132 distinct CIDs; the index is a 1,543,549-byte UnixFS file under a dag-pb root, with raw leaves and 1 MiB chunks",
+    "sourceCommit": "6529-Collections/6529networkmuseum b00e91d83c6ccd78259ff5bcf909799c999c5347 (catalog 6529NM-PUBCAT-b00e91d83c6ccd78259ff5bcf909799c999c5347)",
+    "label": "6529 Network Museum catalog 6529NM-PUBCAT-b00e91d, profile V1.2, release 3",
+    "firstSequence": 3674,
+    "time": [
+      "2026-12-05T10:14:24Z",
+      "2026-12-05T10:19:12Z"
+    ],
+    "pinning": "By the operator's record, 6529's IPFS service pins the 728 payloads, the manifest, the file index and the 425 files whose bytes are new since release 2 (new bytes at 424 paths release 2 indexed, and at 1 of the index's 5 new paths), and each of these 1,155 items was read back and matched its CID.",
+    "signing": "As for releases 1 and 2: two of the Safe's three owners signed each Safe transaction, and the deployer key submitted it.",
+    "safeNonces": [
+      226,
+      238
+    ],
+    "steps": [
+      {
+        "step": "records 1 to 47, open release 3",
+        "transaction": "0xd8fcd5ab22374034508b76aca6c480ff28f6b1fe57af56fc7c5caec23b281cb9",
+        "block": 12275342,
+        "gasUsed": 35451781,
+        "records": 47
+      },
+      {
+        "step": "records 48 to 97",
+        "transaction": "0xe2962b10e77d336017dc4046e48d8afb6652bc1b9e1825e382e6eee4fc412f0a",
+        "block": 12275344,
+        "gasUsed": 36093405,
+        "records": 50
+      },
+      {
+        "step": "records 98 to 150",
+        "transaction": "0xed04c9bc165e24c9d4f49a8eaab5c74c90015055585b1feb319b47a608033e0d",
+        "block": 12275346,
+        "gasUsed": 35427664,
+        "records": 53
+      },
+      {
+        "step": "records 151 to 207",
+        "transaction": "0xecb26ce046cd64867a52d193328b30321ebf7e6d2a392f8321e2762695ea6012",
+        "block": 12275348,
+        "gasUsed": 35786889,
+        "records": 57
+      },
+      {
+        "step": "records 208 to 266",
+        "transaction": "0x6858682e0ee6142a0a192b155a32bc4e9efb0d33c342a9ca524705c77fec9e1b",
+        "block": 12275350,
+        "gasUsed": 35634892,
+        "records": 59
+      },
+      {
+        "step": "records 267 to 324",
+        "transaction": "0x10bfd7528416df18df41767a002feaa7a79f9a9add9752bc51e72355b65671b4",
+        "block": 12275352,
+        "gasUsed": 35601275,
+        "records": 58
+      },
+      {
+        "step": "records 325 to 384",
+        "transaction": "0x55daa35dbb1bf05680495ad937b887055056de136a06c5627122093870765e42",
+        "block": 12275354,
+        "gasUsed": 35343150,
+        "records": 60
+      },
+      {
+        "step": "records 385 to 444",
+        "transaction": "0x122aad0b944a92ed048534622840c7e7dae2c651888673efc8750301ef440043",
+        "block": 12275356,
+        "gasUsed": 35338946,
+        "records": 60
+      },
+      {
+        "step": "records 445 to 504",
+        "transaction": "0x38662fb446746c6433494215bcebcf2394d89ca8e8cf94cf8c4c7937454486dd",
+        "block": 12275359,
+        "gasUsed": 35338850,
+        "records": 60
+      },
+      {
+        "step": "records 505 to 564",
+        "transaction": "0x5cf496c5989903fa7d39ef662af9624827d8614126a7ce7114e887997e14a2e9",
+        "block": 12275360,
+        "gasUsed": 35338946,
+        "records": 60
+      },
+      {
+        "step": "records 565 to 624",
+        "transaction": "0xbe6f670c773096267433fede521267f8a65ad884d4179869309379550836f03d",
+        "block": 12275362,
+        "gasUsed": 35346062,
+        "records": 60
+      },
+      {
+        "step": "records 625 to 684",
+        "transaction": "0x286188cb4296c27b32a09bd543cefaadbe97fe2ea547be68bc722d64d95c3aeb",
+        "block": 12275364,
+        "gasUsed": 35346038,
+        "records": 60
+      },
+      {
+        "step": "records 685 to 728, seal release 3",
+        "transaction": "0xa207c992c165ac66f2ffadb9a86281e80415965832f0a1f50ab602ec149d6b3d",
+        "block": 12275366,
+        "gasUsed": 26970671,
+        "records": 44
+      }
+    ],
+    "gasUsedTotal": 453018569,
+    "checks": [
+      {
+        "tool": "@6529-collections/provenance-core v0.5.5 (6529-Collections/6529-provenance-app 1a749345783246e27b9795269459558f5f6ab036), examples/verify-release.mjs --files",
+        "endpoint": "https://sepolia.gateway.tenderly.co",
+        "block": 12275379,
+        "result": "OK. Release 3: 728 records, sealed; 728 of 728 versions match their digest, canonical form and CID; index verified; 6380 of 6380 files match their size, SHA-256 and CID (405110382 bytes). At the same block, RELEASE=2 OK (206 of 206 versions) and RELEASE=1 OK (3467 of 3467 versions)."
+      }
+    ],
+    "after": {
+      "releaseCount": 3,
+      "openRelease": 0,
+      "sequenceCount": 4401,
+      "subjectCount": 3469
+    }
+  },
   "safeTransactions": {
     "signing": "Two of the Safe's three owners signed each Safe transaction: execTransaction to MultiSendCallOnly v1.4.1 (0x9641d764fc13c8B624c04430C7356C1C7C8102e2) with operation 1, safeTxGas 0, baseGas 0 and gasPrice 0. The deployer key submitted each one, with a gas limit of Forge's estimate plus 30% (--gas-estimate-multiplier 130).",
     "safeNonces": [

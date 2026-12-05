@@ -1,9 +1,11 @@
 # Deployments
 
-The 6529 Network Museum's catalog is on one Sepolia registry of release `v1.0.0-beta.3`. Its
-release 1, sealed on 4 December 2026, holds the whole catalog: 3,467 records of the draft
-provenance profile V1.2, each at version 1. No registry runs on Ethereum mainnet, and nothing here
-is audited.
+The 6529 Network Museum's catalog is on one Sepolia registry of release `v1.0.0-beta.3`, in
+three releases of the draft provenance profile V1.2. Release 1, sealed on 4 December 2026, holds
+the whole catalog: 3,467 records, each at version 1. [Release 2](#release-2) and
+[release 3](#release-3), both sealed on 5 December 2026, hold 206 and 728 records: later versions
+of the subjects that changed, and 2 new subjects. No registry runs on Ethereum mainnet, and nothing
+here is audited.
 
 Demo: [6529.io/museum/network-onchain](https://6529.io/museum/network-onchain) is a Sepolia test
 preview with a registry reader and verifier of its own and no dependency on the toolkit,
@@ -54,9 +56,10 @@ and no second machine, recomputed them.
 ### What it holds
 
 Release 1 is the Museum's catalog at Museum commit `fd33769`: every subject the catalog publishes,
-at its state at that commit, as version 1. A reader of this registry needs only release 1. The
-earlier versions of the subjects it carries, and the corrections between them, stay on the beta.1
-registry, which this registry's declaration names as its predecessor.
+at its state at that commit, as version 1. A reader of the registry takes each subject's newest
+version across releases 1, 2 and 3. The earlier versions of the subjects release 1 carries, and the
+corrections between them, stay on the beta.1 registry, which this registry's declaration names as
+its predecessor.
 
 - The profile's registrations: the canonicalizations `RFC8785_JCS`, `RAW_BYTES_LF` and
   `RAW_BYTES`, the 9 record types, and the 9 `PRV_*_V1.2` schemas. Each schema is registered by
@@ -202,6 +205,145 @@ Toolkit `v0.5.2` printed the same lines, except `build unknown`: it predates `v1
 does not know its code hash. Without `BLOCK`, the script reads the finalized block, which any
 endpoint serves; a block before 12,271,496 holds release 1 unsealed and part-published. The tooling
 that built the batches is not in this repository.
+
+### Release 2
+
+Release 2 is the Museum's catalog at Museum commit `4c7ea4f`, as new versions of the subjects that
+changed after release 1. The Safe opened it at 05:18:12 UTC on 5 December 2026 and sealed it at
+05:19:12 UTC. It holds 206 records, all `active`: 204 second versions and 2 new subjects at
+version 1. By revision reason, 198 are `update`, 6 are `correction` and 2 are `initial`. By record
+type, 164 are entities, 29 documents, 12 decisions and 1 event. After it, the registry holds 3,673
+versions of 3,469 subjects. No registration was needed.
+
+The revision summaries give each change:
+
+| Records | Change |
+| ---: | --- |
+| 157 | Works gain the Getty term for photographs, from their medium; 132 of them also gain the term for photographers |
+| 15 | Keys and Gates work pages, `DOC-0139` to `DOC-0153`, drop an internal code line |
+| 12 | Decisions take the title the Museum's record gives them as their on-chain label |
+| 7 | Casey Reas object pages, `DOC-0031` to `DOC-0037`, revise their rights, status and condition lines |
+| 6 | Corrections: the acquisition `6529NM-CA-2026-002` and the pages `DOC-0023`, `DOC-0108`, `DOC-0126`, `DOC-0138` and `DOC-0540` state that the Safe paid all sixteen Keys and Gates places, 8 ETH, as the place-10 payment amendment records |
+| 6 | Salgado media records, `MED-0054` to `MED-0059`, cite the presentation manifest that approves their display |
+| 1 | The founding note, `DOC-0592`, dates its facts |
+| 2 | New: the payment event for Keys and Gates place 10, and the amendment's text, `DOC-0594` |
+
+- The manifest is `bafkreicd3e5ywelhvh335aygxr3rguk7hhy54dhoigbqxbgzl53vw36yra`, a 61,640-byte
+  JCS document (Keccak-256 `0x6034012456fe318f990dfda4d1ba39e992bfdcf3d0e4e8ce5eb7890f1addba10`).
+  The source commit is `4c7ea4f7d952db8f30aa3419003f029aef22844a`, and the label is "6529 Network
+  Museum catalog 6529NM-PUBCAT-4c7ea4f, profile V1.2, release 2".
+- The file index is `bafybeidqefxeoixewppz52btkazub5nb3yu4ddmvjqit5oqpr2hupt2uye`. It maps 6,375
+  paths, 405,057,357 bytes, to 6,127 distinct CIDs, in a 1,542,228-byte index with release 1's
+  layout.
+- The payloads come to 1,864,638 bytes. By the operator's record, 6529's IPFS service pins them,
+  the manifest, the file index and the 45 files whose bytes are new since release 1. 44 of those
+  are new bytes at paths release 1 indexed, and 1 is at one of the index's 3 new paths. Each of
+  these 253 items was read back and matched its CID.
+
+| Step | Block | Transaction | Gas used |
+| --- | ---: | --- | ---: |
+| Safe: open release 2, records 1 to 53 | 12,274,032 | `0x22cbeffff7a1c53b3acfc7318eba40a97d027608d895681fbfcacac9f8aff705` | 35,997,404 |
+| Safe: records 54 to 112 | 12,274,034 | `0xb9cf4fc861fbe1131b0e16ee4a7714ffc50e061f1ec009fdc620b7b9c250660e` | 35,193,295 |
+| Safe: records 113 to 161 | 12,274,035 | `0x24f2614a19047fea3d5748c972860b40d51ff5abdb0ebe31bea5daa106346769` | 35,395,891 |
+| Safe: records 162 to 206, seal release 2 | 12,274,037 | `0x52127eea5f968912f4edaaf14955f0cad4803b89a6c9716f6f1f2e90880dc756` | 31,743,368 |
+
+The 4 transactions, at Safe nonces 222 to 225, used 138,329,958 gas and were signed and sent as
+release 1's were. Release 2 needs the toolkit at `v0.5.5`. In the clone from
+[How to check it](#how-to-check-it):
+
+```bash
+git checkout v0.5.5
+pnpm install --frozen-lockfile
+pnpm build
+SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co REGISTRY=0xD21b24aE64D82685B0752db11Fe6af473999A55C RELEASE=2 BLOCK=12274048 node examples/verify-release.mjs --files
+```
+
+On 5 December 2026 it printed:
+
+```text
+registry 0xD21b24aE64D82685B0752db11Fe6af473999A55C at block 12274048: build v1.0.0-beta.3
+release 2: 206 records, sealed true, manifest bafkreicd3e5ywelhvh335aygxr3rguk7hhy54dhoigbqxbgzl53vw36yra
+manifest: committed true, header CID match, reconciled true, 206 member rows, 206 matching locators, 0 problems
+versions: 206 of 206 match their digest, canonical form and CID
+pairs: 206 of 206 use the hash algorithm their canonicalization page names; manifest named
+index: verified (dag-pb CIDv1, raw leaves, 1 MiB chunks, 1542228 bytes, RFC 8785)
+files: 6375 of 6375 match their size, SHA-256 and CID (405057357 bytes)
+OK
+```
+
+Block 12,274,048 was then the finalized block. At that block, `RELEASE=1` printed `OK` for all
+3,467 versions of release 1.
+
+### Release 3
+
+Release 3 is the Museum's catalog at Museum commit `b00e91d`, as new versions of the subjects that
+changed after release 2. The Safe opened it at 10:14:24 UTC on 5 December 2026 and sealed it at
+10:19:12 UTC. It holds 728 records, all `active` and all with revision reason `update`: 629 second
+versions and 99 third versions, and no new subject. By record type, 382 are entities, 182
+relations, 160 rights statements and 4 documents. After it, the registry holds 4,401 versions of
+3,469 subjects. No registration was needed.
+
+The revision summaries give each change:
+
+| Records | Change |
+| ---: | --- |
+| 160 | Assembly rights statements name the Museum's display rule in words, in place of its identifier |
+| 108 | Assembly object records take the same wording; 7 also reword their date notes |
+| 108 | Assembly works cite their revised object records; 7 reword their date notes, and `W-0194` and `W-0195` add where their titles come from |
+| 166 | Media records cite the revised rights statements by their new CIDs |
+| 182 | Relations, 108 `created_by` and 74 `member_of`, cite the revised records |
+| 4 | Documents `DOC-0135`, `DOC-0172` and two Keys and Gates media amendments take titles in words |
+
+- The manifest is `bafkreiespbxejp3cavzy57f7xxsfoczurxmqzxkz7ls7axk7ifehlvnp5m`, a 219,725-byte
+  JCS document (Keccak-256 `0xd7ebb374c994dfb958c93bb44b814160296237de0970a615ab6a9e4aabab186b`).
+  The source commit is `b00e91d83c6ccd78259ff5bcf909799c999c5347`, and the label is "6529 Network
+  Museum catalog 6529NM-PUBCAT-b00e91d, profile V1.2, release 3".
+- The file index is `bafybeiaztpseatzsfhnxjlul4wm7xn64bqmzv6j46aippilquj3effwakq`. It maps 6,380
+  paths, 405,110,382 bytes, to 6,132 distinct CIDs, in a 1,543,549-byte index with release 1's
+  layout.
+- The payloads come to 5,292,914 bytes. By the operator's record, 6529's IPFS service pins them,
+  the manifest, the file index and the 425 files whose bytes are new since release 2. 424 of those
+  are new bytes at paths release 2 indexed, and 1 is at one of the index's 5 new paths. Each of
+  these 1,155 items was read back and matched its CID.
+
+| Step | Block | Transaction | Gas used |
+| --- | ---: | --- | ---: |
+| Safe: open release 3, records 1 to 47 | 12,275,342 | `0xd8fcd5ab22374034508b76aca6c480ff28f6b1fe57af56fc7c5caec23b281cb9` | 35,451,781 |
+| Safe: records 48 to 97 | 12,275,344 | `0xe2962b10e77d336017dc4046e48d8afb6652bc1b9e1825e382e6eee4fc412f0a` | 36,093,405 |
+| Safe: records 98 to 150 | 12,275,346 | `0xed04c9bc165e24c9d4f49a8eaab5c74c90015055585b1feb319b47a608033e0d` | 35,427,664 |
+| Safe: records 151 to 207 | 12,275,348 | `0xecb26ce046cd64867a52d193328b30321ebf7e6d2a392f8321e2762695ea6012` | 35,786,889 |
+| Safe: records 208 to 266 | 12,275,350 | `0x6858682e0ee6142a0a192b155a32bc4e9efb0d33c342a9ca524705c77fec9e1b` | 35,634,892 |
+| Safe: records 267 to 324 | 12,275,352 | `0x10bfd7528416df18df41767a002feaa7a79f9a9add9752bc51e72355b65671b4` | 35,601,275 |
+| Safe: records 325 to 384 | 12,275,354 | `0x55daa35dbb1bf05680495ad937b887055056de136a06c5627122093870765e42` | 35,343,150 |
+| Safe: records 385 to 444 | 12,275,356 | `0x122aad0b944a92ed048534622840c7e7dae2c651888673efc8750301ef440043` | 35,338,946 |
+| Safe: records 445 to 504 | 12,275,359 | `0x38662fb446746c6433494215bcebcf2394d89ca8e8cf94cf8c4c7937454486dd` | 35,338,850 |
+| Safe: records 505 to 564 | 12,275,360 | `0x5cf496c5989903fa7d39ef662af9624827d8614126a7ce7114e887997e14a2e9` | 35,338,946 |
+| Safe: records 565 to 624 | 12,275,362 | `0xbe6f670c773096267433fede521267f8a65ad884d4179869309379550836f03d` | 35,346,062 |
+| Safe: records 625 to 684 | 12,275,364 | `0x286188cb4296c27b32a09bd543cefaadbe97fe2ea547be68bc722d64d95c3aeb` | 35,346,038 |
+| Safe: records 685 to 728, seal release 3 | 12,275,366 | `0xa207c992c165ac66f2ffadb9a86281e80415965832f0a1f50ab602ec149d6b3d` | 26,970,671 |
+
+The 13 transactions, at Safe nonces 226 to 238, used 453,018,569 gas and were signed and sent as
+releases 1 and 2 were. With the toolkit at `v0.5.5`, set up as for [Release 2](#release-2):
+
+```bash
+SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co REGISTRY=0xD21b24aE64D82685B0752db11Fe6af473999A55C RELEASE=3 BLOCK=12275379 node examples/verify-release.mjs --files
+```
+
+On 5 December 2026 it printed:
+
+```text
+registry 0xD21b24aE64D82685B0752db11Fe6af473999A55C at block 12275379: build v1.0.0-beta.3
+release 3: 728 records, sealed true, manifest bafkreiespbxejp3cavzy57f7xxsfoczurxmqzxkz7ls7axk7ifehlvnp5m
+manifest: committed true, header CID match, reconciled true, 728 member rows, 728 matching locators, 0 problems
+versions: 728 of 728 match their digest, canonical form and CID
+pairs: 728 of 728 use the hash algorithm their canonicalization page names; manifest named
+index: verified (dag-pb CIDv1, raw leaves, 1 MiB chunks, 1543549 bytes, RFC 8785)
+files: 6380 of 6380 match their size, SHA-256 and CID (405110382 bytes)
+OK
+```
+
+Block 12,275,379 was then the finalized block. At that block, `RELEASE=2` and `RELEASE=1` printed
+`OK` for all 206 and all 3,467 versions.
 
 ## Earlier test registries
 
