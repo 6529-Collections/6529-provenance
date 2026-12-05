@@ -329,12 +329,15 @@ The prefix-only comparison of a 36-byte CID survived that check at first.
 - No registry runs on mainnet. On Sepolia, under the Glamsterdam rules, the deployment script
   deployed the Museum's registry of `v1.0.0-beta.3` ([deployments.md](deployments.md)). A 2-of-3
   Safe sent it 83 transactions: 2 with 21 registrations, and 81 with release 1's 3,467 records, up
-  to 45 per transaction. The beta.1 registry and the earlier test registries took the same path. No
-  deletion, key change, ownership transfer or freeze has been sent on a live network.
-- The beta.3 registry runs the current rules, but its release 1 holds only first versions, with
-  labels of at most 113 bytes. PUB-4's and REL-3's 256-byte labels, PUB-6's record type change,
+  to 45 per transaction. On 5 December 2026 it sent 4 more, with release 2's 206 records. The
+  beta.1 registry and the earlier test registries took the same path. The beta.1 registry's owner
+  froze it on 4 December 2026 by declaring a successor
+  ([deployments.md](deployments.md#earlier-test-registries)). No deletion, key change or ownership
+  transfer has been sent on a live network.
+- The beta.3 registry runs the current rules, but its releases hold only first and second
+  versions, with labels of at most 113 bytes. PUB-4's and REL-3's 256-byte labels, PUB-6's record type change,
   PUB-7's test of `effectiveAt` and AUT-4's freeze time have run in these tests and on local nodes
-  only. Each of the 3,467 versions passed PUB-2's bound on `effectiveAt`, and no version on
+  only. Each of its 3,673 versions passed PUB-2's bound on `effectiveAt`, and no version on
   Sepolia has met its revert.
 - The Halmos proofs cover every value of their inputs within the bounds in
   [Symbolic proofs](#symbolic-proofs): four versions per subject, and the listed CID and literal
