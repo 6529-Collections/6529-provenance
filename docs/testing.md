@@ -335,9 +335,10 @@ The prefix-only comparison of a 36-byte CID survived that check at first.
   ([deployments.md](deployments.md#earlier-test-registries)). No deletion, key change or ownership
   transfer has been sent on a live network.
 - The beta.3 registry runs the current rules, but its releases hold only first and second
-  versions, with labels of at most 113 bytes. PUB-4's and REL-3's 256-byte labels, PUB-6's record type change,
-  PUB-7's test of `effectiveAt` and AUT-4's freeze time have run in these tests and on local nodes
-  only. Each of its 3,673 versions passed PUB-2's bound on `effectiveAt`, and no version on
+  versions, with labels of at most 113 bytes. PUB-4's and REL-3's 256-byte labels, PUB-6's record
+  type change, PUB-7's test of `effectiveAt`, and AUT-4's freeze at a block time that cuts to 0
+  have run in these tests and on local nodes only. The one freeze on a live network, the beta.1
+  registry's, ran on that registry's `v1.0.0-beta.1` build. Each of its 3,673 versions passed PUB-2's bound on `effectiveAt`, and no version on
   Sepolia has met its revert.
 - The Halmos proofs cover every value of their inputs within the bounds in
   [Symbolic proofs](#symbolic-proofs): four versions per subject, and the listed CID and literal

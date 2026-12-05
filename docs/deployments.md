@@ -56,9 +56,9 @@ and no second machine, recomputed them.
 
 Release 1 is the Museum's catalog at Museum commit `fd33769`: every subject the catalog publishes,
 at its state at that commit, as version 1. A reader of the registry takes each subject's newest
-version across releases 1 and 2. The
-earlier versions of the subjects it carries, and the corrections between them, stay on the beta.1
-registry, which this registry's declaration names as its predecessor.
+version across releases 1 and 2. The earlier versions of the subjects release 1 carries, and the
+corrections between them, stay on the beta.1 registry, which this registry's declaration names as
+its predecessor.
 
 - The profile's registrations: the canonicalizations `RFC8785_JCS`, `RAW_BYTES_LF` and
   `RAW_BYTES`, the 9 record types, and the 9 `PRV_*_V1.2` schemas. Each schema is registered by
@@ -235,8 +235,9 @@ The revision summaries give each change:
   paths, 405,057,357 bytes, to 6,127 distinct CIDs, in a 1,542,228-byte index with release 1's
   layout.
 - The payloads come to 1,864,638 bytes. By the operator's record, 6529's IPFS service pins them,
-  the manifest, the file index and the 45 files release 1 had not pinned. Each of these 253 items
-  was read back and matched its CID.
+  the manifest, the file index and the 45 files whose bytes are new since release 1. 44 of those
+  are new bytes at paths release 1 indexed, and 1 is at one of the index's 3 new paths. Each of
+  these 253 items was read back and matched its CID.
 
 | Step | Block | Transaction | Gas used |
 | --- | ---: | --- | ---: |
@@ -246,11 +247,14 @@ The revision summaries give each change:
 | Safe: records 162 to 206, seal release 2 | 12,274,037 | `0x52127eea5f968912f4edaaf14955f0cad4803b89a6c9716f6f1f2e90880dc756` | 31,743,368 |
 
 The 4 transactions, at Safe nonces 222 to 225, used 138,329,958 gas and were signed and sent as
-release 1's were. With the toolkit at `v0.5.5`, the verify script checks release 2 at the
-finalized block:
+release 1's were. Release 2 needs the toolkit at `v0.5.5`. In the clone from
+[How to check it](#how-to-check-it):
 
 ```bash
-REGISTRY=0xD21b24aE64D82685B0752db11Fe6af473999A55C RELEASE=2 node examples/verify-release.mjs --files
+git checkout v0.5.5
+pnpm install --frozen-lockfile
+pnpm build
+SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co REGISTRY=0xD21b24aE64D82685B0752db11Fe6af473999A55C RELEASE=2 BLOCK=12274048 node examples/verify-release.mjs --files
 ```
 
 On 5 December 2026 it printed:
@@ -266,7 +270,8 @@ files: 6375 of 6375 match their size, SHA-256 and CID (405057357 bytes)
 OK
 ```
 
-At the same block, `RELEASE=1` printed `OK` for all 3,467 versions of release 1.
+Block 12,274,048 was then the finalized block. At that block, `RELEASE=1` printed `OK` for all
+3,467 versions of release 1.
 
 ## Earlier test registries
 
