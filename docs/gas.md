@@ -59,9 +59,11 @@ one, and 117,000 for a new version. Ethereum caps a transaction at 16,777,216 ex
 The cap also bounds a schema document stored on-chain. The largest document one `registerSchema`
 transaction stores, sent straight to the registry with a gas limit of 16,777,216, is 72,569 bytes
 with no CID, and 72,268 bytes with a 36-byte CID. One byte more runs out of gas. These figures come
-from a binary search on 6 December 2026, on an Anvil node set to Osaka, with documents that
-hold no zero byte, as no JSON text does, and one schema already registered. The 72,569-byte
-transaction used 16,777,148 gas. Sent through a Safe, the largest document is smaller by the
+from a binary search on 6 December 2026, on an Anvil node set to Osaka. Each attempt used a 15-byte
+literal, a Keccak-256 document hash and a document with no zero byte, as no JSON text has, with
+one schema already registered. They are limits for those inputs: the 72,569-byte transaction used 16,777,148
+gas, and a literal longer than 31 bytes, up to the 128 the registry takes, stores more words and
+lowers the limit. Sent through a Safe, the largest document is smaller by the
 Safe's own cost, which was not measured.
 
 ## Execution only

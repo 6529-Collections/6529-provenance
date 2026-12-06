@@ -42,10 +42,10 @@ read for 0.8.37, and the conditions of each bug in
 [`bugs.json`](https://github.com/ethereum/solidity/blob/bd3995f1353686c2e9d421af814ee437597f4351/docs/bugs.json),
 both at Solidity commit `bd3995f`. The list names four bugs for 0.8.37:
 
-| Bug | Severity | Fixed in | Why this build is outside its conditions |
+| Bug | Severity | Fixed in | Applicability to this build |
 | --- | --- | --- | --- |
 | `ABIDecodeStaticArrayMemoryAliasing` | `very low` | no release; `bugs.json` names 0.9.0, which drops ABI coder v1 | It needs ABI coder v1. Solidity 0.8 uses v2 unless a file selects v1, and no file under `src/` does. |
-| `OverlappingRecursiveStorageStructCopyCorruption` | `medium` | 0.8.39 | It needs a recursive struct, one that holds an array of its own type. No struct under `src/` names its own type. |
+| `OverlappingRecursiveStorageStructCopyCorruption` | `medium` | 0.8.39 | It needs a recursive struct: one that holds an array of its own type, or an array of another struct that refers back to it. No struct under `src/` refers back to itself, directly or through another struct. |
 | `OverlappingRecursiveStorageStructCopyCorruptionViaIR` | `medium` | 0.8.39 | It needs `via_ir`, which is off. |
 | `YulOptimizerKnowledgeBaseStaleBookkeeping` | `low` | 0.8.38 | See below. |
 

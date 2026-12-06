@@ -12,7 +12,7 @@ runtime code hash stays `0x8db7…b958`.
 
 | Finding | Disposition |
 | --- | --- |
-| No page records that solc 0.8.37 was checked against Solidity's list of known bugs | Fixed. [development.md](../development.md#toolchain) lists the four bugs the list names for 0.8.37, and why each is outside this build's conditions. For the compiler's generated helpers it cites the review's builds with 0.8.38 and 0.8.39. |
+| No page records that solc 0.8.37 was checked against Solidity's list of known bugs | Fixed. [development.md](../development.md#toolchain) lists the four bugs the list names for 0.8.37 and how each applies. Three are outside this build's conditions. For the fourth, a Yul optimizer bug, reading the source cannot rule out the compiler's generated helpers; the review's builds with 0.8.38 and 0.8.39, which gave the same code, are evidence, not proof. |
 | The review's builds with 0.8.38 and 0.8.39, which fix two of the bugs, give the same runtime and creation code as 0.8.37, apart from the metadata hash | Recorded. Those builds were not repeated for this disposition. |
 | gas.md estimates the Museum's first release at 104 million gas, for a catalog of about 525 records | Fixed. [gas.md](../gas.md#the-network-museums-catalog) replays the Sepolia registry's 105 transactions under Osaka. The deployment, registrations and release 1's 3,467 records used 651,500,645 gas. The current 3,476 subjects come to about 653 million. |
 | At gas.md's per-record figures, the current catalog comes to about 535 to 775 million gas | Consistent with the replay's 185,517 gas per record, Safe, labels and CIDs included. On Sepolia, which runs Glamsterdam, the same Safe transactions used 4.0 to 4.5 times their Osaka gas. |

@@ -114,8 +114,10 @@ modules:
 cast call $OWNER "getModulesPaginated(address,uint256)(address[],address)" 0x0000000000000000000000000000000000000001 10 --rpc-url $RPC_URL
 ```
 
-It prints the enabled modules, then where the next page starts. A Safe with no module prints `[]`
-and `0x0000000000000000000000000000000000000001`. Stop at any module you did not intend.
+It prints up to ten enabled modules, then where the next page starts. While that second value is
+not `0x0000000000000000000000000000000000000001`, run the call again with it in place of the first
+argument, and read each page. A Safe with no module prints `[]` and
+`0x0000000000000000000000000000000000000001`. Stop at any module you did not intend.
 
 Safe v1.4.1 has no read function for the guard or the fallback handler. Each is an address in a
 storage slot named by a hash: the guard at `keccak256("guard_manager.guard.address")`
