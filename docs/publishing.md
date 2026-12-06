@@ -70,8 +70,9 @@ A version identical to the subject's latest version reverts with `UnchangedRecor
 records whose content, schema, `effectiveAt`, locations or label changed. To correct only the time
 a version states, publish the same content with the right `effectiveAt`.
 
-`effectiveAt` is in seconds. A time in milliseconds after 3 November 2004 is above 2^40 - 1, so
-the whole `publish` call reverts with `InvalidEffectiveAt` and the value. A label over 256 bytes
+`effectiveAt` is in seconds. A time in milliseconds later than 19:53:47.775 UTC on 3 November 2004
+is above 2^40 - 1, so the whole `publish` call reverts with `InvalidEffectiveAt` and the value. An
+earlier time in milliseconds passes and reads as a later time in seconds. A label over 256 bytes
 reverts the call with `LabelTooLong` and the label's length. Check both before you sign.
 
 ## Batch size

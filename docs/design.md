@@ -159,7 +159,9 @@ registration would settle that case at the cost of a word in each; the logs sett
 ## Refusing an unchanged record
 
 A version identical to the subject's latest version reverts with `UnchangedRecord` (PUB-7), so a
-repeated batch leaves the history as it was. The test compares the schema, hash algorithm, digest,
+record published again unchanged, under the next version number, adds no copy to the history. A
+batch sent twice as it was reverts earlier, with `VersionMismatch`, since its expected versions are
+stale (PUB-5). The test compares the schema, hash algorithm, digest,
 canonicalization, `effectiveAt`, CID, Arweave ID and label. It compares the label, and a CID stored
 as bytes, by their Keccak-256 hashes, the usual way to compare `bytes` in Solidity. Two labels with
 one hash would make the registry refuse a changed version as unchanged, and finding such a pair
@@ -182,7 +184,8 @@ wider field would add a fifth word to every version, and new storage is most of 
   canonicalizations can be registered (REG-6).
 - Publish, open, seal and registration times are `uint40` seconds, which last past the year
   36000. `effectiveAt` keeps 8 bytes, the `uint64` of the ABI, and the registry accepts it up to
-  the same `uint40` maximum (PUB-2), which refuses a time in milliseconds after 3 November 2004.
+  the same `uint40` maximum (PUB-2), which refuses a time in milliseconds later than 19:53:47.775
+  UTC on 3 November 2004.
 - A `uint40` time returns to 0 at each multiple of 2^40 seconds, the first in the year 36812. A
   freeze time of 0 reads as not frozen, so a freeze at such a time records 1 and holds (AUT-4).
 

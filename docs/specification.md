@@ -63,7 +63,8 @@ Rule PUB-2 checks these fields of each input and reverts with the error beside e
 | `effectiveAt` | Not zero, and at most 2^40 - 1 | `InvalidEffectiveAt` |
 
 `effectiveAt` is a time in Unix seconds. Its bound, 2^40 - 1 or 1,099,511,627,775, falls in the
-year 36812. A time in milliseconds is above the bound from 3 November 2004 on, so it reverts.
+year 36812. A time in milliseconds later than 19:53:47.775 UTC on 3 November 2004 is above the bound, so it
+reverts.
 `RecordInput`, `Version` and the stored version keep `effectiveAt` as a `uint64`.
 
 Under PUB-6, the record type a version sets holds from that version on. The earlier versions are
@@ -261,5 +262,5 @@ code, in these points:
 | `declareSuccessor` only before a freeze, and no record of who sealed a release | A successor can be named once, also after a freeze; `sealedBy` in each sealed release | A frozen registry can still point to where its record continues, and each release says who opened and who sealed it |
 | `current` only, at a cost that grows with deleted versions | `findCurrent` as well, with a window the caller sets (DEL-9) | A contract or reader can get the current version at a bounded cost per call, also after a freeze, when no new version can be published on top |
 | A subject's `recordType` fixed for life | The owner can set another record type while the subject has no live version (PUB-6) | A subject published under the wrong type, by mistake or with a stolen key, can be corrected; institutions derive subject IDs publicly, so the next IDs are known in advance |
-| `effectiveAt` any non-zero `uint64`; a no-op test that ignores it | At most 2^40 - 1, and a new `effectiveAt` alone makes a new version (PUB-2, PUB-7) | A time in milliseconds after 3 November 2004 reverts, and a wrong time can be corrected on its own |
+| `effectiveAt` any non-zero `uint64`; a no-op test that ignores it | At most 2^40 - 1, and a new `effectiveAt` alone makes a new version (PUB-2, PUB-7) | A time in milliseconds later than 3 November 2004, 19:53:47.775 UTC, reverts, and a wrong time can be corrected on its own |
 | Labels of up to 128 bytes | Up to 256 bytes, in versions and release headers (PUB-4, REL-3) | 128 bytes hold about 42 characters of Chinese, Japanese, Korean or Thai, and one label over the limit reverts its whole batch |

@@ -9,8 +9,8 @@ mainnet.
 No change to the contract; the runtime code hash stays `0x8db7…b958`.
 
 - SECURITY.md, [design.md](docs/design.md) and [specification.md](docs/specification.md): the
-  bound on `effectiveAt` refuses a time in milliseconds after 3 November 2004, as publishing.md
-  said (#25). design.md says why the unchanged-record test compares labels by their hashes, and
+  bound on `effectiveAt` refuses a time in milliseconds later than 19:53:47.775 UTC on 3 November
+  2004 (#25). design.md says why the unchanged-record test compares labels by their hashes, and
   [review-dispositions.md](docs/security/review-dispositions.md) records the reports of
   6 December 2026.
 
