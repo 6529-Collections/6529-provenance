@@ -325,10 +325,10 @@ from the event.
 
 A Solidity contract can check a registry and read its records through `IProvenanceRegistry`.
 Install the repository as a Foundry dependency, pinned to a release tag, and map its `src/`
-directory. While the repository is private, `forge install` needs a GitHub account with access
-to it. The tag's [`ProvenanceRegistry.code.json`](../test/snapshots/ProvenanceRegistry.code.json)
-gives the code hash of registries built from it, and [CHANGELOG.md](../CHANGELOG.md) lists the
-releases, `v1.0.0-beta.1` the first.
+directory. The tag's
+[`ProvenanceRegistry.code.json`](../test/snapshots/ProvenanceRegistry.code.json) gives the code
+hash of registries built from it, and [CHANGELOG.md](../CHANGELOG.md) lists the releases,
+`v1.0.0-beta.1` the first.
 
 ```bash
 forge install 6529-Collections/6529-provenance

@@ -3,6 +3,32 @@
 Every finding an external review makes about this repository is fixed, or has a row that says why
 it stays and who can change it.
 
+## 420's review of 6 December 2026
+
+On 6 December 2026, 420 posted an AI-assisted review on 6529.io. Its notes on this repository
+read contract commit `fc53b3b`, whose `src/`, `script/`, `test/` and `foundry.toml` are those of
+`v1.0.0-beta.3`, and one note read the 6529.io Museum page. None needs a contract change, and the
+runtime code hash stays `0x8db7…b958`.
+
+| Finding | Disposition |
+| --- | --- |
+| No page records that solc 0.8.37 was checked against Solidity's list of known bugs | Fixed. [development.md](../development.md#toolchain) lists the four bugs the list names for 0.8.37 and how each applies. Three are outside this build's conditions. For the fourth, a Yul optimizer bug, reading the source cannot rule out the compiler's generated helpers; the review's builds with 0.8.38 and 0.8.39, which gave the same code, are evidence, not proof. |
+| The review's builds with 0.8.38 and 0.8.39, which fix two of the bugs, give the same runtime and creation code as 0.8.37, apart from the metadata hash | Recorded. Those builds were not repeated for this disposition. |
+| gas.md estimates the Museum's first release at 104 million gas, for a catalog of about 525 records | Fixed. [gas.md](../gas.md#the-network-museums-catalog) replays the Sepolia registry's 105 transactions under Osaka. The deployment, registrations and release 1's 3,467 records used 651,500,645 gas. The current 3,476 subjects come to about 653 million. |
+| At gas.md's per-record figures, the current catalog comes to about 535 to 775 million gas | Consistent with the replay's 185,517 gas per record, Safe, labels and CIDs included. On Sepolia, which runs Glamsterdam, the same Safe transactions used 4.0 to 4.5 times their Osaka gas. |
+| No page states the largest schema document one `registerSchema` call stores under the 16,777,216 gas cap | Fixed. [gas.md](../gas.md#whole-transactions) gives 72,569 bytes sent straight to the registry with no CID, and 72,268 with a 36-byte CID, measured on Anvil under Osaka. |
+| testing.md says the suite runs 211 tests | Fixed with the count of a run on the current build. |
+| integrators.md says `forge install` needs access to a private repository | Fixed. The repository is public, and the sentence is gone. |
+| deploying.md sets `CHAIN_ID=11155111` in a block whose text says 1 for mainnet | Fixed. The block reads `chainId` from the release record, as it reads the runtime hash. |
+| deploying.md checks the owner Safe's owners and threshold only | Fixed. Step 2 also lists the Safe's modules with `getModulesPaginated` and reads its guard and fallback handler from their storage slots, with the values to expect. |
+| design.md gives the deployment gas of the previous build | Fixed. design.md links gas.md, which owns the figure. |
+| A state that leaves the registry stuck for good on mainnet | Not found by the review. No change: gas.md and the specification name each path that does the work in pieces. |
+| gas.md's deletion figures were measured with a zero reason digest | Fixed. `Gas.t.sol` passes a non-zero digest, and the ceilings rise with the figures: `deleteVersion` costs 137,596 gas. A sparse history fills the cap at about 5,850 deleted versions, from 6,000. |
+| gas.md sizes `deleteVersions` calls for the plain version shape only | Fixed. A new row measures versions with a 64-byte CID, an Arweave ID and a 256-byte label: 74,337 gas per version, about 225 in one call. |
+| publishing.md does not say to revoke a stolen key in a Safe transaction of its own | Fixed. In one batch, a record or a seal by the key makes the Safe's seal revert, and the revocation with it; publishing.md says so. |
+| SECURITY.md's stolen-key rows do not say that a release header the key wrote stays | Fixed. A new row says that no function changes or clears a release header, also after the key is revoked. |
+| README.md, deployments.md and REVIEWING.md say the browser checks each record before showing it | Fixed. The 6529.io server builds the pages from records it checked. The browser checks each image, and each subject's current version when the visitor presses Verify. |
+
 ## Community reports of 6 December 2026
 
 After the call for review of 5 December 2026, david-6529 opened

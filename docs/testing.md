@@ -11,9 +11,10 @@ and a fork test publishes through a real Safe on a mainnet fork.
 forge test
 ```
 
-The full suite runs 211 tests, including the stateful invariants at 256 runs of 128 calls each.
-It skips the Safe fork tests unless `FORK_RPC_URL` is set. On 4 December 2026 it took 63 seconds
-on a 48-thread Windows machine. The invariants take most of that time; to skip them:
+The full suite runs 217 tests, including the stateful invariants at 256 runs of 128 calls each.
+Without `FORK_RPC_URL` it skips the 4 Safe fork tests, which Forge reports as 1 skipped test. On
+6 December 2026 all 217 passed in 67 seconds on a 48-thread Windows machine. The invariants take
+most of that time; to skip them:
 
 ```bash
 forge test --no-match-test "^invariant_"

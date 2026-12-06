@@ -40,8 +40,8 @@ registry (REG-1). Each subject has numbered versions, and `expectedVersion` stop
 from racing on the same subject (PUB-5). Releases carry a manifest hash and an exact record count
 (REL-3, REL-6).
 
-The cost is one deployment per institution: 5,222,404 gas on Anvil under the Osaka rules
-([gas.md](gas.md#whole-transactions)).
+The cost is one deployment per institution, whose gas [gas.md](gas.md#whole-transactions) gives
+under the Osaka rules.
 
 ## Ownership in two steps, and no renounce
 
@@ -202,7 +202,7 @@ and reads them back with `EXTCODECOPY` (REG-5).
 
 Under the Osaka rules, deployed code costs 200 gas a byte. A new 32-byte storage word costs
 22,100 gas, about 690 gas a byte. The measured whole cost was 223 gas a byte for a 21,984-byte
-document ([gas.md](gas.md#estimate-the-network-museums-first-release)). Each data contract starts
+document ([gas.md](gas.md#execution-only)). Each data contract starts
 with a STOP byte, so a call to it halts before it runs the stored bytes. It holds at most 24,575
 bytes, the EIP-170 code size limit less that byte. Deployed code cannot be changed, and none of
 it runs, so the bytes stay as written.

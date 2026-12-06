@@ -13,6 +13,15 @@ No change to the contract; the runtime code hash stays `0x8db7…b958`.
   2004 (#25). design.md says why the unchanged-record test compares labels by their hashes, and
   [review-dispositions.md](docs/security/review-dispositions.md) records the reports of
   6 December 2026.
+- [gas.md](docs/gas.md): the Museum's catalog under the Osaka rules, from a replay of its Sepolia
+  transactions on an Anvil fork, in place of the estimate for an older catalog; the largest schema
+  document one `registerSchema` transaction stores; the deletion figures with a non-zero reason
+  digest, and a row for the largest version shape, which `test/Gas.t.sol` measures.
+  [development.md](docs/development.md#toolchain) records the check of solc 0.8.37 against
+  Solidity's known bugs. [deploying.md](docs/deploying.md) checks the owner Safe's modules, guard
+  and fallback handler, and reads the chain ID from the release record. publishing.md,
+  SECURITY.md, README.md, deployments.md, REVIEWING.md, design.md, integrators.md and testing.md
+  take the review of 6 December 2026 that review-dispositions.md records.
 
 - [deployments.md](docs/deployments.md) and `deployments/sepolia-v1.0.0-beta.3.json`: the Museum's
   catalog is on a Sepolia registry of `v1.0.0-beta.3`,
