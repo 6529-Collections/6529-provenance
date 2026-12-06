@@ -41,8 +41,8 @@ them using [CIDOC CRM](https://cidoc-crm.org/) or [Linked Art](https://linked.ar
 
 ## See it
 
-The 6529 Network Museum's catalog is the first record: 4,543 versions of 3,478 subjects, in
-six releases of a registry on the Sepolia test network.
+The 6529 Network Museum's catalog is the first record: 4,583 versions of 3,478 subjects, in
+eight releases of a registry on the Sepolia test network.
 [6529.io/museum/network](https://6529.io/museum/network) shows the catalog with a reader of its
 own. The 6529.io server builds the pages from records it has checked against the chain. Your
 browser checks each image against its hash before showing it, and checks each subject's current
@@ -50,8 +50,8 @@ version against the chain when you press Verify. Since 5 December 2026 the page 
 registry.
 The verify script in
 [6529-provenance-app](https://github.com/6529-Collections/6529-provenance-app#check-the-live-release-yourself)
-checks a whole release from the chain and IPFS: for release 6, all 65 records and 6,402 files
-([deployments.md](docs/deployments.md#release-6)).
+checks a whole release from the chain and IPFS: for release 8, all 14 records and 6,436 files
+([deployments.md](docs/deployments.md#release-8)).
 
 **Status:** release `v1.0.0-beta.3` runs on Sepolia only, while the community tests it. It has not
 been audited, and no audit is planned: it moves no money, each registry has one owner, and an owner
