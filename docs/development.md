@@ -55,7 +55,7 @@ and to the Yul helpers the compiler generates. Each of the three assembly blocks
 names Solidity variables. Reading the source cannot rule out the generated helpers. An outside
 review compiled the registry with 0.8.38 and with 0.8.39 and reported the same runtime and creation
 code as the 0.8.37 build, apart from the metadata hash
-([review-dispositions.md](security/review-dispositions.md#420s-review-of-6-december-2026)).
+([review-dispositions.md](security/review-dispositions.md#a-community-review-of-6-december-2026)).
 
 The deployed bytecode depends on all of the compiler settings above and on every byte of the
 source, comments included, through the metadata hash. Changing any of them changes the CREATE2

@@ -3,9 +3,9 @@
 Every finding an external review makes about this repository is fixed, or has a row that says why
 it stays and who can change it.
 
-## 420's review of 6 December 2026
+## A community review of 6 December 2026
 
-On 6 December 2026, 420 posted an AI-assisted review on 6529.io. Its notes on this repository
+On 6 December 2026, a community review was posted on 6529.io. Its notes on this repository
 read contract commit `fc53b3b`, whose `src/`, `script/`, `test/` and `foundry.toml` are those of
 `v1.0.0-beta.3`, and one note read the 6529.io Museum page. None needs a contract change, and the
 runtime code hash stays `0x8db7…b958`.
@@ -31,10 +31,10 @@ runtime code hash stays `0x8db7…b958`.
 
 ## Community reports of 6 December 2026
 
-After the call for review of 5 December 2026, david-6529 opened
-[issue #25](https://github.com/6529-Collections/6529-provenance/issues/25), and Firehat posted two
-AI reviews of `v1.0.0-beta.3` in the 6529 Network Museum wave. None needs a contract change, and
-the runtime code hash stays `0x8db7…b958`.
+After the call for review of 5 December 2026, a community member opened
+[issue #25](https://github.com/6529-Collections/6529-provenance/issues/25), and two community
+reviews of `v1.0.0-beta.3` were posted in the 6529 Network Museum wave. None needs a contract
+change, and the runtime code hash stays `0x8db7…b958`.
 
 | Finding | Disposition |
 | --- | --- |
@@ -66,12 +66,12 @@ beta.1 registry stays as its operator wrote it. The beta.3 registry's record has
 `secondCheck` records that the values were recomputed in two clones on one machine, with no second
 person.
 
-## HugoFaz's comments of 1 December 2026
+## Community comments of 1 December 2026
 
-HugoFaz, who runs a second reader, sent four points to settle before mainnet, since a registry
-cannot be upgraded. They were read against contract commit `a1b4e6f`. Three are contract changes,
-made in the build for the next release candidate; the fourth is a fix to `publishing.md`. The
-beta.1 Sepolia registry keeps its records and that build's rules.
+A community member who runs a second reader sent four points to settle before mainnet, since a
+registry cannot be upgraded. They were read against contract commit `a1b4e6f`. Three are contract
+changes, made in the build for the next release candidate; the fourth is a fix to `publishing.md`.
+The beta.1 Sepolia registry keeps its records and that build's rules.
 
 | Finding | Disposition |
 | --- | --- |
