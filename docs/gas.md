@@ -2,9 +2,11 @@
 
 Under the Osaka rules that mainnet runs today, publishing a new record in a batch costs about
 154,000 gas, or about 223,000 with a 55-byte label. A new version of an existing record costs
-about 117,000. The 6529 Network Museum's first release, deployment included, comes to an
-estimated 104 million gas: 0.104 ether at a base fee of 1 gwei, 1.04 ether at 10 gwei. Under the
-Glamsterdam rules, which Sepolia runs, the same records cost about 4.1 to 4.5 times as much
+about 117,000. The 6529 Network Museum's catalog went onto its Sepolia registry through a Safe:
+the deployment, the registrations and 3,467 records in release 1. Replayed under the Osaka rules,
+those transactions used 651,500,645 gas, about 0.65 ether at a base fee of 1 gwei and 6.5 ether at
+10 gwei ([The Network Museum's catalog](#the-network-museums-catalog)). Under the Glamsterdam
+rules, which Sepolia runs, the same Safe transactions used 4.0 to 4.5 times as much
 ([Under Glamsterdam](#under-glamsterdam)).
 
 ## How the figures were measured
@@ -24,12 +26,14 @@ registry directly. The compiler target and the execution rules are separate sett
 - The registry is compiled for Cancun (`evm_version` in `foundry.toml`), the bytecode that is
   deployed on every chain.
 - `gas_bench.py` executes that bytecode on an Anvil node set to Osaka, the rules mainnet has run
-  since the Fusaka fork of 3 December 2025. It last ran on 4 December 2026, on the current code.
+  since the Fusaka fork of 3 December 2025. It last ran on 6 December 2026, on the current code.
 - `forge test` executes with the compiler target, Cancun. Osaka changes no opcode or storage cost
-  these calls use: on 4 December 2026 every figure in `Gas.t.sol` was the same with
+  these calls use: on 6 December 2026 every figure in `Gas.t.sol` was the same with
   `--evm-version osaka`.
 
 The Glamsterdam figures were measured on Sepolia, including transactions sent through a Safe.
+The Osaka figures for the Museum's catalog come from those Sepolia transactions, replayed on an
+Anvil fork ([The Network Museum's catalog](#the-network-museums-catalog)).
 
 ## Whole transactions
 
@@ -52,6 +56,16 @@ Per record in a batch, that is about 223,000 gas for a new subject with a label,
 one, and 117,000 for a new version. Ethereum caps a transaction at 16,777,216 execution gas
 (EIP-7825). [publishing.md](publishing.md#batch-size) turns these figures into batch sizes.
 
+The cap also bounds a schema document stored on-chain. The largest document one `registerSchema`
+transaction stores, sent straight to the registry with a gas limit of 16,777,216, is 72,569 bytes
+with no CID, and 72,268 bytes with a 36-byte CID. One byte more runs out of gas. These figures come
+from a binary search on 6 December 2026, on an Anvil node set to Osaka. Each attempt used a 15-byte
+literal, a Keccak-256 document hash and a document with no zero byte, as no JSON text has, with
+one schema already registered. They are limits for those inputs: the 72,569-byte transaction used 16,777,148
+gas, and a literal longer than 31 bytes, up to the 128 the registry takes, stores more words and
+lowers the limit. Sent through a Safe, the largest document is smaller by the
+Safe's own cost, which was not measured.
+
 ## Execution only
 
 From cold storage, with the CALL itself:
@@ -65,20 +79,29 @@ From cold storage, with the CALL itself:
 | Publish 50 new subjects with labels | 10,882,638 | 11,100,000 |
 | `openRelease` | 204,596 | 209,000 |
 | `sealRelease`, which writes `sealedBy` to a new word | 47,985 | 49,000 |
-| `deleteVersion`, with its deletion record, before refunds | 117,696 | 120,000 |
-| `deleteSubject` over 200 versions not yet deleted, per version, before refunds | 17,886 | 18,300 |
-| `deleteSubject` over 199 deleted versions above 1 live, per deleted version, fixed and live costs included | 2,763 | 2,850 |
-| `deleteSubject` after every version was deleted, for any number of versions | 66,221 | 68,000 |
+| `deleteVersion`, with its deletion record, before refunds | 137,596 | 140,500 |
+| `deleteVersions` over 200 versions with a 64-byte CID, an Arweave ID and a 256-byte label, per version, before refunds | 74,337 | 75,900 |
+| `deleteSubject` over 200 versions not yet deleted, per version, before refunds | 17,986 | 18,400 |
+| `deleteSubject` over 199 deleted versions above 1 live, per deleted version, fixed and live costs included | 2,863 | 2,920 |
+| `deleteSubject` after every version was deleted, for any number of versions | 86,121 | 88,000 |
 | `current` over 199 deleted versions above 1 live, per deleted version, fixed costs included | 2,562 | 2,620 |
 | `findCurrent` over a window of 50 deleted versions, per version read, fixed costs included | 2,514 | 2,570 |
 | `registerSchema` with a 21,984-byte document stored on-chain | 4,896,632 | 5,000,000 |
 | `supportsInterface`, called from another account | 3,646 | 3,750 |
 
-Every row was measured on 4 December 2026 on the current code, with
+Every row was measured on 6 December 2026 on the current code, with
 `forge test --match-path test/Gas.t.sol -vv` under Foundry 1.7.1, which prints each figure. The
 whole-transaction table was measured the same day on the same code, 23,573 bytes of runtime
-code. Against release `v1.0.0-beta.2`, every row of the execution table is the same, and so is
-every row of the whole-transaction table but the deployment, which costs 4,322 gas more.
+code.
+
+Each deletion row passes a non-zero reason digest, as a real deletion does, and the deletion
+record then writes its digest to a word of its own. With a zero digest the same calls cost about
+19,900 gas less, which is how these rows were measured until 6 December 2026: 117,696 for
+`deleteVersion` and 66,221 for `deleteSubject` after every version was deleted.
+
+On 4 December 2026, with those zero digests, every row of the execution table was the same
+against release `v1.0.0-beta.2`. So was every row of the whole-transaction table but the
+deployment, which costs 4,322 gas more.
 `freeze` and `declareSuccessor` cost 33 gas more each in `forge test --gas-report`, for the check
 that keeps the freeze time from being 0 (rule AUT-4). Against release `v1.0.0-beta.1`, each
 record costs 59 gas more, for the check on `effectiveAt` (rule PUB-2), and the deployment 36,126
@@ -94,14 +117,18 @@ most of `deleteVersion`'s cost.
 
 `deleteSubject` reads versions from the newest down to the oldest live one. In the measurement no
 deleted version sits above a live one, and each version has a 36-byte CID and no label or Arweave
-ID. For that shape, 17,886 gas per version puts the limit at about 930 versions in one call,
+ID. For that shape, 17,986 gas per version puts the limit at about 930 versions in one call,
 under the transaction gas cap, which counts gas before refunds. With a 10% margin for the call's
-fixed costs and the Safe, plan on about 840. A label or an Arweave ID adds words to clear, so plan
-on fewer versions per call when a history has them.
+fixed costs and the Safe, plan on about 840.
 
-Each deleted version above the oldest live one adds a read, 2,763 gas or less in
-`test_Gas_DeleteSubjectPerDeletedVersionRead`. At that rate about 6,000 deleted versions above a
-live one fill the cap, and about 5,400 with the same 10% margin, however few versions are live.
+A label or an Arweave ID adds words to clear. For the largest version a publisher can write, with
+a 64-byte CID, an Arweave ID and a 256-byte label, `deleteVersions` costs 74,337 gas per version
+in `test_Gas_DeleteVersionsLargestShape`. That puts the limit at about 225 versions in one call,
+and about 200 with the same 10% margin. `deleteSubject` clears the same words per version.
+
+Each deleted version above the oldest live one adds a read, 2,863 gas or less in
+`test_Gas_DeleteSubjectPerDeletedVersionRead`. At that rate about 5,850 deleted versions above a
+live one fill the cap, and about 5,250 with the same 10% margin, however few versions are live.
 Delete the live versions in ranges with `deleteVersions` first. Once every version is deleted,
 `deleteSubject` reads none, and its cost does not depend on the history's length.
 
@@ -117,31 +144,48 @@ reads one version. After a freeze nothing can be published, so that remedy is go
 gas for a window of 50 in `test_Gas_FindCurrentWindow`. A caller that needs a bounded cost pages
 through windows instead ([integrators.md](integrators.md#find-a-record)).
 
-## Estimate: the Network Museum's first release
+## The Network Museum's catalog
 
-This estimate applies the Osaka per-record figures above to the Museum's records at commit
-[`3926d78f`](https://github.com/6529-Collections/6529networkmuseum/tree/3926d78faacf67a62b8d9b48e15d26c43b52eae9), plus an accession then in preparation:
+The Museum's catalog went onto its Sepolia registry ([deployments.md](deployments.md)) in 105
+transactions: the deployment, then 104 Safe transactions. On 6 December 2026 each was sent again
+with its original input, to an Anvil node that forked Sepolia at block 12,271,231, the block
+before the deployment, and ran the Osaka rules:
 
-| Part | Count | Gas |
-| --- | ---: | ---: |
-| Entities with labels | 152 | about 33.9 million |
-| Relations, accession records and observations, without labels | 348 | about 53.7 million |
-| Governance, policy and program records, once they have envelopes | about 25 | about 3.9 million |
-| Registrations: 1 canonicalization, 18 record types, 18 schemas by hash and CID | 37 | about 6.7 million |
-| Deployment, release open and seal | | about 5.4 million |
-| **Total** | | **about 104 million** |
+```bash
+anvil --fork-url https://sepolia.gateway.tenderly.co --fork-block-number 12271231 --hardfork osaka --auto-impersonate
+```
 
-Storing the 18 schema documents on-chain as well (114,673 bytes of canonical JSON) adds about 26
-million gas, at the 223 gas per byte measured for the 21,984-byte document.
+The transactions went in their order on Sepolia, from their original senders, each with a gas
+limit of 16,777,216. The Safe's transactions at nonces 138 to 242 kept their original signatures.
+They include nonce 221, the beta.1 registry's successor declaration, which the table leaves out.
+Every transaction succeeded, and none emitted the Safe's `ExecutionFailure`. The registry then
+held 4,478 versions of 3,476 subjects in 5 releases, as on Sepolia:
 
-At a base fee of 1 gwei, 104 million gas costs 0.104 ether, and at 10 gwei, 1.04 ether. The
-release needs about 8 transactions at the batch sizes in
-[publishing.md](publishing.md#batch-size).
+| Transactions | Count | Records | Gas under Osaka, replayed | Gas used on Sepolia |
+| --- | ---: | ---: | ---: | ---: |
+| Deploy, through the CREATE2 factory | 1 | | 5,237,447 | 37,015,619 |
+| Registrations: 3 canonicalizations, 9 record types, 9 schemas by hash and CID | 2 | | 3,074,821 | 13,642,921 |
+| Release 1: open, 3,467 new subjects, seal | 81 | 3,467 | 643,188,377 | 2,859,586,537 |
+| **Deployment, registrations and release 1** | 84 | 3,467 | **651,500,645** | 2,910,245,077 |
+| Release 2: 204 second versions, 2 new subjects | 4 | 206 | 32,729,198 | 138,329,958 |
+| Release 3: 728 later versions | 13 | 728 | 108,223,409 | 453,018,569 |
+| The 9 profile V1.3 schemas, by hash and CID | 1 | | 1,832,640 | 8,175,180 |
+| Release 4: 6 second versions, 7 new subjects | 1 | 13 | 2,818,008 | 12,202,728 |
+| Release 5: 64 later versions | 2 | 64 | 9,893,707 | 41,267,827 |
+| **All** | 105 | 4,478 | **806,997,607** | 3,563,239,339 |
 
-A later release that adds about 28 new subjects and changes about 15 records costs about 7
-million gas, in one transaction. That holds only if the Museum's records stop embedding release
-review data in every payload. Today each release changes about 350 payloads, which would mean
-about 350 new versions per release ([SCOPE.md](history/SCOPE.md), section 0.4).
+Release 1 cost 185,517 gas per record under Osaka. That figure includes the Safe and
+MultiSendCallOnly, the release's opening and seal, and each record's own label and CID. The
+per-record figures at the top of the page call the registry directly, with one record shape each.
+Release 1's 45-record Safe transactions used about 8,076,000 gas each, under half the cap. At
+185,517 gas per record, about 81 records fit in 90% of the cap, and release 1 would need about 43
+transactions in place of 81.
+
+The catalog now has 3,476 subjects, 9 more than release 1 carried. Published as one first release
+on a new registry, at release 1's rate per record, it comes to about 653 million gas with the
+deployment and registrations. That is about 0.65 ether at a base fee of 1 gwei, and 6.5 ether at
+10 gwei. The figure is an estimate built on the measured 651,500,645. Storing a schema document
+on-chain adds about 223 gas per byte, the rate measured for the 21,984-byte document.
 
 ## Under Glamsterdam
 
@@ -181,7 +225,8 @@ of each.
 | `openRelease`, execution | 204,596 | 931,187 |
 | Deployment of release `v1.0.0-beta.1` (23,406 bytes of runtime code) | 5,190,600 | 36,757,278 |
 
-From these figures the Museum's first release comes to about 470 million gas under these rules.
+The Museum's deployment, registrations and release 1 used 2,910,245,077 gas on Sepolia, 4.47 times
+the same transactions under Osaka ([The Network Museum's catalog](#the-network-museums-catalog)).
 State gas does not count against the 16,777,216 cap, so the block gas limit bounds a batch. One
 simulated `publish` of 250 new subjects used 170,475,881 gas on Sepolia
 ([publishing.md](publishing.md#batch-size)).

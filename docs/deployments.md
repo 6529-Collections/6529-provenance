@@ -9,9 +9,11 @@ registry runs on Ethereum mainnet, and nothing here is audited.
 
 Demo: [6529.io/museum/network](https://6529.io/museum/network) is a Sepolia test preview with a
 registry reader and record verifier of its own. It copies the toolkit's code for the file index,
-CID parsing and the IIIF, LIDO and Linked Art exports. The browser checks each record it shows
-against the chain, and each image against the release's file index, before showing it. Since
-5 December 2026 the page reads this registry. On 6 December 2026 its `version` meta tag named
+CID parsing and the IIIF, LIDO and Linked Art exports. The 6529.io server builds the pages from
+records it has checked against the chain. The visitor's browser checks each image against the
+release's file index before showing it, and checks each subject's current version against the
+chain when the visitor presses Verify. Since 5 December 2026 the page reads this registry. On
+6 December 2026 its `version` meta tag named
 [`6529seize-frontend` commit `288bbac`](https://github.com/6529-Collections/6529seize-frontend/blob/288bbac46f2cafb23c702054d9dbbd6f75c70b48/lib/museum/onchain/constants.ts),
 whose reader names this registry. After release 5, its Verify read "Verified 3,476 of 3,476
 records", one for each subject.

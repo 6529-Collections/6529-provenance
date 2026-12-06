@@ -36,6 +36,27 @@ about 60 lines between them. They are written here so that an auditor reads ever
 | Sigstore | 4.5.1, in `requirements-sigstore.in`, installed with hashes from `requirements-sigstore.txt` | Checks the Medusa download, nightly |
 | 6529 Writer | 0.10.0, pinned in `.github/workflows/writing.yml` | The writing check. Install it with `pip install "git+https://github.com/6529-Collections/6529-writer@v0.10.0"`. |
 
+On 6 December 2026 the pinned compiler was checked against Solidity's list of known bugs:
+[`bugs_by_version.json`](https://github.com/ethereum/solidity/blob/bd3995f1353686c2e9d421af814ee437597f4351/docs/bugs_by_version.json),
+read for 0.8.37, and the conditions of each bug in
+[`bugs.json`](https://github.com/ethereum/solidity/blob/bd3995f1353686c2e9d421af814ee437597f4351/docs/bugs.json),
+both at Solidity commit `bd3995f`. The list names four bugs for 0.8.37:
+
+| Bug | Severity | Fixed in | Applicability to this build |
+| --- | --- | --- | --- |
+| `ABIDecodeStaticArrayMemoryAliasing` | `very low` | no release; `bugs.json` names 0.9.0, which drops ABI coder v1 | It needs ABI coder v1. Solidity 0.8 uses v2 unless a file selects v1, and no file under `src/` does. |
+| `OverlappingRecursiveStorageStructCopyCorruption` | `medium` | 0.8.39 | It needs a recursive struct: one that holds an array of its own type, or an array of another struct that refers back to it. No struct under `src/` refers back to itself, directly or through another struct. |
+| `OverlappingRecursiveStorageStructCopyCorruptionViaIR` | `medium` | 0.8.39 | It needs `via_ir`, which is off. |
+| `YulOptimizerKnowledgeBaseStaleBookkeeping` | `low` | 0.8.38 | See below. |
+
+The optimizer is on, which turns on the Yul optimizer, so the last bug's condition holds. With
+`via_ir` off, `bugs.json` limits it to inline assembly that names no Solidity variable or function,
+and to the Yul helpers the compiler generates. Each of the three assembly blocks in `SSTORE2.sol`
+names Solidity variables. Reading the source cannot rule out the generated helpers. An outside
+review compiled the registry with 0.8.38 and with 0.8.39 and reported the same runtime and creation
+code as the 0.8.37 build, apart from the metadata hash
+([review-dispositions.md](security/review-dispositions.md#420s-review-of-6-december-2026)).
+
 The deployed bytecode depends on all of the compiler settings above and on every byte of the
 source, comments included, through the metadata hash. Changing any of them changes the CREATE2
 address.
