@@ -132,7 +132,7 @@ tell the builds apart. The Sepolia Museum registry stays on `v1.0.0-beta.1` and 
 - Gas: each published record costs 59 gas more, and the deployment 31,804 more
   ([gas.md](docs/gas.md)). No gas ceiling changed. Storage layout and events are unchanged.
 - [review-dispositions.md](docs/security/review-dispositions.md) records the three contract
-  points of HugoFaz's comments of 1 December 2026 as fixed, and
+  points of the community comments of 1 December 2026 as fixed, and
   [publishing.md](docs/publishing.md#correct-a-subjects-record-type) gives the steps to correct a
   record type.
 
@@ -140,8 +140,8 @@ tell the builds apart. The Sepolia Museum registry stays on `v1.0.0-beta.1` and 
 
 - [publishing.md](docs/publishing.md) puts a release's registrations before `openRelease`, which
   reverts on a first release otherwise.
-  [review-dispositions.md](docs/security/review-dispositions.md) records HugoFaz's three contract
-  points for the next release candidate.
+  [review-dispositions.md](docs/security/review-dispositions.md) records the three contract points
+  of the community comments of 1 December 2026, for the next release candidate.
 - The `DCO` check is GitHub's DCO app, as in `6529seize-frontend`. `tools/check_dco.py`, its tests
   and its CI job are gone.
 - `deployments/sepolia-v1.0.0-beta.1.json`: the release record of the Sepolia Museum registry.
