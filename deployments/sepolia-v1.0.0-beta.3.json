@@ -590,6 +590,129 @@
       "subjectCount": 3478
     }
   },
+  "release7": {
+    "profile": "PRV_PROFILE_V1.2 (draft)",
+    "records": 26,
+    "sealed": true,
+    "newSubjects": 0,
+    "content": "The Museum's catalog at Museum commit b5f884e, which answers an outside review: 21 records of lot 6529NM.2026.005 whose evidence gives the restored review receipt's size, SHA-256 and CID; the standards essay's corrected text; a dated status note on the two pages of the earlier contract plan; the research project that cites the essay; and the Permanent Pepe program record, whose cited file writes the mint price as a decimal string. 3 second, 1 third and 22 fourth versions, all updates.",
+    "byReason": {
+      "update": 26
+    },
+    "byRecordType": {
+      "PRV_ENTITY": 9,
+      "PRV_OBSERVATION": 6,
+      "PRV_RIGHTS": 6,
+      "PRV_DOCUMENT": 3,
+      "PRV_DECISION": 2
+    },
+    "byStatus": {
+      "active": 26
+    },
+    "payloadBytes": 308352,
+    "manifestCid": "bafkreico7yqfigt25pazenmuez2ltw4pq77xm56zc3s3j4cvigxfen7o3i",
+    "manifestKeccak256": "0x0f70dacb15efdabfc5e452288dce17de991fbe53cf45d588ae4865f79af881f4",
+    "manifestBytes": 8354,
+    "rootCid": "bafybeieapassxlitslkig6d6gkvh6pbkvx3cxcunn4z26hbqqybol5cnta",
+    "rootCidIs": "the file index of the catalog's files: 6,428 paths, 407,602,689 bytes counted path by path, and 6,175 distinct CIDs; the index is a 1,554,334-byte UnixFS file under a dag-pb root, with raw leaves and 1 MiB chunks",
+    "sourceCommit": "6529-Collections/6529networkmuseum b5f884e00cea3022f276a842fb102f427314e6ad (catalog 6529NM-PUBCAT-b5f884e00cea3022f276a842fb102f427314e6ad)",
+    "label": "6529 Network Museum catalog 6529NM-PUBCAT-b5f884e, profile V1.2, release 7",
+    "firstSequence": 4544,
+    "time": [
+      "2026-12-06T17:09:12Z",
+      "2026-12-06T17:09:12Z"
+    ],
+    "pinning": "By the operator's record, 6529's IPFS service pins the 26 payloads, the manifest, the file index and the 39 files whose bytes no earlier release pinned, and each of these 67 items was read back and matched its CID.",
+    "signing": "As for releases 1 to 6: two of the Safe's three owners signed the Safe transaction, and the deployer key submitted it.",
+    "safeNonces": [
+      245,
+      245
+    ],
+    "steps": [
+      {
+        "step": "records 1 to 26, open release 7, seal release 7",
+        "transaction": "0xe983fd048a5edf16e7f4c71443c60d6b547e307dd1f38c343254c2b70e82a973",
+        "block": 12283516,
+        "gasUsed": 18608122,
+        "records": 26
+      }
+    ],
+    "gasUsedTotal": 18608122,
+    "checks": [
+      {
+        "tool": "@6529-collections/provenance-core v0.5.5 (6529-Collections/6529-provenance-app 1a749345783246e27b9795269459558f5f6ab036), examples/verify-release.mjs --files",
+        "endpoint": "https://sepolia.gateway.tenderly.co",
+        "block": 12283529,
+        "result": "OK. Release 7: 26 records, sealed; 26 of 26 versions match their digest, canonical form and CID; index verified; 6428 of 6428 files match their size, SHA-256 and CID (407602689 bytes). At the same block, RELEASE=6, 5, 4, 3, 2 and 1 OK (65, 64, 13, 728, 206 and 3467 versions)."
+      }
+    ],
+    "after": {
+      "releaseCount": 7,
+      "openRelease": 0,
+      "sequenceCount": 4569,
+      "subjectCount": 3478
+    }
+  },
+  "release8": {
+    "profile": "PRV_PROFILE_V1.2 (draft)",
+    "records": 14,
+    "sealed": true,
+    "newSubjects": 0,
+    "content": "The Museum's catalog at Museum commit d84a3b6: the 11 texts on outside standards the Museum adopts filed as adopted_standard and the Casey Reas account as report (ext.6529networkmuseum.document_class); links in the Museum's statement; and a plain one-line summary on the lot .001 field correction. 14 second versions, all updates.",
+    "byReason": {
+      "update": 14
+    },
+    "byRecordType": {
+      "PRV_DOCUMENT": 13,
+      "PRV_DECISION": 1
+    },
+    "byStatus": {
+      "active": 14
+    },
+    "payloadBytes": 31793,
+    "manifestCid": "bafkreig5eujalen4dhqflkz7dpjmynygyned7uok7ja6wcl5ivlwuaevw4",
+    "manifestKeccak256": "0x1ae37076537dd4b3e44c916b1522b3924b72aa1b75ced0e52ce9759e69ba01d8",
+    "manifestBytes": 4646,
+    "rootCid": "bafybeidq2awynk56vnnz6hikhkltnvgm6nga5pk5q6j6lusk3oelgavmem",
+    "rootCidIs": "the file index of the catalog's files: 6,436 paths, 407,646,121 bytes counted path by path, and 6,183 distinct CIDs; the index is a 1,555,943-byte UnixFS file under a dag-pb root, with raw leaves and 1 MiB chunks",
+    "sourceCommit": "6529-Collections/6529networkmuseum d84a3b650b7293694130ad922ba9a9b7f53bae8a (catalog 6529NM-PUBCAT-d84a3b650b7293694130ad922ba9a9b7f53bae8a)",
+    "label": "6529 Network Museum catalog 6529NM-PUBCAT-d84a3b6, profile V1.2, release 8",
+    "firstSequence": 4570,
+    "time": [
+      "2026-12-06T18:35:24Z",
+      "2026-12-06T18:35:24Z"
+    ],
+    "pinning": "By the operator's record, 6529's IPFS service pins the 14 payloads, the manifest, the file index and the 14 files whose bytes no earlier release pinned, and each of these 30 items was read back and matched its CID.",
+    "signing": "As for releases 1 to 7: two of the Safe's three owners signed the Safe transaction, and the deployer key submitted it.",
+    "safeNonces": [
+      246,
+      246
+    ],
+    "steps": [
+      {
+        "step": "records 1 to 14, open release 8, seal release 8",
+        "transaction": "0xb0517338d8cfc4e425e9de4e704042b6e70148764ed5f326da560aa033abb4d7",
+        "block": 12283903,
+        "gasUsed": 11987264,
+        "records": 14
+      }
+    ],
+    "gasUsedTotal": 11987264,
+    "checks": [
+      {
+        "tool": "@6529-collections/provenance-core v0.5.5 (6529-Collections/6529-provenance-app 1a749345783246e27b9795269459558f5f6ab036), examples/verify-release.mjs --files",
+        "endpoint": "https://sepolia.gateway.tenderly.co",
+        "block": 12283930,
+        "result": "OK. Release 8: 14 records, sealed; 14 of 14 versions match their digest, canonical form and CID; index verified; 6436 of 6436 files match their size, SHA-256 and CID (407646121 bytes). At the same block, RELEASE=7, 6, 5, 4, 3, 2 and 1 OK (26, 65, 64, 13, 728, 206 and 3467 versions)."
+      }
+    ],
+    "after": {
+      "releaseCount": 8,
+      "openRelease": 0,
+      "sequenceCount": 4583,
+      "subjectCount": 3478
+    }
+  },
   "schemaRegistrations": [
     {
       "profile": "PRV_PROFILE_V1.3 (draft)",
