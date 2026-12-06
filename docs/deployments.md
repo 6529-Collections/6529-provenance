@@ -718,7 +718,9 @@ files: 6444 of 6444 match their size, SHA-256 and CID (407736804 bytes)
 OK: release 9 checked, of the registry's 9
 ```
 
-Block 12,284,910 was then the finalized block. At that block, run without `RELEASE`, it checked all nine releases and printed `OK: 9 of the registry's 9 releases checked`. Toolkit `v0.5.5`, run for each release as for the earlier ones, printed `OK` for releases 9 to 1 at the same block.
+Block 12,284,910 was then the finalized block. At that block, run without `RELEASE`, it checked all
+nine releases and printed `OK: 9 of the registry's 9 releases checked`. Toolkit `v0.5.5`, run for
+each release as for the earlier ones, printed `OK` for releases 9 to 1 at the same block.
 
 ### Profile V1.3 schemas
 
