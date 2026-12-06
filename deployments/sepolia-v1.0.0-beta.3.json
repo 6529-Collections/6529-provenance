@@ -713,6 +713,69 @@
       "subjectCount": 3478
     }
   },
+  "release9": {
+    "profile": "PRV_PROFILE_V1.2 (draft)",
+    "records": 21,
+    "sealed": true,
+    "newSubjects": 1,
+    "content": "The Museum's catalog at Museum commit 3f5f3e1: an independent flash review of the MAX PAIN animation, published as the technical_analysis observation 6529NM.2026.004.FLASH-01, after which the Museum set the animation's size cap at 448 CSS pixels; and the Chromie Squiggle #6529 texts, which say the object page runs the live work first. 19 second versions and 1 third version, all updates, and 1 new subject. The revision summaries of 6529NM-DOC-0190, 6529NM-DOC-0191, 6529NM-DOC-0194 and 6529NM-DOC-0198 give the cap as 480 CSS pixels; their texts give 448.",
+    "byReason": {
+      "update": 20,
+      "initial": 1
+    },
+    "byRecordType": {
+      "PRV_ENTITY": 8,
+      "PRV_RELATION": 6,
+      "PRV_DOCUMENT": 6,
+      "PRV_OBSERVATION": 1
+    },
+    "byStatus": {
+      "active": 21
+    },
+    "payloadBytes": 111365,
+    "manifestCid": "bafkreia2ch3q27tucdnh53c4padilvy7rptdpqubbgrdcdcrvcmyjxhn3y",
+    "manifestKeccak256": "0xc0434f8c10c4d5035bedbfab8f253e4cbd652a73be61e1342675b73b6e98cb53",
+    "manifestBytes": 6737,
+    "rootCid": "bafybeiawdnnujwlpna6xrlguykc52qjuvh7h4ldjjeagboybq2b6fk5pfa",
+    "rootCidIs": "the file index of the catalog's files: 6,444 paths, 407,736,804 bytes counted path by path, and 6,191 distinct CIDs; the index is a 1,557,755-byte UnixFS file under a dag-pb root, with raw leaves and 1 MiB chunks",
+    "sourceCommit": "6529-Collections/6529networkmuseum 3f5f3e1940ad1840470eebc35ae8c3eb56cb42a3 (catalog 6529NM-PUBCAT-3f5f3e1940ad1840470eebc35ae8c3eb56cb42a3)",
+    "label": "6529 Network Museum catalog 6529NM-PUBCAT-3f5f3e1, profile V1.2, release 9",
+    "firstSequence": 4584,
+    "time": [
+      "2026-12-06T22:17:12Z",
+      "2026-12-06T22:17:12Z"
+    ],
+    "pinning": "By the operator's record, 6529's IPFS service pins the 21 payloads, the manifest, the file index and the 25 files whose bytes no earlier release pinned, and each of these 48 items was read back and matched its CID.",
+    "signing": "As for releases 1 to 8: two of the Safe's three owners signed the Safe transaction, and the deployer key submitted it.",
+    "safeNonces": [
+      247,
+      247
+    ],
+    "steps": [
+      {
+        "step": "records 1 to 21, open release 9, seal release 9",
+        "transaction": "0xe8f4b6b51039b729f4da2f6e54331984930a76f8aae205c059825d31fa2ce3c8",
+        "block": 12284902,
+        "gasUsed": 15882663,
+        "records": 21
+      }
+    ],
+    "gasUsedTotal": 15882663,
+    "checks": [
+      {
+        "tool": "@6529-collections/provenance-core v0.7.2 (6529-Collections/6529-provenance-app bec0b1dade9bee78d71edd5910e82e3b37371150), examples/verify-release.mjs --files",
+        "endpoint": "https://sepolia.gateway.tenderly.co",
+        "block": 12284910,
+        "result": "OK. Release 9: 21 records, sealed; 21 of 21 versions match their digest, canonical form and CID; index verified; 6444 of 6444 files match their size, SHA-256 and CID (407736804 bytes). At the same block, run without RELEASE, all 9 releases OK; toolkit v0.5.5, run for each of releases 9 to 1, OK."
+      }
+    ],
+    "after": {
+      "releaseCount": 9,
+      "openRelease": 0,
+      "sequenceCount": 4604,
+      "subjectCount": 3479
+    }
+  },
   "schemaRegistrations": [
     {
       "profile": "PRV_PROFILE_V1.3 (draft)",
