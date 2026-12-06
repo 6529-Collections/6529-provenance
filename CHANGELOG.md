@@ -53,6 +53,9 @@ No change to the contract; the runtime code hash stays `0x8db7…b958`.
   testing.md: release 6 of the Museum's catalog, 65 records sealed on 6 December 2026: essay
   sections and summaries, the Museum's statement, a snapshot of the Museum Safe's signers, and the
   21 records whose receipt citation release 5 reduced to a hash.
+- [deployments.md](docs/deployments.md), `deployments/sepolia-v1.0.0-beta.3.json`, README.md and
+  testing.md: releases 7 and 8 of the Museum's catalog, 26 and 14 records sealed on 6 December 2026,
+  which answer a review of the Museum repository and of how 6529.io shows the About and Essays texts.
 
 ## 1.0.0-beta.3 (2026-12-04)
 

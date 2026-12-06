@@ -1,11 +1,11 @@
 # Deployments
 
 The 6529 Network Museum's catalog is on one Sepolia registry of release `v1.0.0-beta.3`, in
-six releases of the draft provenance profile V1.2. Release 1, sealed on 4 December 2026, holds the
+eight releases of the draft provenance profile V1.2. Release 1, sealed on 4 December 2026, holds the
 whole catalog: 3,467 records, each at version 1. [Releases 2 to 4](#release-2), all sealed on
 5 December 2026, hold 206, 728 and 13 records: later versions of the subjects that changed, and 9
-new subjects. [Releases 5 and 6](#release-5), both sealed on 6 December 2026, hold 64 and 65
-records: later versions, and 2 new subjects. No registry runs on Ethereum mainnet, and nothing here
+new subjects. [Releases 5 to 8](#release-5), all sealed on 6 December 2026, hold 64, 65, 26 and
+14 records: later versions, and 2 new subjects. No registry runs on Ethereum mainnet, and nothing here
 is audited.
 
 Demo: [6529.io/museum/network](https://6529.io/museum/network) is a Sepolia test preview with a
@@ -17,7 +17,7 @@ chain when the visitor presses Verify. Since 5 December 2026 the page reads this
 6 December 2026 its `version` meta tag named
 [`6529seize-frontend` commit `288bbac`](https://github.com/6529-Collections/6529seize-frontend/blob/288bbac46f2cafb23c702054d9dbbd6f75c70b48/lib/museum/onchain/constants.ts),
 whose reader names this registry. After release 6, its Verify read "Verified 3,478 of 3,478
-records", one for each subject.
+records", one for each subject; releases 7 and 8 add no subject.
 
 The content the registry points to is pinned on one service, 6529's IPFS node. The registry's
 hashes check a copy found anywhere else, but no copy is held outside 6529 yet, so the content stays
@@ -61,7 +61,7 @@ and no second machine, recomputed them.
 
 Release 1 is the Museum's catalog at Museum commit `fd33769`: every subject the catalog publishes,
 at its state at that commit, as version 1. A reader of the registry takes each subject's newest
-version across releases 1 to 6. The earlier versions of the subjects release 1 carries, and the
+version across releases 1 to 8. The earlier versions of the subjects release 1 carries, and the
 corrections between them, stay on the beta.1 registry, which this registry's declaration names as
 its predecessor.
 
@@ -535,6 +535,124 @@ OK
 
 Block 12,283,045 was then the finalized block. At that block, `RELEASE=5`, `RELEASE=4`,
 `RELEASE=3`, `RELEASE=2` and `RELEASE=1` printed `OK` for all 64, 13, 728, 206 and 3,467 versions.
+
+### Release 7
+
+Release 7 is the Museum's catalog at Museum commit `b5f884e`, which answers an outside review of the
+Museum repository. The Safe opened and sealed it at 17:09:12 UTC on 6 December 2026, in one Safe
+transaction. It holds 26 records, all `active` and all `update`: 3 second, 1 third and 22 fourth
+versions. By record type, 9 are entities, 6 observations, 6 rights records, 3 documents and 2
+decisions. After it, the registry holds 4,569 versions of 3,478 subjects. No registration was needed.
+
+| Records | Change |
+| ---: | --- |
+| 21 | The records of lot `6529NM.2026.005` that cite the review receipt of its intake commit. The Museum keeps the file in its tree again, so their evidence gives its size, SHA-256 and CID, the CID release 6 named |
+| 1 | The essay The Collection in Museum Standards, `6529NM-DOC-0530`, which drops a count from the earlier registry's second release and says where 6529.io checks records |
+| 2 | The two pages of the Museum's earlier plan for a contract of its own, `6529NM-DOC-0587` and `6529NM-DOC-0588`, which now open with a dated status note |
+| 1 | The research project `6529NM-RP-0005`, which cites the revised essay |
+| 1 | The program record `6529NM-AP-02`, which cites the program file with its mint price written as the decimal string "0.06529" |
+
+The build that made release 7 keeps a subject's current version when the build's only difference
+from it is an earlier `effective_at`. Release 6 dated two essays, `6529NM-DOC-0169` and
+`6529NM-DOC-0170`, at its own time, and without this rule each later release would republish them.
+
+- The manifest is `bafkreico7yqfigt25pazenmuez2ltw4pq77xm56zc3s3j4cvigxfen7o3i`, an 8,354-byte
+  JCS document (Keccak-256 `0x0f70dacb15efdabfc5e452288dce17de991fbe53cf45d588ae4865f79af881f4`).
+  The source commit is `b5f884e00cea3022f276a842fb102f427314e6ad`, and the label is "6529 Network
+  Museum catalog 6529NM-PUBCAT-b5f884e, profile V1.2, release 7".
+- The file index is `bafybeieapassxlitslkig6d6gkvh6pbkvx3cxcunn4z26hbqqybol5cnta`. It maps 6,428
+  paths, 407,602,689 bytes, to 6,175 distinct CIDs, in a 1,554,334-byte index with release 1's
+  layout. Against release 6's index it adds 27 paths and drops 1. The receipt, now in the Museum's
+  tree, names files of the lot's intake. The index gains the 25 of them that commits on the clone's
+  refs hold, and the earlier contract plan's two pages at commit `92966f2`. It drops the receipt's
+  copy under `at/f3bd0d8…/`.
+- The payloads come to 308,352 bytes. By the operator's record, 6529's IPFS service pins them, the
+  manifest, the file index and the 39 files whose bytes no earlier release pinned. Each of these 67
+  items was read back and matched its CID.
+
+| Step | Block | Transaction | Gas used |
+| --- | ---: | --- | ---: |
+| Safe: open release 7, records 1 to 26, seal release 7 | 12,283,516 | `0xe983fd048a5edf16e7f4c71443c60d6b547e307dd1f38c343254c2b70e82a973` | 18,608,122 |
+
+The transaction, at Safe nonce 245, was signed and sent as the earlier releases' were. With the
+toolkit at `v0.5.5`, set up as for [Release 2](#release-2):
+
+```bash
+SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co REGISTRY=0xD21b24aE64D82685B0752db11Fe6af473999A55C RELEASE=7 BLOCK=12283529 node examples/verify-release.mjs --files
+```
+
+On 6 December 2026 it printed:
+
+```text
+registry 0xD21b24aE64D82685B0752db11Fe6af473999A55C at block 12283529: build v1.0.0-beta.3
+release 7: 26 records, sealed true, manifest bafkreico7yqfigt25pazenmuez2ltw4pq77xm56zc3s3j4cvigxfen7o3i
+manifest: committed true, header CID match, reconciled true, 26 member rows, 26 matching locators, 0 problems
+versions: 26 of 26 match their digest, canonical form and CID
+pairs: 26 of 26 use the hash algorithm their canonicalization page names; manifest named
+index: verified (dag-pb CIDv1, raw leaves, 1 MiB chunks, 1554334 bytes, RFC 8785)
+files: 6428 of 6428 match their size, SHA-256 and CID (407602689 bytes)
+OK
+```
+
+Block 12,283,529 was then the finalized block. At that block, `RELEASE=6` to `RELEASE=1` printed
+`OK` for all 65, 64, 13, 728, 206 and 3,467 versions.
+
+### Release 8
+
+Release 8 is the Museum's catalog at Museum commit `d84a3b6`, with changes from a review of how the
+6529.io pages show the About and Essays texts. The Safe opened and sealed it at 18:35:24 UTC on
+6 December 2026, in one Safe transaction. It holds 14 records, all `active`, all `update` and all
+second versions: 13 documents and 1 decision. After it, the registry holds 4,583 versions of 3,478
+subjects. No registration was needed.
+
+| Records | Change |
+| ---: | --- |
+| 11 | The texts on the outside standards the Museum adopts, `6529NM-DOC-0573` to `6529NM-DOC-0575` and `6529NM-DOC-0577` to `6529NM-DOC-0584`, now filed as `adopted_standard` in `ext.6529networkmuseum.document_class`, apart from the standards the Museum wrote for its own work |
+| 1 | The account of the Casey Reas gift, `6529NM-DOC-0576`, now filed as `report` |
+| 1 | The Museum's statement, `6529NM-DOC-0595`, which links its ways to take part, the Collection and the rights guides to 6529.io pages and names the home page's Verify button |
+| 1 | The correction `6529NM.2026.001.FIELD-AMD-01`, which gains a plain one-line summary in `ext.6529networkmuseum.summary` |
+
+The classes and the summary come from two registers in the Museum's repository,
+`records/publication/about-classes.json` and `records/publication/record-summaries.json`, which the
+build reads.
+
+- The manifest is `bafkreig5eujalen4dhqflkz7dpjmynygyned7uok7ja6wcl5ivlwuaevw4`, a 4,646-byte
+  JCS document (Keccak-256 `0x1ae37076537dd4b3e44c916b1522b3924b72aa1b75ced0e52ce9759e69ba01d8`).
+  The source commit is `d84a3b650b7293694130ad922ba9a9b7f53bae8a`, and the label is "6529 Network
+  Museum catalog 6529NM-PUBCAT-d84a3b6, profile V1.2, release 8".
+- The file index is `bafybeidq2awynk56vnnz6hikhkltnvgm6nga5pk5q6j6lusk3oelgavmem`. It maps 6,436
+  paths, 407,646,121 bytes, to 6,183 distinct CIDs, in a 1,555,943-byte index with release 1's
+  layout. Against release 7's index it adds 8 paths, among them the two registers, and drops none.
+- The payloads come to 31,793 bytes. By the operator's record, 6529's IPFS service pins them, the
+  manifest, the file index and the 14 files whose bytes no earlier release pinned. Each of these 30
+  items was read back and matched its CID.
+
+| Step | Block | Transaction | Gas used |
+| --- | ---: | --- | ---: |
+| Safe: open release 8, records 1 to 14, seal release 8 | 12,283,903 | `0xb0517338d8cfc4e425e9de4e704042b6e70148764ed5f326da560aa033abb4d7` | 11,987,264 |
+
+The transaction, at Safe nonce 246, was signed and sent as the earlier releases' were. With the
+toolkit at `v0.5.5`, set up as for [Release 2](#release-2):
+
+```bash
+SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co REGISTRY=0xD21b24aE64D82685B0752db11Fe6af473999A55C RELEASE=8 BLOCK=12283930 node examples/verify-release.mjs --files
+```
+
+On 6 December 2026 it printed:
+
+```text
+registry 0xD21b24aE64D82685B0752db11Fe6af473999A55C at block 12283930: build v1.0.0-beta.3
+release 8: 14 records, sealed true, manifest bafkreig5eujalen4dhqflkz7dpjmynygyned7uok7ja6wcl5ivlwuaevw4
+manifest: committed true, header CID match, reconciled true, 14 member rows, 14 matching locators, 0 problems
+versions: 14 of 14 match their digest, canonical form and CID
+pairs: 14 of 14 use the hash algorithm their canonicalization page names; manifest named
+index: verified (dag-pb CIDv1, raw leaves, 1 MiB chunks, 1555943 bytes, RFC 8785)
+files: 6436 of 6436 match their size, SHA-256 and CID (407646121 bytes)
+OK
+```
+
+Block 12,283,930 was then the finalized block. At that block, `RELEASE=7` to `RELEASE=1` printed
+`OK` for all 26, 65, 64, 13, 728, 206 and 3,467 versions.
 
 ### Profile V1.3 schemas
 
