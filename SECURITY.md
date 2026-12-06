@@ -90,8 +90,9 @@ In scope: Solidity under `src/`, the deployment script under `script/`, and the 
 - Labels are not checked as UTF-8. A label is any bytes up to 256 long; display code must
   handle invalid UTF-8.
 - `effectiveAt` is the institution's assertion. The registry checks only that it is 1 to
-  2^40 - 1 seconds, which refuses a time in milliseconds (PUB-2). It is not checked against block
-  time, and a version can state an earlier time than the version before it.
+  2^40 - 1 seconds (PUB-2). That refuses a time in milliseconds after 3 November 2004. An earlier
+  time in milliseconds passes, and reads as a later time in seconds. It is not checked against
+  block time, and a version can state an earlier time than the version before it.
 - A subject's record type can change. The owner can publish a version with another type while
   none of the subject's versions is live (PUB-6). State keeps only the current type; each
   earlier version's type is in its `RecordPublished` event
