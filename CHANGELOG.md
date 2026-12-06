@@ -37,6 +37,9 @@ No change to the contract; the runtime code hash stays `0x8db7…b958`.
 - [deployments.md](docs/deployments.md), `deployments/sepolia-v1.0.0-beta.3.json`, README.md and
   testing.md: release 4 of the Museum's catalog, 13 records sealed on 5 December 2026, which
   records RegularDad's signed Statement of Purchasing Agent.
+- [deployments.md](docs/deployments.md), `deployments/sepolia-v1.0.0-beta.3.json`, README.md and
+  testing.md: release 5 of the Museum's catalog, 64 records sealed on 6 December 2026, which revise
+  the text of three votes and an essay and the records that cite them.
 
 ## 1.0.0-beta.3 (2026-12-04)
 

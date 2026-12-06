@@ -330,15 +330,16 @@ The prefix-only comparison of a 36-byte CID survived that check at first.
   deployed the Museum's registry of `v1.0.0-beta.3` ([deployments.md](deployments.md)). A 2-of-3
   Safe sent it 83 transactions: 2 with 21 registrations, and 81 with release 1's 3,467 records, up
   to 45 per transaction. On 5 December 2026 it sent 4 more with release 2's 206 records, 13 with
-  release 3's 728, 1 with profile V1.3's 9 registrations and 1 with release 4's 13 records. The
-  beta.1 registry and the earlier test registries took the same path. The beta.1 registry's owner
-  froze it on 4 December 2026 by declaring a successor
+  release 3's 728, 1 with profile V1.3's 9 registrations and 1 with release 4's 13 records. On
+  6 December 2026 it sent 2 with release 5's 64 records. The beta.1 registry and the earlier test
+  registries took the same path. The beta.1 registry's owner froze it on 4 December 2026 by
+  declaring a successor
   ([deployments.md](deployments.md#earlier-test-registries)). No deletion, key change or ownership
   transfer has been sent on a live network.
 - The beta.3 registry runs the current rules, but its releases hold only first, second and third
   versions, with labels of at most 113 bytes. PUB-4's and REL-3's 256-byte labels, PUB-6's record
   type change, PUB-7's test of `effectiveAt`, and AUT-4's freeze at a block time that cuts to 0 have
-  run in these tests and on local nodes only. Each of the beta.3 registry's 4,414 versions passed
+  run in these tests and on local nodes only. Each of the beta.3 registry's 4,478 versions passed
   PUB-2's bound on `effectiveAt`, and no version on Sepolia has met its revert. The one freeze on a
   live network, the beta.1 registry's, ran on that registry's `v1.0.0-beta.1` build.
 - The Halmos proofs cover every value of their inputs within the bounds in
