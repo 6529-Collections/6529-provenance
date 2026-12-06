@@ -3,6 +3,21 @@
 Every finding an external review makes about this repository is fixed, or has a row that says why
 it stays and who can change it.
 
+## Community reports of 6 December 2026
+
+After the call for review of 5 December 2026, david-6529 opened
+[issue #25](https://github.com/6529-Collections/6529-provenance/issues/25), and Firehat posted two
+AI reviews of `v1.0.0-beta.3` in the 6529 Network Museum wave. None needs a contract change, and
+the runtime code hash stays `0x8db7…b958`.
+
+| Finding | Disposition |
+| --- | --- |
+| SECURITY.md says the bound on `effectiveAt` refuses a time in milliseconds, but a time in milliseconds before 3 November 2004 is within it | Fixed in the docs: SECURITY.md, design.md, publishing.md and the specification name the exact cutoff, 19:53:47.775 UTC on 3 November 2004. The NatSpec of `InvalidEffectiveAt` keeps the shorter claim until the next contract change, since an edit there changes the code hash. |
+| `publish` raises the sequence count in an `unchecked` block, so the count wraps to 0 after 2^32 - 1 | Not a fault. A batch that would pass 2^32 - 1 reverts with `RegistryFull` before the loop starts (LIM-1), so the count can reach 2^32 - 1 and never pass it. |
+| No test reaches a sequence count of 2^32 - 1 | Tests do. Each of these in `Widths.t.sol` sets the count to 2^32 - 2 with `vm.store`. `test_PublishStopsAtTheSequenceLimit` sees a two-record batch refused, then publishes the last sequence. `test_PartitionHoldsWithTheLastSequenceOpen` publishes the last sequence and sees the next publish refused. `test_LastSequenceReleaseCanBeSealed` seals the release that holds it and sees the next release refused. |
+| `_checkChanged` compares labels by their Keccak-256 hashes, unlike the other fields, and nothing says why | Documented in [design.md](../design.md#refusing-an-unchanged-record). Solidity has no equality operator for `bytes`. Two labels with one hash would make the registry refuse a changed version as unchanged, and nothing else. |
+| `deleteSubject` costs gas in proportion to the deleted versions above the oldest live one | Already documented in SECURITY.md and the specification, with `deleteVersions` for long histories. No change. |
+
 ## Attack review of `v1.0.0-beta.1`
 
 An outside review attacked contract commit `a1b4e6f`, the `v1.0.0-beta.1` build. Each of its

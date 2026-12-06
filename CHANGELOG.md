@@ -8,6 +8,12 @@ mainnet.
 
 No change to the contract; the runtime code hash stays `0x8db7…b958`.
 
+- SECURITY.md, [design.md](docs/design.md) and [specification.md](docs/specification.md): the
+  bound on `effectiveAt` refuses a time in milliseconds later than 19:53:47.775 UTC on 3 November
+  2004 (#25). design.md says why the unchanged-record test compares labels by their hashes, and
+  [review-dispositions.md](docs/security/review-dispositions.md) records the reports of
+  6 December 2026.
+
 - [deployments.md](docs/deployments.md) and `deployments/sepolia-v1.0.0-beta.3.json`: the Museum's
   catalog is on a Sepolia registry of `v1.0.0-beta.3`,
   `0xD21b24aE64D82685B0752db11Fe6af473999A55C`, deployed on 4 December 2026. Its release 1 holds
