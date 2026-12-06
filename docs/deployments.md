@@ -1,11 +1,11 @@
 # Deployments
 
 The 6529 Network Museum's catalog is on one Sepolia registry of release `v1.0.0-beta.3`, in
-eight releases of the draft provenance profile V1.2. Release 1, sealed on 4 December 2026, holds the
+nine releases of the draft provenance profile V1.2. Release 1, sealed on 4 December 2026, holds the
 whole catalog: 3,467 records, each at version 1. [Releases 2 to 4](#release-2), all sealed on
 5 December 2026, hold 206, 728 and 13 records: later versions of the subjects that changed, and 9
-new subjects. [Releases 5 to 8](#release-5), all sealed on 6 December 2026, hold 64, 65, 26 and
-14 records: later versions, and 2 new subjects. No registry runs on Ethereum mainnet, and nothing here
+new subjects. [Releases 5 to 9](#release-5), all sealed on 6 December 2026, hold 64, 65, 26, 14
+and 21 records: later versions, and 3 new subjects. No registry runs on Ethereum mainnet, and nothing here
 is audited.
 
 Demo: [6529.io/museum/network](https://6529.io/museum/network) is a Sepolia test preview with a
@@ -15,9 +15,9 @@ records it has checked against the chain. The visitor's browser checks each imag
 release's file index before showing it, and checks each subject's current version against the
 chain when the visitor presses Verify. Since 5 December 2026 the page reads this registry. On
 6 December 2026 its `version` meta tag named
-[`6529seize-frontend` commit `288bbac`](https://github.com/6529-Collections/6529seize-frontend/blob/288bbac46f2cafb23c702054d9dbbd6f75c70b48/lib/museum/onchain/constants.ts),
-whose reader names this registry. After release 6, its Verify read "Verified 3,478 of 3,478
-records", one for each subject; releases 7 and 8 add no subject.
+[`6529seize-frontend` commit `924afdb`](https://github.com/6529-Collections/6529seize-frontend/blob/924afdb726f572ffdc0a51a6073d5abf9c0dcdb7/lib/museum/onchain/constants.ts),
+whose reader names this registry. After release 9, its Verify read "Verified 3,479 of 3,479
+records", one for each subject.
 
 The content the registry points to is pinned on one service, 6529's IPFS node. The registry's
 hashes check a copy found anywhere else, but no copy is held outside 6529 yet, so the content stays
@@ -61,7 +61,7 @@ and no second machine, recomputed them.
 
 Release 1 is the Museum's catalog at Museum commit `fd33769`: every subject the catalog publishes,
 at its state at that commit, as version 1. A reader of the registry takes each subject's newest
-version across releases 1 to 8. The earlier versions of the subjects release 1 carries, and the
+version across releases 1 to 9. The earlier versions of the subjects release 1 carries, and the
 corrections between them, stay on the beta.1 registry, which this registry's declaration names as
 its predecessor.
 
@@ -653,6 +653,74 @@ OK
 
 Block 12,283,930 was then the finalized block. At that block, `RELEASE=7` to `RELEASE=1` printed
 `OK` for all 26, 65, 64, 13, 728, 206 and 3,467 versions.
+
+### Release 9
+
+Release 9 is the Museum's catalog at Museum commit `3f5f3e1`. It answers an independent flash review
+of the *MAX PAIN* animation and records how the *Chromie Squiggle #6529* page now runs its live work.
+The Safe opened and sealed it at 22:17:12 UTC on 6 December 2026, in one Safe transaction. It holds
+21 records, all `active`: 19 second versions and 1 third version, all `update`, and 1 new subject,
+`initial`. By record type, 8 are entities, 6 relations, 6 documents and 1 observation. After it, the
+registry holds 4,604 versions of 3,479 subjects. No registration was needed.
+
+| Records | Change |
+| ---: | --- |
+| 1 | New: the flash review of the *MAX PAIN* animation, `6529NM.2026.004.FLASH-01`, a `technical_analysis` observation that keeps the reviewer's figures, its recommended cap of 480 CSS pixels and the Museum's decision of 448 |
+| 4 | The texts of lot `6529NM.2026.004` that give the animation's size cap, `6529NM-DOC-0190`, `6529NM-DOC-0191`, `6529NM-DOC-0194` and `6529NM-DOC-0198`, which now give 448 CSS pixels in place of 512 |
+| 8 | The records of lot `6529NM.2026.004` that cite those texts by CID |
+| 2 | The Squiggle's catalogue entry `6529NM-DOC-0219` and display record `6529NM-DOC-0227`, which say the object page runs the live work first, with the official still below it |
+| 6 | The records of lot `6529NM.2026.006` that cite those texts by CID |
+
+The revision summaries of the four lot `6529NM.2026.004` texts give the cap as 480 CSS pixels, the
+figure before the Museum set it at 448. The texts give 448. The next release is to correct the
+summaries.
+
+- The manifest is `bafkreia2ch3q27tucdnh53c4padilvy7rptdpqubbgrdcdcrvcmyjxhn3y`, a 6,737-byte
+  JCS document (Keccak-256 `0xc0434f8c10c4d5035bedbfab8f253e4cbd652a73be61e1342675b73b6e98cb53`).
+  The source commit is `3f5f3e1940ad1840470eebc35ae8c3eb56cb42a3`, and the label is "6529 Network
+  Museum catalog 6529NM-PUBCAT-3f5f3e1, profile V1.2, release 9".
+- The file index is `bafybeiawdnnujwlpna6xrlguykc52qjuvh7h4ldjjeagboybq2b6fk5pfa`. It maps 6,444
+  paths, 407,736,804 bytes, to 6,191 distinct CIDs, in a 1,557,755-byte index with release 1's
+  layout. Against release 8's index it adds 8 paths, the flash analysis's method files and the
+  review's two JSON files, drops none, and gives new bytes at 17. Lot `6529NM.2026.004`'s
+  presentation manifest now marks the 448-pixel cap as confirmed by the flash review. Lot
+  `6529NM.2026.006`'s gains `live_view`: the live work's address and the text that tells a visitor
+  how to use it.
+- The payloads come to 111,365 bytes. By the operator's record, 6529's IPFS service pins them, the
+  manifest, the file index and the 25 files whose bytes no earlier release pinned. Each of these 48
+  items was read back and matched its CID.
+
+| Step | Block | Transaction | Gas used |
+| --- | ---: | --- | ---: |
+| Safe: open release 9, records 1 to 21, seal release 9 | 12,284,902 | `0xe8f4b6b51039b729f4da2f6e54331984930a76f8aae205c059825d31fa2ce3c8` | 15,882,663 |
+
+The transaction, at Safe nonce 247, was signed and sent as the earlier releases' were. Toolkit
+`v0.7.2` checks it. In the clone from [How to check it](#how-to-check-it):
+
+```bash
+git checkout v0.7.2
+pnpm install --frozen-lockfile
+pnpm build
+SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co REGISTRY=0xD21b24aE64D82685B0752db11Fe6af473999A55C RELEASE=9 BLOCK=12284910 node examples/verify-release.mjs --files
+```
+
+On 6 December 2026 it printed:
+
+```text
+registry 0xD21b24aE64D82685B0752db11Fe6af473999A55C at block 12284910: build v1.0.0-beta.3
+releases: 9; checking release 9 only
+release 9: 21 records, sealed true, manifest bafkreia2ch3q27tucdnh53c4padilvy7rptdpqubbgrdcdcrvcmyjxhn3y
+manifest: committed true, header CID match, reconciled true, 21 member rows, 21 matching locators, 0 problems
+versions: 21 of 21 match their digest, canonical form and CID
+pairs: 21 of 21 use the hash algorithm their canonicalization page names; manifest named
+index: verified (dag-pb CIDv1, raw leaves, 1 MiB chunks, 1557755 bytes, RFC 8785)
+files: 6444 of 6444 match their size, SHA-256 and CID (407736804 bytes)
+OK: release 9 checked, of the registry's 9
+```
+
+Block 12,284,910 was then the finalized block. At that block, run without `RELEASE`, it checked all
+nine releases and printed `OK: 9 of the registry's 9 releases checked`. Toolkit `v0.5.5`, run for
+each release as for the earlier ones, printed `OK` for releases 9 to 1 at the same block.
 
 ### Profile V1.3 schemas
 

@@ -56,6 +56,10 @@ No change to the contract; the runtime code hash stays `0x8db7…b958`.
 - [deployments.md](docs/deployments.md), `deployments/sepolia-v1.0.0-beta.3.json`, README.md and
   testing.md: releases 7 and 8 of the Museum's catalog, 26 and 14 records sealed on 6 December 2026,
   which answer a review of the Museum repository and of how 6529.io shows the About and Essays texts.
+- [deployments.md](docs/deployments.md), `deployments/sepolia-v1.0.0-beta.3.json`, README.md and
+  testing.md: release 9 of the Museum's catalog, 21 records sealed on 6 December 2026: an independent
+  flash review of the *MAX PAIN* animation, after which the Museum set its size cap at 448 CSS pixels,
+  and the *Chromie Squiggle #6529* page running its live work first.
 
 ## 1.0.0-beta.3 (2026-12-04)
 
