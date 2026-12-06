@@ -90,7 +90,7 @@ forge script script/Deploy.s.sol --sig "predict(address,bytes32)" $OWNER $SALT
 
 The registry gives the owner every power: publishing, deleting, registering names, managing keys
 and freezing. Before you deploy, confirm the owner address is the Safe you intend, with the owners
-and threshold you intend:
+and threshold you intend, and with no module, guard or fallback handler you did not intend:
 
 ```bash
 cast call $OWNER "getOwners()(address[])" --rpc-url $RPC_URL
@@ -104,6 +104,44 @@ cast call $OWNER "getThreshold()(uint256)" --rpc-url $RPC_URL
 owners or a threshold you did not expect, the address is not that Safe. Stop there. The deploy
 script's check that the owner has code does not replace this step, because an EOA delegated with
 EIP-7702 has code too.
+
+Three more settings change what the Safe does. An enabled module executes transactions from the
+Safe without the owners' signatures. A guard runs before and after each Safe transaction and can
+make it revert. A fallback handler answers the calls the Safe does not implement itself. List the
+modules:
+
+```bash
+cast call $OWNER "getModulesPaginated(address,uint256)(address[],address)" 0x0000000000000000000000000000000000000001 10 --rpc-url $RPC_URL
+```
+
+It prints the enabled modules, then where the next page starts. A Safe with no module prints `[]`
+and `0x0000000000000000000000000000000000000001`. Stop at any module you did not intend.
+
+Safe v1.4.1 has no read function for the guard or the fallback handler. Each is an address in a
+storage slot named by a hash: the guard at `keccak256("guard_manager.guard.address")`
+([GuardManager.sol, line 42](https://github.com/safe-fndn/safe-smart-account/blob/v1.4.1/contracts/base/GuardManager.sol#L42)),
+the fallback handler at `keccak256("fallback_manager.handler.address")`
+([FallbackManager.sol, line 14](https://github.com/safe-fndn/safe-smart-account/blob/v1.4.1/contracts/base/FallbackManager.sol#L14)).
+Read the guard:
+
+```bash
+cast storage $OWNER 0x4a204f620c8c5ccdca3fd54d003badd85ba500436a431f0cbda4f558c93c34c8 --rpc-url $RPC_URL
+```
+
+A Safe with no guard prints the zero word. Then read the fallback handler:
+
+```bash
+cast storage $OWNER 0x6c9a6c4a39284e37ed1cf53d337577d14212a4870fb976a4366c693b939918d5 --rpc-url $RPC_URL
+```
+
+It prints the zero word when no handler is set, or the handler's address in the low 20 bytes.
+Expect the handler you chose, such as CompatibilityFallbackHandler v1.4.1 at its canonical address
+in Safe's
+[deployment list](https://github.com/safe-global/safe-deployments/blob/main/src/assets/v1.4.1/compatibility_fallback_handler.json),
+`0xfd0732Dc9E303f09fCEf3a7388Ad10A83459Ec99`. Stop at a guard or a handler you did not intend. On
+6 December 2026 the owner Safe of the Sepolia Museum registry printed `[]` and the
+`0x…0001` start for its modules, the zero word for its guard, and
+`0x000000000000000000000000fd0732dc9e303f09fcef3a7388ad10a83459ec99` for its fallback handler.
 
 ## 3. Have a second person recompute the values
 
@@ -149,7 +187,7 @@ too: a value read from this clone's snapshot would approve whatever this clone b
 record's path as `RECORD`, in the format of the records in [`deployments/`](../deployments):
 
 ```bash
-CHAIN_ID=11155111
+CHAIN_ID=$(jq -r .chainId "$RECORD")
 RUNTIME_HASH=$(jq -r .contract.runtimeCodeHash "$RECORD")
 ```
 

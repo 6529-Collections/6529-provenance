@@ -134,7 +134,12 @@ over several transactions:
 
 If a key opened a release before yours, revoke the key, then seal its release from the Safe with
 the count `getRelease(releaseId)` reports. Revoking first stops the key from changing the count
-before your seal lands. If a key sealed your release early, the versions published so far stay in
+before your seal lands. Send `setPublisher(key, false)` as a Safe transaction of its own, and sign
+the seal after it lands. In one batch with the seal, the revocation fails whenever the key acts
+first. A record the key adds changes the count, and a seal by the key closes the release, so the
+Safe's seal reverts with `RecordCountMismatch` or `ReleaseNotOpen`. A Safe transaction signed with
+`safeTxGas` 0 then reverts as a whole, the revocation with it. Sent alone, the revocation lands
+whatever the key does. If a key sealed your release early, the versions published so far stay in
 it; revoke the key and publish the rest in a new release.
 
 ## Gas settings for the Safe transaction

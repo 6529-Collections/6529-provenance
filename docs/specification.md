@@ -257,7 +257,7 @@ code, in these points:
 | `bytecode_hash = "none"` | `bytecode_hash = "ipfs"` with CBOR metadata | Sourcify and Etherscan report an exact match only with the metadata hash |
 | solc 0.8.30 | solc 0.8.37 | The compiler 6529's other Foundry repositories pin |
 | Registration events without times | `registeredAt` in each registration event | Needed to rebuild every read from logs alone (EVT-1) |
-| Genesis estimate of 159 million gas | A lower estimate from measured per-record costs | [gas.md](gas.md#estimate-the-network-museums-first-release) owns the figure |
+| Genesis estimate of 159 million gas, for about 525 records | Gas measured by replaying the Museum's Sepolia transactions under the Osaka rules, for 3,467 records in release 1 | The catalog grew; [gas.md](gas.md#the-network-museums-catalog) owns the figure |
 | Publishing restores a deleted subject, for any writer | Only the owner restores a deleted subject (DEL-6) | Deletion is owner-only (DEL-1), so a takedown has to hold against publisher keys too |
 | `declareSuccessor` only before a freeze, and no record of who sealed a release | A successor can be named once, also after a freeze; `sealedBy` in each sealed release | A frozen registry can still point to where its record continues, and each release says who opened and who sealed it |
 | `current` only, at a cost that grows with deleted versions | `findCurrent` as well, with a window the caller sets (DEL-9) | A contract or reader can get the current version at a bounded cost per call, also after a freeze, when no new version can be published on top |

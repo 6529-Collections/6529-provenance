@@ -28,7 +28,7 @@ reading and publishing, and the draft record profile, are reviewed in
 | [docs/security/review-scope.md](docs/security/review-scope.md) | What a security review covers, the known issues, and [where to look first](docs/security/review-scope.md#where-to-look-first) |
 | [docs/security/review-dispositions.md](docs/security/review-dispositions.md) | Each finding of an earlier external review and what changed, or why it stays |
 | [docs/integrators.md](docs/integrators.md) | ERC-165, reads from state, [rebuilding from logs](docs/integrators.md#rebuild-from-logs), and [verifying a record](docs/integrators.md#verify-a-record) |
-| [6529.io/museum/network](https://6529.io/museum/network) | The Museum's catalog, read in a browser that checks each record against the chain and each image against its hash. The website's reader and verifier are its own. Since 5 December 2026 it reads the beta.3 registry ([deployments.md](docs/deployments.md)) |
+| [6529.io/museum/network](https://6529.io/museum/network) | The Museum's catalog, built by the 6529.io server's own reader from records it checked against the chain. The browser checks each image, and each record again on Verify. Since 5 December 2026 it reads the beta.3 registry ([deployments.md](docs/deployments.md)) |
 | [docs/museum-standards.md](docs/museum-standards.md) | How records line up with CIDOC CRM, Linked Art, LIDO, Spectrum, PREMIS and IIIF, and the toolkit's optional exports |
 | [CONTRIBUTING.md](CONTRIBUTING.md), [.github/workflows](.github/workflows) | Sign-off, review and merge rules, and what CI runs on each pull request |
 

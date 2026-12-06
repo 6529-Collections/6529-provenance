@@ -17,6 +17,9 @@ import {IProvenanceRegistry} from "../src/IProvenanceRegistry.sol";
 abstract contract GasBase is RegistryFixture {
     uint32 internal releaseId;
     string internal constant LABEL_55 = "Vera Molnar and Martin Grasser, Themes and Variations 2";
+    /// @dev A non-zero reason digest, as a real deletion carries. A zero digest leaves the
+    /// deletion record's digest word unwritten and measures about 20,000 gas less.
+    bytes32 internal constant REASON = keccak256("deletion reason document");
 
     function setUp() public virtual override {
         super.setUp();
@@ -145,10 +148,40 @@ contract GasDeleteVersionTest is GasBase {
     }
 
     function test_Gas_DeleteVersion() public {
-        uint256 g = measureCall(owner, abi.encodeCall(registry.deleteVersion, (SUBJECT, 1, bytes32(0))));
+        uint256 g = measureCall(owner, abi.encodeCall(registry.deleteVersion, (SUBJECT, 1, REASON)));
         console.log("delete version (before refund):", g);
         // Includes the 3-word deletion record kept in state.
-        assertLt(g, 120_000);
+        assertLt(g, 140_500);
+    }
+}
+
+/// `deleteVersions` over 200 versions of the largest shape a publisher can write: a 64-byte CID,
+/// an Arweave ID and a 256-byte label, so each version has the most words to clear. The figure
+/// is before refunds; the transaction gas cap applies before refunds.
+contract GasDeleteLargestVersionsTest is GasBase {
+    bytes32 internal constant SUBJECT = keccak256("largest versions");
+    uint32 internal constant N = 200;
+
+    function setUp() public override {
+        super.setUp();
+        bytes memory label = new bytes(256);
+        for (uint256 i; i < label.length; ++i) {
+            label[i] = bytes1(uint8(0x41 + i % 26));
+        }
+        for (uint32 v; v < N; ++v) {
+            IProvenanceRegistry.RecordInput memory r = record(SUBJECT, abi.encode(v), v);
+            r.cid = abi.encodePacked(hex"01551220", keccak256(abi.encode(v)), bytes28(keccak256(abi.encode(v, v))));
+            r.arweaveId = ARWEAVE_ID;
+            r.label = string(label);
+            publishOne(releaseId, r);
+        }
+    }
+
+    function test_Gas_DeleteVersionsLargestShape() public {
+        uint256 g = measureCall(owner, abi.encodeCall(registry.deleteVersions, (SUBJECT, 1, N, REASON)));
+        console.log("deleteVersions over 200 largest versions:", g);
+        console.log("  per version:", g / N);
+        assertLt(g / N, 75_900);
     }
 }
 
@@ -165,10 +198,10 @@ contract GasDeleteLiveSubjectTest is GasBase {
     }
 
     function test_Gas_DeleteSubjectPerLiveVersion() public {
-        uint256 g = measureCall(owner, abi.encodeCall(registry.deleteSubject, (SUBJECT, bytes32(0))));
+        uint256 g = measureCall(owner, abi.encodeCall(registry.deleteSubject, (SUBJECT, REASON)));
         console.log("deleteSubject over 200 live versions:", g);
         console.log("  per version:", g / N);
-        assertLt(g / N, 18_300);
+        assertLt(g / N, 18_400);
     }
 }
 
@@ -182,14 +215,14 @@ contract GasDeleteSparseSubjectTest is GasBase {
         super.setUp();
         publishHistory(SUBJECT, N);
         vm.prank(owner);
-        registry.deleteVersions(SUBJECT, 2, N, bytes32(0));
+        registry.deleteVersions(SUBJECT, 2, N, REASON);
     }
 
     function test_Gas_DeleteSubjectPerDeletedVersionRead() public {
-        uint256 g = measureCall(owner, abi.encodeCall(registry.deleteSubject, (SUBJECT, bytes32(0))));
+        uint256 g = measureCall(owner, abi.encodeCall(registry.deleteSubject, (SUBJECT, REASON)));
         console.log("deleteSubject, 199 deleted versions above 1 live:", g);
         console.log("  per deleted version, fixed and live costs included:", g / (N - 1));
-        assertLt(g / (N - 1), 2_850);
+        assertLt(g / (N - 1), 2_920);
     }
 
     /// `current` reads every deleted version above the newest live one (rule DEL-8).
@@ -220,16 +253,16 @@ contract GasDeleteDeletedSubjectTest is GasBase {
         publishHistory(SUBJECT, N);
         vm.startPrank(owner);
         for (uint32 v = 1; v <= N; ++v) {
-            registry.deleteVersion(SUBJECT, v, bytes32(0));
+            registry.deleteVersion(SUBJECT, v, REASON);
         }
         vm.stopPrank();
     }
 
     /// The cost does not depend on the history's length: the call reads no version.
     function test_Gas_DeleteSubjectAfterVersionsDeleted() public {
-        uint256 g = measureCall(owner, abi.encodeCall(registry.deleteSubject, (SUBJECT, bytes32(0))));
+        uint256 g = measureCall(owner, abi.encodeCall(registry.deleteSubject, (SUBJECT, REASON)));
         console.log("deleteSubject after all 200 versions were deleted:", g);
-        assertLt(g, 68_000);
+        assertLt(g, 88_000);
     }
 }
 
