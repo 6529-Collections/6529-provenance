@@ -776,6 +776,203 @@
       "subjectCount": 3479
     }
   },
+  "release10": {
+    "profile": "PRV_PROFILE_V1.2 (draft)",
+    "records": 82,
+    "sealed": true,
+    "newSubjects": 36,
+    "content": "The Museum's catalog at Museum commit c233fbd. It adds the full tally of each Museum decision taken by a Wave vote, corrects four revision summaries of release 9 and the MAX PAIN chronology, and names the version 2 of two object entries.",
+    "byReason": {
+      "update": 41,
+      "initial": 36,
+      "correction": 5
+    },
+    "byRecordType": {
+      "PRV_DECISION": 36,
+      "PRV_OBSERVATION": 36,
+      "PRV_DOCUMENT": 6,
+      "PRV_ENTITY": 2,
+      "PRV_RELATION": 2
+    },
+    "byStatus": {
+      "active": 82
+    },
+    "payloadBytes": 742574,
+    "manifestCid": "bafkreih5bf4me4yuq4lnjuebosdppkk43n44obh3qsdfyxelmv4o3ewamu",
+    "manifestKeccak256": "0x3276ba10038a109fabe2505a3a6a3786aaab6724fc697fe743280db4ef75beec",
+    "manifestBytes": 25735,
+    "rootCid": "bafybeif4bf5js2ewnhmzsuthm2b5e2rkyzzwhwekborin5kwhubuoiywta",
+    "rootCidIs": "the file index of the catalog's files: 6,601 paths, 414,410,182 bytes counted path by path, and 6,348 distinct CIDs; the index is a 1,596,748-byte UnixFS file under a dag-pb root, with raw leaves and 1 MiB chunks",
+    "sourceCommit": "6529-Collections/6529networkmuseum c233fbd0731bb5cfcf0fbc0cf56a27d9d204189a (catalog 6529NM-PUBCAT-c233fbd0731bb5cfcf0fbc0cf56a27d9d204189a)",
+    "label": "6529 Network Museum catalog 6529NM-PUBCAT-c233fbd, profile V1.2, release 10",
+    "firstSequence": 4605,
+    "time": [
+      "2026-12-07T15:50:36Z",
+      "2026-12-07T15:51:00Z"
+    ],
+    "pinning": "By the operator's record, 6529's IPFS service pins the 82 payloads, the manifest, the file index and the 164 files whose bytes no earlier release pinned; these and every file of the six folders the catalog names, 578 items in all, were read back and matched their CIDs.",
+    "signing": "As for releases 1 to 9: two of the Safe's three owners signed each Safe transaction, and the deployer key submitted it.",
+    "safeNonces": [
+      248,
+      249
+    ],
+    "steps": [
+      {
+        "step": "records 1 to 50, open release 10",
+        "transaction": "0x59adf72b5e6d305e5d236eb192daa42add085d1fbdfede4f5d15b6a900fa8ef6",
+        "block": 12289627,
+        "gasUsed": 35546621,
+        "records": 50
+      },
+      {
+        "step": "records 51 to 82, seal release 10",
+        "transaction": "0x579dc642c55671570153b39f3581f097a80cd387a02142ca02bb01ff0c8958f9",
+        "block": 12289629,
+        "gasUsed": 24841753,
+        "records": 32
+      }
+    ],
+    "gasUsedTotal": 60388374,
+    "checks": [
+      {
+        "tool": "@6529-collections/provenance-core v0.7.2 (6529-Collections/6529-provenance-app bec0b1dade9bee78d71edd5910e82e3b37371150), examples/verify-release.mjs --files",
+        "endpoint": "https://sepolia.gateway.tenderly.co",
+        "block": 12289648,
+        "result": "OK. Release 10: 82 records, sealed; 82 of 82 versions match their digest, canonical form and CID; index verified; 6601 of 6601 files match their size, SHA-256 and CID (414410182 bytes). At the same block, run without RELEASE, all 10 releases OK."
+      }
+    ],
+    "after": {
+      "releaseCount": 10,
+      "openRelease": 0,
+      "sequenceCount": 4686,
+      "subjectCount": 3515
+    }
+  },
+  "release11": {
+    "profile": "PRV_PROFILE_V1.2 (draft)",
+    "records": 28,
+    "sealed": true,
+    "newSubjects": 1,
+    "content": "The Museum's catalog at Museum commit 0ab659f. It adds the Museum's series essay on Chromie Squiggle and Art Blocks project facts on the nine Art Blocks works, and its file index carries the data of the Chromie Squiggle exhibition.",
+    "byReason": {
+      "update": 24,
+      "correction": 3,
+      "initial": 1
+    },
+    "byRecordType": {
+      "PRV_ENTITY": 19,
+      "PRV_DOCUMENT": 6,
+      "PRV_RELATION": 3
+    },
+    "byStatus": {
+      "active": 28
+    },
+    "payloadBytes": 163431,
+    "manifestCid": "bafkreigdfvgr5nxmmzmn7vjngs5uxviruaoen4gz5iuqpg4u2gonstabai",
+    "manifestKeccak256": "0x495c7c32632a78d9cb1606623a7522e960acc22be77ad22457ee9c5a51aea388",
+    "manifestBytes": 8777,
+    "rootCid": "bafybeifxqkucywl35qyyuflagivge3v6m7akeiu3y6wrblbo7hm3eze2vu",
+    "rootCidIs": "the file index of the catalog's files: 6,615 paths, 419,331,698 bytes counted path by path, and 6,361 distinct CIDs; the index is a 1,599,769-byte UnixFS file under a dag-pb root, with raw leaves and 1 MiB chunks",
+    "sourceCommit": "6529-Collections/6529networkmuseum 0ab659fc3366634122013745f1376a0c48591b0c (catalog 6529NM-PUBCAT-0ab659fc3366634122013745f1376a0c48591b0c)",
+    "label": "6529 Network Museum catalog 6529NM-PUBCAT-0ab659f, profile V1.2, release 11",
+    "firstSequence": 4687,
+    "time": [
+      "2026-12-07T17:12:36Z",
+      "2026-12-07T17:12:36Z"
+    ],
+    "pinning": "By the operator's record, 6529's IPFS service pins the 28 payloads, the manifest, the file index and the 45 files whose bytes no earlier release pinned; these and every file of the six folders the catalog names, 405 items in all, were read back and matched their CIDs.",
+    "signing": "As for releases 1 to 10: two of the Safe's three owners signed each Safe transaction, and the deployer key submitted it.",
+    "safeNonces": [
+      250,
+      250
+    ],
+    "steps": [
+      {
+        "step": "records 1 to 28, open release 11, seal release 11",
+        "transaction": "0xbd71201a2c4cd8ddefc61116736db5a2eb30fc7d267603828378ff58d55a0d71",
+        "block": 12290015,
+        "gasUsed": 19548768,
+        "records": 28
+      }
+    ],
+    "gasUsedTotal": 19548768,
+    "checks": [
+      {
+        "tool": "@6529-collections/provenance-core v0.7.2 (6529-Collections/6529-provenance-app bec0b1dade9bee78d71edd5910e82e3b37371150), examples/verify-release.mjs --files",
+        "endpoint": "https://sepolia.gateway.tenderly.co",
+        "block": 12290040,
+        "result": "OK. Release 11: 28 records, sealed; 28 of 28 versions match their digest, canonical form and CID; index verified; 6615 of 6615 files match their size, SHA-256 and CID (419331698 bytes). At the same block, run without RELEASE, all 11 releases OK."
+      }
+    ],
+    "after": {
+      "releaseCount": 11,
+      "openRelease": 0,
+      "sequenceCount": 4714,
+      "subjectCount": 3516
+    }
+  },
+  "release12": {
+    "profile": "PRV_PROFILE_V1.2 (draft)",
+    "records": 25,
+    "sealed": true,
+    "newSubjects": 0,
+    "content": "The Museum's catalog at Museum commit fdb944c. Each acquisition's title now names what was acquired, never how; each acquisition gives the day its works entered the Museum's custody; and the acquisition stories leave the Essays section.",
+    "byReason": {
+      "update": 25
+    },
+    "byRecordType": {
+      "PRV_DOCUMENT": 11,
+      "PRV_ENTITY": 9,
+      "PRV_RELATION": 4,
+      "PRV_OBSERVATION": 1
+    },
+    "byStatus": {
+      "active": 25
+    },
+    "payloadBytes": 164078,
+    "manifestCid": "bafkreiezpjybs4v76vnxlcwus745irexpco3lp5ld7viysoet4jli26ycy",
+    "manifestKeccak256": "0x1c18c437da9b0fc274fa774f83d014f77b9443982f401eab34821df05249b900",
+    "manifestBytes": 7951,
+    "rootCid": "bafybeia5juv3bmmnplgudh3x45tghdzwbgj5swhmdqjvaltclllliyoemi",
+    "rootCidIs": "the file index of the catalog's files: 6,631 paths, 419,431,623 bytes counted path by path, and 6,385 distinct CIDs; the index is a 1,604,018-byte UnixFS file under a dag-pb root, with raw leaves and 1 MiB chunks",
+    "sourceCommit": "6529-Collections/6529networkmuseum fdb944c173f5d2f980d9c0d7c3c6c3270eb77ee6 (catalog 6529NM-PUBCAT-fdb944c173f5d2f980d9c0d7c3c6c3270eb77ee6)",
+    "label": "6529 Network Museum catalog 6529NM-PUBCAT-fdb944c, profile V1.2, release 12",
+    "firstSequence": 4715,
+    "time": [
+      "2026-12-07T18:54:36Z",
+      "2026-12-07T18:54:36Z"
+    ],
+    "pinning": "By the operator's record, 6529's IPFS service pins the 25 payloads, the manifest, the file index and the 59 files whose bytes no earlier release pinned; these and every file of the six folders the catalog names, 416 items in all, were read back and matched their CIDs.",
+    "signing": "As for releases 1 to 11: two of the Safe's three owners signed each Safe transaction, and the deployer key submitted it.",
+    "safeNonces": [
+      251,
+      251
+    ],
+    "steps": [
+      {
+        "step": "records 1 to 25, open release 12, seal release 12",
+        "transaction": "0x87b30d4126e2af840bbd9defc662a28581f5f69ba4cc37d979ac19a060d51485",
+        "block": 12290486,
+        "gasUsed": 18789061,
+        "records": 25
+      }
+    ],
+    "gasUsedTotal": 18789061,
+    "checks": [
+      {
+        "tool": "@6529-collections/provenance-core v0.7.2 (6529-Collections/6529-provenance-app bec0b1dade9bee78d71edd5910e82e3b37371150), examples/verify-release.mjs --files",
+        "endpoint": "https://sepolia.gateway.tenderly.co",
+        "block": 12290514,
+        "result": "OK. Release 12: 25 records, sealed; 25 of 25 versions match their digest, canonical form and CID; index verified; 6631 of 6631 files match their size, SHA-256 and CID (419431623 bytes). At the same block, run without RELEASE, all 12 releases OK."
+      }
+    ],
+    "after": {
+      "releaseCount": 12,
+      "openRelease": 0,
+      "sequenceCount": 4739,
+      "subjectCount": 3516
+    }
+  },
   "schemaRegistrations": [
     {
       "profile": "PRV_PROFILE_V1.3 (draft)",
