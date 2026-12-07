@@ -973,6 +973,66 @@
       "subjectCount": 3516
     }
   },
+  "release13": {
+    "profile": "PRV_PROFILE_V1.2 (draft)",
+    "records": 2,
+    "sealed": true,
+    "newSubjects": 0,
+    "content": "The Museum's catalog at Museum commit fafddc3. It adds five paragraphs to the Museum's statement, and sets the one acquisition label that still named how a work was acquired.",
+    "byReason": {
+      "update": 2
+    },
+    "byRecordType": {
+      "PRV_ENTITY": 1,
+      "PRV_DOCUMENT": 1
+    },
+    "byStatus": {
+      "active": 2
+    },
+    "payloadBytes": 12721,
+    "manifestCid": "bafkreif7lebbw463ueu6tpjayf57dpezyzxshmkm6eb4bovulg4xvtqzrm",
+    "manifestKeccak256": "0x3f15f072e740a7363312baf77827ce7eb92f411736233f1749756e9314e13702",
+    "manifestBytes": 1034,
+    "rootCid": "bafybeibgz6t2kprfu7vzgyfiaqwq5yqqhkaitcr3ekpsxyzvribk3y6ttq",
+    "rootCidIs": "the file index of the catalog's files: 6,631 paths, 419,434,331 bytes counted path by path, and 6,385 distinct CIDs; the index is a 1,604,018-byte UnixFS file under a dag-pb root, with raw leaves and 1 MiB chunks",
+    "sourceCommit": "6529-Collections/6529networkmuseum fafddc3d6752fa411d449fc1cecc66942c2851a6 (catalog 6529NM-PUBCAT-fafddc3d6752fa411d449fc1cecc66942c2851a6)",
+    "label": "6529 Network Museum catalog 6529NM-PUBCAT-fafddc3, profile V1.2, release 13",
+    "firstSequence": 4740,
+    "time": [
+      "2026-12-07T21:09:12Z",
+      "2026-12-07T21:09:12Z"
+    ],
+    "pinning": "By the operator's record, 6529's IPFS service pins the 2 payloads, the manifest, the file index and the 3 files whose bytes no earlier release pinned; these and every file of the six folders the catalog names, 337 items in all, were read back and matched their CIDs.",
+    "signing": "As for releases 1 to 12: two of the Safe's three owners signed the Safe transaction, and the deployer key submitted it.",
+    "safeNonces": [
+      252,
+      252
+    ],
+    "steps": [
+      {
+        "step": "records 1 to 2, open release 13, seal release 13",
+        "transaction": "0x0ada48af4c030cd8f3a37afb556af52d6d66d202af47ecb74dc1dcead449a7af",
+        "block": 12291118,
+        "gasUsed": 2949438,
+        "records": 2
+      }
+    ],
+    "gasUsedTotal": 2949438,
+    "checks": [
+      {
+        "tool": "@6529-collections/provenance-core v0.7.2 (6529-Collections/6529-provenance-app bec0b1dade9bee78d71edd5910e82e3b37371150), examples/verify-release.mjs --files",
+        "endpoint": "https://sepolia.gateway.tenderly.co",
+        "block": 12291143,
+        "result": "OK. Release 13: 2 records, sealed; 2 of 2 versions match their digest, canonical form and CID; index verified; 6631 of 6631 files match their size, SHA-256 and CID (419434331 bytes). At the same block, run without RELEASE, all 13 releases OK."
+      }
+    ],
+    "after": {
+      "releaseCount": 13,
+      "openRelease": 0,
+      "sequenceCount": 4741,
+      "subjectCount": 3516
+    }
+  },
   "schemaRegistrations": [
     {
       "profile": "PRV_PROFILE_V1.3 (draft)",

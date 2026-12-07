@@ -1,12 +1,12 @@
 # Deployments
 
 The 6529 Network Museum's catalog is on one Sepolia registry of release `v1.0.0-beta.3`, in
-twelve releases of the draft provenance profile V1.2. Release 1, sealed on 4 December 2026, holds the
+thirteen releases of the draft provenance profile V1.2. Release 1, sealed on 4 December 2026, holds the
 whole catalog: 3,467 records, each at version 1. [Releases 2 to 4](#release-2), all sealed on
 5 December 2026, hold 206, 728 and 13 records: later versions of the subjects that changed, and 9
 new subjects. [Releases 5 to 9](#release-5), all sealed on 6 December 2026, hold 64, 65, 26, 14
-and 21 records: later versions, and 3 new subjects. [Releases 10 to 12](#release-10), all sealed on
-7 December 2026, hold 82, 28 and 25 records: later versions, and 37 new subjects. No registry runs on
+and 21 records: later versions, and 3 new subjects. [Releases 10 to 13](#release-10), all sealed on
+7 December 2026, hold 82, 28, 25 and 2 records: later versions, and 37 new subjects. No registry runs on
 Ethereum mainnet, and nothing here is audited.
 
 Demo: [6529.io/museum/network](https://6529.io/museum/network) is a Sepolia test preview with a
@@ -18,7 +18,7 @@ chain when the visitor presses Verify. Since 5 December 2026 the page reads this
 7 December 2026 its `version` meta tag named
 [`6529seize-frontend` commit `db40c97`](https://github.com/6529-Collections/6529seize-frontend/blob/db40c97ff9adb2331ecfa5716ebf260705740f07/lib/museum/onchain/constants.ts),
 whose reader names this registry. After release 12, its Verify read "Verified 3,516 of 3,516
-records", one for each subject.
+records", one for each subject; release 13 adds no subject.
 
 The content the registry points to is pinned on one service, 6529's IPFS node. The registry's
 hashes check a copy found anywhere else, but no copy is held outside 6529 yet, so the content stays
@@ -62,7 +62,7 @@ and no second machine, recomputed them.
 
 Release 1 is the Museum's catalog at Museum commit `fd33769`: every subject the catalog publishes,
 at its state at that commit, as version 1. A reader of the registry takes each subject's newest
-version across releases 1 to 12. The earlier versions of the subjects release 1 carries, and the
+version across releases 1 to 13. The earlier versions of the subjects release 1 carries, and the
 corrections between them, stay on the beta.1 registry, which this registry's declaration names as
 its predecessor.
 
@@ -868,10 +868,10 @@ needed.
 | 5 | Texts revised with them: the essay *Gift into Public Trust* `6529NM-DOC-0044`, the *Conflict at Its Edges* publication record `-0171`, the *MAX PAIN* certificate `-0192`, *MAX PAIN AND FRENS* `-0196` and the *Amazônia* finding aid `-0206` |
 | 6 | Records that cite revised texts or the accession register by CID: `6529NM-PRJ-0009`, `6529NM-REL-0281`, `-0282`, `-0287`, `-0402` and `6529NM.2026.001.CHAIN.01` |
 
-The registry label of `6529NM-CA-2026-004` still reads "A Gift of Themes and Variations #210": the
-build keeps the label the predecessor registry held for a subject it carried, and this acquisition
-is the one retitled subject the predecessor held. Its payload gives the new title, which 6529.io
-shows.
+After this release the registry label of `6529NM-CA-2026-004` still read "A Gift of Themes and
+Variations #210". The build kept the label the predecessor registry held for a subject it carried,
+and this acquisition is the one retitled subject the predecessor held. Its payload gave the new
+title, which 6529.io shows, and [release 13](#release-13) set the label.
 
 - The manifest is `bafkreiezpjybs4v76vnxlcwus745irexpco3lp5ld7viysoet4jli26ycy`, a 7,951-byte JCS
   document (Keccak-256 `0x1c18c437da9b0fc274fa774f83d014f77b9443982f401eab34821df05249b900`). The
@@ -912,6 +912,60 @@ OK: release 12 checked, of the registry's 12
 
 Block 12,290,514 was then the finalized block. At that block, run without `RELEASE`, it printed `OK:
 12 of the registry's 12 releases checked`.
+
+
+### Release 13
+
+Release 13 is the Museum's catalog at Museum commit `fafddc3`. It adds five paragraphs to the
+Museum's statement, and sets the one acquisition label that still named how a work was acquired. The
+Safe opened and sealed it at 21:09:12 UTC on 7 December 2026, in one Safe transaction. It holds 2
+records, both `active` and `update` and both third versions: 1 entity and 1 document.
+After it, the registry holds 4,741 versions of 3,516 subjects. No registration was needed.
+
+| Records | Change |
+| ---: | --- |
+| 1 | The Museum's statement *The museum of the network*, `6529NM-DOC-0595`, which gains five paragraphs from its founding note and the holding policy's one exception, and names the third way works come in Meme Card purchase |
+| 1 | `6529NM-CA-2026-004`, whose registry label is now "Themes and Variations #210", the title its record has given since [release 12](#release-12) |
+
+- The manifest is `bafkreif7lebbw463ueu6tpjayf57dpezyzxshmkm6eb4bovulg4xvtqzrm`, a 1,034-byte JCS
+  document (Keccak-256 `0x3f15f072e740a7363312baf77827ce7eb92f411736233f1749756e9314e13702`). The
+  source commit is `fafddc3d6752fa411d449fc1cecc66942c2851a6`, and the label is "6529 Network Museum
+  catalog 6529NM-PUBCAT-fafddc3, profile V1.2, release 13".
+- The file index is `bafybeibgz6t2kprfu7vzgyfiaqwq5yqqhkaitcr3ekpsxyzvribk3y6ttq`. It maps 6,631
+  paths, 419,434,331 bytes, to 6,385 distinct CIDs, in a 1,604,018-byte index with release 1's
+  layout. Against release 12's index it adds 0 paths, drops none, and gives new bytes at 3.
+- The payloads come to 12,721 bytes. By the operator's record, 6529's IPFS service pins them, the
+  manifest, the file index and the 3 files whose bytes no earlier release pinned. Each of these, and
+  every file of the six folders the catalog names, 337 items in all, was read back and matched its
+  CID.
+
+| Step | Block | Transaction | Gas used |
+| --- | ---: | --- | ---: |
+| Safe: open release 13, records 1 to 2, seal release 13 | 12,291,118 | `0x0ada48af4c030cd8f3a37afb556af52d6d66d202af47ecb74dc1dcead449a7af` | 2,949,438 |
+
+The transaction, at Safe nonce 252, was signed and sent as the earlier releases' were. With the
+toolkit at `v0.7.2`, set up as for [Release 9](#release-9):
+
+```bash
+SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co REGISTRY=0xD21b24aE64D82685B0752db11Fe6af473999A55C RELEASE=13 BLOCK=12291143 node examples/verify-release.mjs --files
+```
+
+On 7 December 2026 it printed:
+
+```text
+registry 0xD21b24aE64D82685B0752db11Fe6af473999A55C at block 12291143: build v1.0.0-beta.3
+releases: 13; checking release 13 only
+release 13: 2 records, sealed true, manifest bafkreif7lebbw463ueu6tpjayf57dpezyzxshmkm6eb4bovulg4xvtqzrm
+manifest: committed true, header CID match, reconciled true, 2 member rows, 2 matching locators, 0 problems
+versions: 2 of 2 match their digest, canonical form and CID
+pairs: 2 of 2 use the hash algorithm their canonicalization page names; manifest named
+index: verified (dag-pb CIDv1, raw leaves, 1 MiB chunks, 1604018 bytes, RFC 8785)
+files: 6631 of 6631 match their size, SHA-256 and CID (419434331 bytes)
+OK: release 13 checked, of the registry's 13
+```
+
+Block 12,291,143 was then the finalized block. At that block, run without `RELEASE`, it printed `OK:
+13 of the registry's 13 releases checked`.
 
 
 ### Profile V1.3 schemas

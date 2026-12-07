@@ -65,6 +65,9 @@ No change to the contract; the runtime code hash stays `0x8db7…b958`.
   the Wave vote tallies, the Chromie Squiggle series essay and Art Blocks project facts, and acquisition
   titles that name what was acquired, with the day each acquisition's works entered the Museum's custody
   or, for works the Museum does not hold yet, the date of the decision that selected them.
+- [deployments.md](docs/deployments.md), `deployments/sepolia-v1.0.0-beta.3.json`, README.md and
+  testing.md: release 13 of the Museum's catalog, 2 records sealed on 7 December 2026: five paragraphs
+  added to the Museum's statement, and the last acquisition label that named a method.
 
 ## 1.0.0-beta.3 (2026-12-04)
 

@@ -41,8 +41,8 @@ them using [CIDOC CRM](https://cidoc-crm.org/) or [Linked Art](https://linked.ar
 
 ## See it
 
-The 6529 Network Museum's catalog is the first record: 4,739 versions of 3,516 subjects, in
-twelve releases of a registry on the Sepolia test network.
+The 6529 Network Museum's catalog is the first record: 4,741 versions of 3,516 subjects, in
+thirteen releases of a registry on the Sepolia test network.
 [6529.io/museum/network](https://6529.io/museum/network) shows the catalog with a reader of its
 own. The 6529.io server builds the pages from records it has checked against the chain. Your
 browser checks each image against its hash before showing it, and checks each subject's current
