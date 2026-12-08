@@ -71,6 +71,9 @@ No change to the contract; the runtime code hash stays `0x8db7…b958`.
 - [deployments.md](docs/deployments.md), `deployments/sepolia-v1.0.0-beta.3.json`, README.md and
   testing.md: release 14 of the Museum's catalog, 2 records sealed on 8 December 2026: the Network's
   vote on The Complaint Cards (not) by 6529 corrected from not adopted to open, with its status reading.
+- [deployments.md](docs/deployments.md), `deployments/sepolia-v1.0.0-beta.3.json`, README.md and
+  testing.md: release 15 of the Museum's catalog, 1 record sealed on 8 December 2026: version 1.1.0 of
+  the Chromie Squiggle essay.
 
 ## 1.0.0-beta.3 (2026-12-04)
 
