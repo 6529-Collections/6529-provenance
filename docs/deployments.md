@@ -1,13 +1,14 @@
 # Deployments
 
-The 6529 Network Museum's catalog is on one Sepolia registry of release `v1.0.0-beta.3`, in
-thirteen releases of the draft provenance profile V1.2. Release 1, sealed on 4 December 2026, holds the
-whole catalog: 3,467 records, each at version 1. [Releases 2 to 4](#release-2), all sealed on
-5 December 2026, hold 206, 728 and 13 records: later versions of the subjects that changed, and 9
-new subjects. [Releases 5 to 9](#release-5), all sealed on 6 December 2026, hold 64, 65, 26, 14
-and 21 records: later versions, and 3 new subjects. [Releases 10 to 13](#release-10), all sealed on
-7 December 2026, hold 82, 28, 25 and 2 records: later versions, and 37 new subjects. No registry runs on
-Ethereum mainnet, and nothing here is audited.
+The 6529 Network Museum's catalog is on one Sepolia registry of release `v1.0.0-beta.3`, in fourteen
+releases of the draft provenance profile V1.2. Release 1, sealed on 4 December 2026, holds the whole
+catalog: 3,467 records, each at version 1. [Releases 2 to 4](#release-2), all sealed on 5 December
+2026, hold 206, 728 and 13 records: later versions of the subjects that changed, and 9 new subjects.
+[Releases 5 to 9](#release-5), all sealed on 6 December 2026, hold 64, 65, 26, 14 and 21 records:
+later versions, and 3 new subjects. [Releases 10 to 13](#release-10), all sealed on 7 December 2026,
+hold 82, 28, 25 and 2 records: later versions, and 37 new subjects. [Release 14](#release-14),
+sealed on 8 December 2026, holds 2 records: later versions of a Network decision and of its Wave
+status reading. No registry runs on Ethereum mainnet, and nothing here is audited.
 
 Demo: [6529.io/museum/network](https://6529.io/museum/network) is a Sepolia test preview with a
 registry reader and record verifier of its own. It copies the toolkit's code for the file index,
@@ -18,7 +19,7 @@ chain when the visitor presses Verify. Since 5 December 2026 the page reads this
 7 December 2026 its `version` meta tag named
 [`6529seize-frontend` commit `db40c97`](https://github.com/6529-Collections/6529seize-frontend/blob/db40c97ff9adb2331ecfa5716ebf260705740f07/lib/museum/onchain/constants.ts),
 whose reader names this registry. After release 12, its Verify read "Verified 3,516 of 3,516
-records", one for each subject; release 13 adds no subject.
+records", one for each subject; releases 13 and 14 add no subject.
 
 The content the registry points to is pinned on one service, 6529's IPFS node. The registry's
 hashes check a copy found anywhere else, but no copy is held outside 6529 yet, so the content stays
@@ -62,7 +63,7 @@ and no second machine, recomputed them.
 
 Release 1 is the Museum's catalog at Museum commit `fd33769`: every subject the catalog publishes,
 at its state at that commit, as version 1. A reader of the registry takes each subject's newest
-version across releases 1 to 13. The earlier versions of the subjects release 1 carries, and the
+version across releases 1 to 14. The earlier versions of the subjects release 1 carries, and the
 corrections between them, stay on the beta.1 registry, which this registry's declaration names as
 its predecessor.
 
@@ -966,6 +967,62 @@ OK: release 13 checked, of the registry's 13
 
 Block 12,291,143 was then the finalized block. At that block, run without `RELEASE`, it printed `OK:
 13 of the registry's 13 releases checked`.
+
+
+### Release 14
+
+Release 14 is the Museum's catalog at Museum commit `47bb852`. It corrects the outcome of the
+Network's vote on The Complaint Cards (not) by 6529 from not adopted to open. The vote had not
+closed, and the date the record gave was the day the 6529 API was read. The Safe opened and sealed
+it at 02:01:00 UTC on 8 December 2026, in one Safe transaction. It holds 2 records, both `active`:
+one `update` and one `correction`. By version: one second and one fourth. By record type: one
+decision and one observation. After it, the registry holds 4,743 versions of 3,516 subjects. No
+registration was needed.
+
+| Records | Change |
+| ---: | --- |
+| 1 | `6529NM-GOV-1052714`, the Network's vote on The Complaint Cards (not) by 6529, at version 4, a `correction`: outcome `open` in place of `not_adopted`, dated at the 7 December 2026 read of the 6529 API |
+| 1 | `6529NM-GOV-1052714.API-01`, that vote's Wave status reading, at version 2: the 7 December 2026 read, with voting open, 20 voters and sixth place |
+
+- The manifest is `bafkreifwzzvhagfjhw7vj5ca5r4b2uu7tomd6vm2mx5ay7uomfsnot6dxi`, a 1,049-byte JCS
+  document (Keccak-256 `0xab27132779588aa4d8d85dd4b79e0c8b86d47eeb6acfaf41c0105b3b946e2478`). The
+  source commit is `47bb8524a9b1a5b81dc4147b46e43857aeab2e22`, and the label is "6529 Network Museum
+  catalog 6529NM-PUBCAT-47bb852, profile V1.2, release 14".
+- The file index is `bafybeib4e5ago53eaqnh6hukffffe5wutcpawtduo3crnbgwpwulezx46q`. It maps 6,631
+  paths, 419,435,991 bytes, to 6,385 distinct CIDs, in a 1,604,019-byte index with release 1's
+  layout. Against release 13's index it adds 1 path, drops 1, and gives new bytes at 7.
+- The payloads come to 8,405 bytes. By the operator's record, 6529's IPFS service pins them, the
+  manifest, the file index and the 8 files whose bytes no earlier release pinned. Each of these, and
+  every file of the six folders the catalog names, 342 items in all, was read back and matched its
+  CID.
+
+| Step | Block | Transaction | Gas used |
+| --- | ---: | --- | ---: |
+| Safe: open release 14, records 1 to 2, seal release 14 | 12,292,467 | `0x7eaa9d2a157b76179e1a5d269becf3a4046a23a9eff8bd5e38a33c75c31301a8` | 3,170,465 |
+
+The transaction, at Safe nonce 253, was signed and sent as the earlier releases' were. With the
+toolkit at `v0.7.2`, set up as for [Release 9](#release-9):
+
+```bash
+SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co REGISTRY=0xD21b24aE64D82685B0752db11Fe6af473999A55C RELEASE=14 BLOCK=12292477 node examples/verify-release.mjs --files
+```
+
+On 8 December 2026 it printed:
+
+```text
+registry 0xD21b24aE64D82685B0752db11Fe6af473999A55C at block 12292477: build v1.0.0-beta.3
+releases: 14; checking release 14 only
+release 14: 2 records, sealed true, manifest bafkreifwzzvhagfjhw7vj5ca5r4b2uu7tomd6vm2mx5ay7uomfsnot6dxi
+manifest: committed true, header CID match, reconciled true, 2 member rows, 2 matching locators, 0 problems
+versions: 2 of 2 match their digest, canonical form and CID
+pairs: 2 of 2 use the hash algorithm their canonicalization page names; manifest named
+index: verified (dag-pb CIDv1, raw leaves, 1 MiB chunks, 1604019 bytes, RFC 8785)
+files: 6631 of 6631 match their size, SHA-256 and CID (419435991 bytes)
+OK: release 14 checked, of the registry's 14
+```
+
+Block 12,292,477 was then the finalized block. At that block, run without `RELEASE`, it printed `OK:
+14 of the registry's 14 releases checked`.
 
 
 ### Profile V1.3 schemas
