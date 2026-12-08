@@ -68,6 +68,9 @@ No change to the contract; the runtime code hash stays `0x8db7…b958`.
 - [deployments.md](docs/deployments.md), `deployments/sepolia-v1.0.0-beta.3.json`, README.md and
   testing.md: release 13 of the Museum's catalog, 2 records sealed on 7 December 2026: five paragraphs
   added to the Museum's statement, and the last acquisition label that named a method.
+- [deployments.md](docs/deployments.md), `deployments/sepolia-v1.0.0-beta.3.json`, README.md and
+  testing.md: release 14 of the Museum's catalog, 2 records sealed on 8 December 2026: the Network's
+  vote on The Complaint Cards (not) by 6529 corrected from not adopted to open, with its status reading.
 
 ## 1.0.0-beta.3 (2026-12-04)
 

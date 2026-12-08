@@ -1033,6 +1033,67 @@
       "subjectCount": 3516
     }
   },
+  "release14": {
+    "profile": "PRV_PROFILE_V1.2 (draft)",
+    "records": 2,
+    "sealed": true,
+    "newSubjects": 0,
+    "content": "The Museum's catalog at Museum commit 47bb852. It corrects the outcome of the Network's vote on The Complaint Cards (not) by 6529 from not adopted to open. The vote had not closed, and the date the record gave was the day the 6529 API was read.",
+    "byReason": {
+      "correction": 1,
+      "update": 1
+    },
+    "byRecordType": {
+      "PRV_DECISION": 1,
+      "PRV_OBSERVATION": 1
+    },
+    "byStatus": {
+      "active": 2
+    },
+    "payloadBytes": 8405,
+    "manifestCid": "bafkreifwzzvhagfjhw7vj5ca5r4b2uu7tomd6vm2mx5ay7uomfsnot6dxi",
+    "manifestKeccak256": "0xab27132779588aa4d8d85dd4b79e0c8b86d47eeb6acfaf41c0105b3b946e2478",
+    "manifestBytes": 1049,
+    "rootCid": "bafybeib4e5ago53eaqnh6hukffffe5wutcpawtduo3crnbgwpwulezx46q",
+    "rootCidIs": "the file index of the catalog's files: 6,631 paths, 419,435,991 bytes counted path by path, and 6,385 distinct CIDs; the index is a 1,604,019-byte UnixFS file under a dag-pb root, with raw leaves and 1 MiB chunks",
+    "sourceCommit": "6529-Collections/6529networkmuseum 47bb8524a9b1a5b81dc4147b46e43857aeab2e22 (catalog 6529NM-PUBCAT-47bb8524a9b1a5b81dc4147b46e43857aeab2e22)",
+    "label": "6529 Network Museum catalog 6529NM-PUBCAT-47bb852, profile V1.2, release 14",
+    "firstSequence": 4742,
+    "time": [
+      "2026-12-08T02:01:00Z",
+      "2026-12-08T02:01:00Z"
+    ],
+    "pinning": "By the operator's record, 6529's IPFS service pins the 2 payloads, the manifest, the file index and the 8 files whose bytes no earlier release pinned; these and every file of the six folders the catalog names, 342 items in all, were read back and matched their CIDs.",
+    "signing": "As for releases 1 to 13: two of the Safe's three owners signed the Safe transaction, and the deployer key submitted it.",
+    "safeNonces": [
+      253,
+      253
+    ],
+    "steps": [
+      {
+        "step": "records 1 to 2, open release 14, seal release 14",
+        "transaction": "0x7eaa9d2a157b76179e1a5d269becf3a4046a23a9eff8bd5e38a33c75c31301a8",
+        "block": 12292467,
+        "gasUsed": 3170465,
+        "records": 2
+      }
+    ],
+    "gasUsedTotal": 3170465,
+    "checks": [
+      {
+        "tool": "@6529-collections/provenance-core v0.7.2 (6529-Collections/6529-provenance-app bec0b1dade9bee78d71edd5910e82e3b37371150), examples/verify-release.mjs --files",
+        "endpoint": "https://sepolia.gateway.tenderly.co",
+        "block": 12292477,
+        "result": "OK. Release 14: 2 records, sealed; 2 of 2 versions match their digest, canonical form and CID; index verified; 6631 of 6631 files match their size, SHA-256 and CID (419435991 bytes). At the same block, run without RELEASE, all 14 releases OK."
+      }
+    ],
+    "after": {
+      "releaseCount": 14,
+      "openRelease": 0,
+      "sequenceCount": 4743,
+      "subjectCount": 3516
+    }
+  },
   "schemaRegistrations": [
     {
       "profile": "PRV_PROFILE_V1.3 (draft)",
