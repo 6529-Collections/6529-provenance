@@ -1,14 +1,15 @@
 # Deployments
 
-The 6529 Network Museum's catalog is on one Sepolia registry of release `v1.0.0-beta.3`, in fourteen
+The 6529 Network Museum's catalog is on one Sepolia registry of release `v1.0.0-beta.3`, in fifteen
 releases of the draft provenance profile V1.2. Release 1, sealed on 4 December 2026, holds the whole
 catalog: 3,467 records, each at version 1. [Releases 2 to 4](#release-2), all sealed on 5 December
 2026, hold 206, 728 and 13 records: later versions of the subjects that changed, and 9 new subjects.
 [Releases 5 to 9](#release-5), all sealed on 6 December 2026, hold 64, 65, 26, 14 and 21 records:
 later versions, and 3 new subjects. [Releases 10 to 13](#release-10), all sealed on 7 December 2026,
-hold 82, 28, 25 and 2 records: later versions, and 37 new subjects. [Release 14](#release-14),
-sealed on 8 December 2026, holds 2 records: later versions of a Network decision and of its Wave
-status reading. No registry runs on Ethereum mainnet, and nothing here is audited.
+hold 82, 28, 25 and 2 records: later versions, and 37 new subjects.
+[Releases 14 and 15](#release-14), both sealed on 8 December 2026, hold 2 and 1 records: later
+versions of a Network decision and of its Wave status reading, and of the Museum's Chromie Squiggle
+essay. No registry runs on Ethereum mainnet, and nothing here is audited.
 
 Demo: [6529.io/museum/network](https://6529.io/museum/network) is a Sepolia test preview with a
 registry reader and record verifier of its own. It copies the toolkit's code for the file index,
@@ -19,7 +20,7 @@ chain when the visitor presses Verify. Since 5 December 2026 the page reads this
 7 December 2026 its `version` meta tag named
 [`6529seize-frontend` commit `db40c97`](https://github.com/6529-Collections/6529seize-frontend/blob/db40c97ff9adb2331ecfa5716ebf260705740f07/lib/museum/onchain/constants.ts),
 whose reader names this registry. After release 12, its Verify read "Verified 3,516 of 3,516
-records", one for each subject; releases 13 and 14 add no subject.
+records", one for each subject; releases 13 to 15 add no subject.
 
 The content the registry points to is pinned on one service, 6529's IPFS node. The registry's
 hashes check a copy found anywhere else, but no copy is held outside 6529 yet, so the content stays
@@ -63,7 +64,7 @@ and no second machine, recomputed them.
 
 Release 1 is the Museum's catalog at Museum commit `fd33769`: every subject the catalog publishes,
 at its state at that commit, as version 1. A reader of the registry takes each subject's newest
-version across releases 1 to 14. The earlier versions of the subjects release 1 carries, and the
+version across releases 1 to 15. The earlier versions of the subjects release 1 carries, and the
 corrections between them, stay on the beta.1 registry, which this registry's declaration names as
 its predecessor.
 
@@ -1023,6 +1024,58 @@ OK: release 14 checked, of the registry's 14
 
 Block 12,292,477 was then the finalized block. At that block, run without `RELEASE`, it printed `OK:
 14 of the registry's 14 releases checked`.
+
+
+### Release 15
+
+Release 15 is the Museum's catalog at Museum commit `1260138`. It publishes version 1.1.0 of the
+Museum's Chromie Squiggle essay. The Safe opened and sealed it at 03:26:36 UTC on 8 December 2026,
+in one Safe transaction. It holds 1 record, `active`, a `correction`: the essay's second version.
+After it, the registry holds 4,744 versions of 3,516 subjects. No registration was needed.
+
+| Records | Change |
+| ---: | --- |
+| 1 | `6529NM-DOC-0596`, the essay *Chromie Squiggle: The Line That Opened Art Blocks*, at version 2, a `correction`: its version 1.1.0, which sets the contract's 9,037 mints before the pause beside Art Blocks' nine thousand and spells VonMises as MoMA does |
+
+- The manifest is `bafkreiffmithbgoh72qibv2lfjy7cplko3nai3zmlimj3t4l6expeofufu`, a 733-byte JCS
+  document (Keccak-256 `0x27e5e69bcc06fbf7d2ba9ffe23d02d4d42be39306d6df749cee6f9657b931513`). The
+  source commit is `126013805eb3b490856be260b58cbfffc403403a`, and the label is "6529 Network Museum
+  catalog 6529NM-PUBCAT-1260138, profile V1.2, release 15".
+- The file index is `bafybeihufeph66rqi3e2mweazupnelbl7xvsnihx62ulc7spalrfu7ozui`. It maps 6,631
+  paths, 419,437,846 bytes, to 6,385 distinct CIDs, in a 1,604,019-byte index with release 1's
+  layout. Against release 14's index it gives new bytes at 3 paths and adds or drops none.
+- The payload comes to 2,377 bytes. By the operator's record, 6529's IPFS service pins it, the
+  manifest, the file index and the 3 files whose bytes no earlier release pinned. Each of these, and
+  every file of the six folders the catalog names, 336 items in all, was read back and matched its
+  CID.
+
+| Step | Block | Transaction | Gas used |
+| --- | ---: | --- | ---: |
+| Safe: open release 15, record 1, seal release 15 | 12,292,872 | `0xe9da6b0a86fea4abdf078ae22733f49d50171c24dc9ceb0c0599dfe9eb1c6ec0` | 2,578,918 |
+
+The transaction, at Safe nonce 254, was signed and sent as the earlier releases' were. With the
+toolkit at `v0.7.2`, set up as for [Release 9](#release-9):
+
+```bash
+SEPOLIA_RPC_URL=https://sepolia.gateway.tenderly.co REGISTRY=0xD21b24aE64D82685B0752db11Fe6af473999A55C RELEASE=15 BLOCK=12292899 node examples/verify-release.mjs --files
+```
+
+On 8 December 2026 it printed:
+
+```text
+registry 0xD21b24aE64D82685B0752db11Fe6af473999A55C at block 12292899: build v1.0.0-beta.3
+releases: 15; checking release 15 only
+release 15: 1 records, sealed true, manifest bafkreiffmithbgoh72qibv2lfjy7cplko3nai3zmlimj3t4l6expeofufu
+manifest: committed true, header CID match, reconciled true, 1 member rows, 1 matching locators, 0 problems
+versions: 1 of 1 match their digest, canonical form and CID
+pairs: 1 of 1 use the hash algorithm their canonicalization page names; manifest named
+index: verified (dag-pb CIDv1, raw leaves, 1 MiB chunks, 1604019 bytes, RFC 8785)
+files: 6631 of 6631 match their size, SHA-256 and CID (419437846 bytes)
+OK: release 15 checked, of the registry's 15
+```
+
+Block 12,292,899 was then the finalized block. At that block, run without `RELEASE`, it printed `OK:
+15 of the registry's 15 releases checked`.
 
 
 ### Profile V1.3 schemas
