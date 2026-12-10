@@ -53,10 +53,11 @@ The verify script in
 checks a whole release from the chain and IPFS: for release 12, all 25 records and 6,631 files
 ([deployments.md](docs/deployments.md#release-12)).
 
-**Status:** release `v1.0.0-beta.3` runs on Sepolia only, while the community tests it. It has not
-been audited, and no audit is planned: it moves no money, each registry has one owner, and an owner
-who finds a flaw moves to a fixed registry ([SECURITY.md](SECURITY.md)). The registry and its
-transactions are in [deployments.md](docs/deployments.md).
+**Status:** release `v1.0.0` has the code of `v1.0.0-beta.3`, which runs on Sepolia only, while
+the community tests it. It has not been audited, and no audit is planned: it moves no money, each
+registry has one owner, and an owner who finds a flaw moves to a fixed registry
+([SECURITY.md](SECURITY.md)). The registry and its transactions are in
+[deployments.md](docs/deployments.md).
 
 ## Limits
 
