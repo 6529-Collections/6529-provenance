@@ -1,6 +1,6 @@
 # Deployments
 
-The 6529 Network Museum's catalog is on one Sepolia registry of release `v1.0.0-beta.3`, in fifteen
+The 6529 Network Museum's catalog is on one Sepolia registry of release `v1.0.0-beta.3`, in sixteen
 releases of the draft provenance profile V1.2. Release 1, sealed on 4 December 2026, holds the whole
 catalog: 3,467 records, each at version 1. [Releases 2 to 4](#release-2), all sealed on 5 December
 2026, hold 206, 728 and 13 records: later versions of the subjects that changed, and 9 new subjects.
@@ -9,7 +9,9 @@ later versions, and 3 new subjects. [Releases 10 to 13](#release-10), all sealed
 hold 82, 28, 25 and 2 records: later versions, and 37 new subjects.
 [Releases 14 and 15](#release-14), both sealed on 8 December 2026, hold 2 and 1 records: later
 versions of a Network decision and of its Wave status reading, and of the Museum's Chromie Squiggle
-essay. No registry runs on Ethereum mainnet, and nothing here is audited.
+essay. [Release 16](#release-16), sealed on 10 December 2026, holds 725 records: RAW DAO's history
+in The Assembly Collection's texts, and the collection's 160 work entries filed again as catalogue
+entries, as 160 new subjects. No registry runs on Ethereum mainnet, and nothing here is audited.
 
 Demo: [6529.io/museum/network](https://6529.io/museum/network) is a Sepolia test preview with a
 registry reader and record verifier of its own. It copies the toolkit's code for the file index,
@@ -19,8 +21,8 @@ release's file index before showing it, and checks each subject's current versio
 chain when the visitor presses Verify. Since 5 December 2026 the page reads this registry. On
 7 December 2026 its `version` meta tag named
 [`6529seize-frontend` commit `db40c97`](https://github.com/6529-Collections/6529seize-frontend/blob/db40c97ff9adb2331ecfa5716ebf260705740f07/lib/museum/onchain/constants.ts),
-whose reader names this registry. After release 12, its Verify read "Verified 3,516 of 3,516
-records", one for each subject; releases 13 to 15 add no subject.
+whose reader names this registry. On 10 December 2026, after release 16, its Verify read "Verified
+3,676 of 3,676 records", one for each subject.
 
 The content the registry points to is pinned on one service, 6529's IPFS node. The registry's
 hashes check a copy found anywhere else, but no copy is held outside 6529 yet, so the content stays
@@ -64,7 +66,7 @@ and no second machine, recomputed them.
 
 Release 1 is the Museum's catalog at Museum commit `fd33769`: every subject the catalog publishes,
 at its state at that commit, as version 1. A reader of the registry takes each subject's newest
-version across releases 1 to 15. The earlier versions of the subjects release 1 carries, and the
+version across releases 1 to 16. The earlier versions of the subjects release 1 carries, and the
 corrections between them, stay on the beta.1 registry, which this registry's declaration names as
 its predecessor.
 
@@ -1077,6 +1079,78 @@ OK: release 15 checked, of the registry's 15
 Block 12,292,899 was then the finalized block. At that block, run without `RELEASE`, it printed `OK:
 15 of the registry's 15 releases checked`.
 
+
+### Release 16
+
+Release 16 is the Museum's catalog at Museum commit `8058bd9`. It adds RAW DAO's history from 2021 to
+2025 to The Assembly Collection's texts, from the chain, Snapshot and Hugo Faz's record of RAW DAO,
+and files the collection's 160 work entries as catalogue entries. The Safe opened it at 18:26:24 UTC on
+10 December 2026 and sealed it at 18:33:48 UTC, in 14 Safe transactions. It holds 725 records: 160
+new subjects at version 1, with revision reason `initial`, and 565 later versions, with `update`.
+565 are `active` and 160 `superseded`. By record type, 365 are entities, 323 documents and 37
+relations. After it, the registry holds 5,469 versions of 3,676 subjects. No registration was
+needed.
+
+| Records | Change |
+| ---: | --- |
+| 1 | `6529NM-DOC-0462`, the essay *The Assembly Collection: 160 photographic works*, at version 4: RAW DAO's history from 2021 to 2025, the sale of its photographs to Assembly, and Hugo Faz's record of RAW DAO with its open points |
+| 2 | `6529NM-DOC-0460`, *The Assembly Collection*, and `6529NM-DOC-0529`, the collection's chronology and sources, at version 2 |
+| 160 | `6529NM-DOC-0597` to `6529NM-DOC-0756`, new subjects of kind `catalogue_entry`: each work's entry, with a provenance line, which 6529.io shows on the work's page |
+| 160 | `6529NM-DOC-0229` to `6529NM-DOC-0388`, the same entries as release 1 filed them, of kind `report`, at version 2 with their text unchanged: each is `superseded` by its new subject |
+| 402 | Records that cite a revised file by its CID: 160 works, 166 media records, 37 object records, 37 relations, the acquisition `6529NM-CA-2026-007` and the entity `6529NM-ART-0157` |
+
+- The manifest is `bafkreiflwedcswoimat3kmgi4dgocgz7utkwih2wn7evniewet7oz23mry`, a 217,034-byte
+  JCS document (Keccak-256 `0x3ef020ae2e040cd1470283b544a92c665b72c24db76ed2ca6a151cdf9370d7ad`).
+  The source commit is `8058bd95f09741ec762efc3644462858a991db1c`, and the label is "6529 Network
+  Museum catalog 6529NM-PUBCAT-8058bd9, profile V1.2, release 16".
+- The file index is `bafybeidepfq3p7hbsxvoajt42gef3q3baxtxjkcipuono6cj4bh6wztp7y`. It maps 6,804
+  paths, 420,052,886 bytes, to 6,558 distinct CIDs, in a 1,650,473-byte index with release 1's
+  layout. Against release 15's index it adds 173 paths, gives new bytes at 304 and drops none.
+- The payloads come to 4,199,111 bytes. By the operator's record, 6529's IPFS service pins them,
+  the manifest, the file index and the 308 files whose bytes no earlier release pinned. Each of
+  these, and every file of the six folders the catalog names, 1,373 items in all, was read back
+  and matched its CID.
+
+| Step | Block | Transaction | Gas used |
+| --- | ---: | --- | ---: |
+| Safe: open release 16, records 1 to 48 | 12,310,592 | `0x5e03168b3438f44cbc6d3346f1e1e8f2fea885df06fc62d90a18946d36aac67f` | 35,818,786 |
+| Safe: records 49 to 97 | 12,310,598 | `0x47a6e7982ec201b05cbf4f5b483f479eae92ff3faff710f4e75bbe352fb066ba` | 35,505,696 |
+| Safe: records 98 to 150 | 12,310,600 | `0x9fed323c811a511c727a504785b3c44ef8a82aa7346004b38131f829ea7590e8` | 35,648,428 |
+| Safe: records 151 to 207 | 12,310,602 | `0x7e4e2976d3be3705eda5b35fa8e9dfea06b8448db1c8bcc7bdb2b95800259327` | 35,786,913 |
+| Safe: records 208 to 266 | 12,310,604 | `0x7816c6e88d5c64a7c0956adb6d01f76a9fbc247d8e0f690c96e9e2b8ed603391` | 35,635,120 |
+| Safe: records 267 to 317 | 12,310,606 | `0x0d5d859f13c58d0e9416b82f5ef6b0b1ec2a564731127527c9b1aed993c5ea83` | 35,908,136 |
+| Safe: records 318 to 374 | 12,310,608 | `0x6ced701fcb6436a7277c2f44ff54fe506e3260c1f67386755f0942887ac78827` | 35,569,443 |
+| Safe: records 375 to 434 | 12,310,610 | `0x3d84b923d30a874c8267967c5ac479eee58f7e05740ecb6324e5d3e8996db597` | 35,675,135 |
+| Safe: records 435 to 492 | 12,310,616 | `0xea638f14861c3cee56e6c1753eb949a35acf4c09b489e2c1d5a793b68bce848a` | 35,268,595 |
+| Safe: records 493 to 552 | 12,310,618 | `0x15bd193cab5173f0d1437571e92210a23dab4e52c1d9d0badda844962bc93e25` | 35,339,690 |
+| Safe: records 553 to 599 | 12,310,620 | `0xc15d356ab17818411bd6b8a7180cdd05fa450a61ce8777f8ed15cb70bd41f1fd` | 35,710,727 |
+| Safe: records 600 to 642 | 12,310,622 | `0x9b6890a7b2dde19241d12582965e1566737465e4a87104915e81fcea10f92fab` | 35,322,466 |
+| Safe: records 643 to 687 | 12,310,624 | `0xca83f8b85fd5c86462d5de6fe993b1998cc07a329b72de30908795fd236d6bce` | 35,806,605 |
+| Safe: records 688 to 725, seal release 16 | 12,310,628 | `0xccb6bc34b0053c20fd6814588c725a175907bca3fd30749133e57d7588c6f961` | 30,611,847 |
+
+The 14 transactions, at Safe nonces 255 to 268, used 493,607,587 gas and were signed and sent as
+the earlier releases' were. With the toolkit at `v0.7.2`, set up as for [Release 9](#release-9):
+
+```bash
+SEPOLIA_RPC_URL=https://ethereum-sepolia-rpc.publicnode.com REGISTRY=0xD21b24aE64D82685B0752db11Fe6af473999A55C RELEASE=16 BLOCK=12310634 node examples/verify-release.mjs --files
+```
+
+On 10 December 2026 it printed:
+
+```text
+registry 0xD21b24aE64D82685B0752db11Fe6af473999A55C at block 12310634: build v1.0.0-beta.3
+releases: 16; checking release 16 only
+release 16: 725 records, sealed true, manifest bafkreiflwedcswoimat3kmgi4dgocgz7utkwih2wn7evniewet7oz23mry
+manifest: committed true, header CID match, reconciled true, 725 member rows, 725 matching locators, 0 problems
+versions: 725 of 725 match their digest, canonical form and CID
+pairs: 725 of 725 use the hash algorithm their canonicalization page names; manifest named
+index: verified (dag-pb CIDv1, raw leaves, 1 MiB chunks, 1650473 bytes, RFC 8785)
+files: 6804 of 6804 match their size, SHA-256 and CID (420052886 bytes)
+OK: release 16 checked, of the registry's 16
+```
+
+Block 12,310,634 was then the finalized block. At that block, run without `RELEASE`, it printed `OK:
+16 of the registry's 16 releases checked`.
 
 ### Profile V1.3 schemas
 

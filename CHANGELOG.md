@@ -4,6 +4,15 @@
 as test registries ([deployments.md](docs/deployments.md)); no release is deployed on Ethereum
 mainnet.
 
+## Unreleased
+
+No change to the contract; the runtime code hash stays `0x8db7…b958`.
+
+- [deployments.md](docs/deployments.md), `deployments/sepolia-v1.0.0-beta.3.json`, README.md and
+  testing.md: release 16 of the Museum's catalog, 725 records sealed on 10 December 2026: RAW DAO's
+  history in The Assembly Collection's texts, and the collection's 160 work entries filed again as
+  catalogue entries.
+
 ## 1.0.0 (2026-12-10)
 
 The first release that is not a release candidate. The contract is that of `1.0.0-beta.3`:
