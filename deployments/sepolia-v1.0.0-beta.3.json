@@ -1158,7 +1158,7 @@
     "records": 725,
     "sealed": true,
     "newSubjects": 160,
-    "content": "The Museum's catalog at Museum commit 8058bd9. It adds to The Assembly Collection's texts the history of RAW DAO, a DAO of collectors and photographers. That history, from 2021 to 2025, is drawn from the chain, Snapshot and Hugo Faz's record of RAW DAO. It also files the collection's 160 work entries as catalogue_entry texts: 160 new catalogue_entry subjects, the 160 report subjects they supersede, 3 texts and 402 records that cite a revised file by its CID.",
+    "content": "The Museum's catalog at Museum commit 8058bd9. It adds to The Assembly Collection's texts the history of RAW DAO, a DAO of collectors and photographers. That history, from 2021 to 2025, is drawn from the chain, Snapshot and Hugo Faz's record of RAW DAO. The release also files the collection's 160 work entries as catalogue_entry texts: 160 new catalogue_entry subjects, the 160 report subjects they supersede, 3 texts and 402 records that cite a revised file by its CID.",
     "byReason": {
       "initial": 160,
       "update": 565

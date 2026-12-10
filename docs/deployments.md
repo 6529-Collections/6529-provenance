@@ -1087,12 +1087,13 @@ Block 12,292,899 was then the finalized block. At that block, run without `RELEA
 
 Release 16 is the Museum's catalog at Museum commit `8058bd9`. It adds to The Assembly Collection's
 texts the history of RAW DAO, a DAO of collectors and photographers. That history, from 2021 to
-2025, is drawn from the chain, Snapshot and Hugo Faz's record of RAW DAO. It also files the
-collection's 160 work entries as `catalogue_entry` texts. The Safe opened it at 18:26:24 UTC on 10
-December 2026 and sealed it at 18:33:48 UTC, in 14 Safe transactions. It holds 725 records: 160 new
-subjects at version 1, with revision reason `initial`, and 565 later versions, with `update`. 565
-are `active` and 160 `superseded`. By record type, 365 are entities, 323 documents and 37 relations.
-After it, the registry holds 5,469 versions of 3,676 subjects. No registration was needed.
+2025, is drawn from the chain, Snapshot and Hugo Faz's record of RAW DAO. Release 16 also files the
+collection's 160 work entries as `catalogue_entry` texts. The Safe opened it at 18:26:24 UTC on
+10 December 2026 and sealed it at 18:33:48 UTC, in 14 Safe transactions. It holds 725 records: 160
+new subjects at version 1, with revision reason `initial`, and 565 later versions, with `update`.
+565 are `active` and 160 `superseded`. By record type, 365 are entities, 323 documents and 37
+relations. After it, the registry holds 5,469 versions of 3,676 subjects. No registration was
+needed.
 
 | Records | Change |
 | ---: | --- |
