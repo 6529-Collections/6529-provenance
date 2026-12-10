@@ -335,21 +335,22 @@ The prefix-only comparison of a 36-byte CID survived that check at first.
   December 2026 it sent 2 with release 5's 64 records, 2 with release 6's 65, 1 with release 7's 26,
   1 with release 8's 14 and 1 with release 9's 21. On 7 December 2026 it sent 2 with release 10's
   82, 1 with release 11's 28, 1 with release 12's 25 and 1 with release 13's 2. On 8 December 2026
-  it sent 1 with release 14's 2 and 1 with release 15's 1. The beta.1 registry and the earlier test
-  registries took the same path. The beta.1 registry's owner froze it on 4 December 2026 by
-  declaring a successor ([deployments.md](deployments.md#earlier-test-registries)). No deletion, key
-  change or ownership transfer has been sent on a live network.
+  it sent 1 with release 14's 2 and 1 with release 15's 1. On 10 December 2026 it sent 14 with
+  release 16's 725. The beta.1 registry and the earlier test registries took the same path. The
+  beta.1 registry's owner froze it on 4 December 2026 by declaring a successor
+  ([deployments.md](deployments.md#earlier-test-registries)). No deletion, key change or ownership
+  transfer has been sent on a live network.
 - The beta.3 registry runs the current rules, but its releases hold only first to fourth versions,
   with labels of at most 113 bytes. PUB-4's and REL-3's 256-byte labels, PUB-6's record
   type change, PUB-7's test of `effectiveAt`, and AUT-4's freeze at a block time that cuts to 0 have
-  run in these tests and on local nodes only. Each of the beta.3 registry's 4,744 versions passed
+  run in these tests and on local nodes only. Each of the beta.3 registry's 5,469 versions passed
   PUB-2's bound on `effectiveAt`, and no version on Sepolia has met its revert. The one freeze on a
   live network, the beta.1 registry's, ran on that registry's `v1.0.0-beta.1` build.
 - The Halmos proofs cover every value of their inputs within the bounds in
   [Symbolic proofs](#symbolic-proofs): four versions per subject, and the listed CID and literal
   lengths. On Sepolia, 22 subjects reached version 4 in the beta.3 registry's release 7, the proofs'
-  bound, and none has a fifth. No proof covers an unbounded history, and no other prover, such as
-  Certora or SMTChecker, has been run.
+  bound. After release 16, 129 subjects are at version 4, and none has a fifth. No proof covers an
+  unbounded history, and no other prover, such as Certora or SMTChecker, has been run.
 - Medusa runs only in the nightly workflow, for 30 minutes a night. It first passed on
   22 November 2026, in the earlier development repository. In this repository's first nightly run,
   on 28 November 2026, it made 3.1 million calls and all four properties held. Its harness runs
