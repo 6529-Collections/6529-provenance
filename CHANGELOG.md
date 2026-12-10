@@ -9,9 +9,9 @@ mainnet.
 No change to the contract; the runtime code hash stays `0x8db7…b958`.
 
 - [deployments.md](docs/deployments.md), `deployments/sepolia-v1.0.0-beta.3.json`, README.md and
-  testing.md: release 16 of the Museum's catalog, 725 records sealed on 10 December 2026: the
-  history of RAW DAO, a DAO of collectors and photographers, in The Assembly Collection's texts, and
-  the collection's 160 work entries filed again as `catalogue_entry` texts.
+  testing.md: release 16 of the Museum's catalog, 725 records sealed on 10 December 2026. They add
+  the history of RAW DAO, a DAO of collectors and photographers, to The Assembly Collection's texts,
+  and file the collection's 160 work entries again as 160 new `catalogue_entry` subjects.
 
 ## 1.0.0 (2026-12-10)
 

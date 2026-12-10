@@ -22,8 +22,10 @@ release's file index before showing it, and checks each subject's current versio
 chain when the visitor presses Verify. Since 5 December 2026 the page reads this registry. On
 7 December 2026 its `version` meta tag named
 [`6529seize-frontend` commit `db40c97`](https://github.com/6529-Collections/6529seize-frontend/blob/db40c97ff9adb2331ecfa5716ebf260705740f07/lib/museum/onchain/constants.ts),
-whose reader names this registry. At 19:08 UTC on 10 December 2026, after release 16, its Verify
-read "Verified 3,676 of 3,676 records in 12 seconds", one record for each subject.
+whose reader names this registry. At 19:08 UTC on 10 December 2026, after release 16, the tag named
+[`6529seize-frontend` commit `ea573de`](https://github.com/6529-Collections/6529seize-frontend/blob/ea573de63ef5a2e13806873af18fec0410762352/lib/museum/onchain/constants.ts),
+whose reader names the same registry. The page's Verify then read "Verified 3,676 of 3,676 records
+in 12 seconds", one record for each subject.
 
 The content the registry points to is pinned on one service, 6529's IPFS node. The registry's
 hashes check a copy found anywhere else, but no copy is held outside 6529 yet, so the content stays
@@ -1084,20 +1086,20 @@ Block 12,292,899 was then the finalized block. At that block, run without `RELEA
 ### Release 16
 
 Release 16 is the Museum's catalog at Museum commit `8058bd9`. It adds to The Assembly Collection's
-texts the history of RAW DAO, a DAO of collectors and photographers, from 2021 to 2025, drawn from
-the chain, Snapshot and Hugo Faz's record of RAW DAO. It also files the collection's 160 work
-entries as `catalogue_entry` texts. The Safe opened it at 18:26:24 UTC on 10 December 2026 and
-sealed it at 18:33:48 UTC, in 14 Safe transactions. It holds 725 records: 160 new subjects at
-version 1, with revision reason `initial`, and 565 later versions, with `update`. 565 are `active`
-and 160 `superseded`. By record type, 365 are entities, 323 documents and 37 relations. After it,
-the registry holds 5,469 versions of 3,676 subjects. No registration was needed.
+texts the history of RAW DAO, a DAO of collectors and photographers. That history, from 2021 to
+2025, is drawn from the chain, Snapshot and Hugo Faz's record of RAW DAO. It also files the
+collection's 160 work entries as `catalogue_entry` texts. The Safe opened it at 18:26:24 UTC on 10
+December 2026 and sealed it at 18:33:48 UTC, in 14 Safe transactions. It holds 725 records: 160 new
+subjects at version 1, with revision reason `initial`, and 565 later versions, with `update`. 565
+are `active` and 160 `superseded`. By record type, 365 are entities, 323 documents and 37 relations.
+After it, the registry holds 5,469 versions of 3,676 subjects. No registration was needed.
 
 | Records | Change |
 | ---: | --- |
 | 1 | `6529NM-DOC-0462`, the essay *The Assembly Collection: 160 photographic works*, at version 4: RAW DAO's history from 2021 to 2025, the sale of its photographs to Assembly, and Hugo Faz's record of RAW DAO |
 | 2 | `6529NM-DOC-0460`, *The Assembly Collection*, and `6529NM-DOC-0529`, the collection's chronology and sources, at version 2 |
 | 160 | `6529NM-DOC-0597` to `6529NM-DOC-0756`, new subjects of kind `catalogue_entry`: each work's entry, with a provenance line |
-| 160 | `6529NM-DOC-0229` to `6529NM-DOC-0388`, which release 1 published as `report` texts: version 2 of each, with its text unchanged, is `superseded` by the new subject |
+| 160 | `6529NM-DOC-0229` to `6529NM-DOC-0388`, which release 1 published as `report` texts: version 2 of each, with its text unchanged, is `superseded` by its new `catalogue_entry` subject |
 | 402 | Records that cite a revised file by its CID: 160 works, 166 media records, 37 object records, 37 relations, the acquisition `6529NM-CA-2026-007` and the entity `6529NM-ART-0157` |
 
 - The manifest is `bafkreiflwedcswoimat3kmgi4dgocgz7utkwih2wn7evniewet7oz23mry`, a 217,034-byte
