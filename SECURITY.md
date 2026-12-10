@@ -6,9 +6,9 @@ a reader can check content against its hash.
 
 The contract has not been audited, and no audit is planned. What it is keeps the risk small:
 
-- It has no function that receives or moves ether or tokens. In the build of release
-  `v1.0.0-beta.3`, none of its 51 functions is payable, it has no `receive` or `fallback`
-  function, and the runtime code has no `CALL`, `CALLCODE`, `DELEGATECALL` or `SELFDESTRUCT`. Two
+- It has no function that receives or moves ether or tokens. Release `v1.0.0` has the build of
+  `v1.0.0-beta.3`. In that build, none of its 51 functions is payable, it has no `receive` or
+  `fallback` function, and the runtime code has no `CALL`, `CALLCODE`, `DELEGATECALL` or `SELFDESTRUCT`. Two
   instructions reach another address, both run by `registerSchema`. A `STATICCALL` to the SHA-256
   precompile at `0x02` checks a stored schema document hashed with SHA-256. A `CREATE` with a value
   of zero, in [`SSTORE2.sol`](src/SSTORE2.sol), writes a stored schema document as data contracts.

@@ -4,9 +4,15 @@
 as test registries ([deployments.md](docs/deployments.md)); no release is deployed on Ethereum
 mainnet.
 
-## Unreleased
+## 1.0.0 (2026-12-10)
 
-No change to the contract; the runtime code hash stays `0x8db7…b958`.
+The first release that is not a release candidate. The contract is that of `1.0.0-beta.3`:
+`src/`, `script/` and `foundry.toml` are unchanged since that tag, and a build of each tag gives the
+same bytes. Runtime code hash
+`0x8db79d74b0818f766048928187d7d186a7688f0e1c3494bc6db122830207b958`, 23,573 bytes. Creation code
+hash `0x8122d59ae0291703e9dedcd72b949a77145bc68e56cad8e16f5f69a8344441ed`, 24,014 bytes. The
+interface ID of `IProvenanceRegistry` stays `0xbaf53c64`. No release is deployed on Ethereum
+mainnet.
 
 - SECURITY.md, [design.md](docs/design.md) and [specification.md](docs/specification.md): the
   bound on `effectiveAt` refuses a time in milliseconds later than 19:53:47.775 UTC on 3 November
