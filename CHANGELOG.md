@@ -12,8 +12,9 @@ No change to the contract; the runtime code hash stays `0x8db7…b958`.
   the chain: the deployment, the Safe's registrations and the publisher key's 50 transactions, each
   with its block, time, gas and price, and release 1's header and counts. The release record test
   checks a record the publisher key sent: nonces without gaps, record spans that cover release 1,
-  gas and cost totals exact to the wei, times in order, gas within each limit, and deployments.md's
-  mainnet table, totals and counts against the record.
+  gas and cost totals exact to the wei, times in order, at most one block per 12-second slot, gas
+  within each limit, the state read after the release against the recorded owner and code, and
+  deployments.md's mainnet table, totals and counts against the record.
 - [deployments.md](docs/deployments.md) leads with the mainnet registry. The Sepolia test
   registries, with each of the Museum registry's sixteen releases, move to the new
   [sepolia-registries.md](docs/sepolia-registries.md), and links into those sections point there.
