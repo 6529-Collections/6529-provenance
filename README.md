@@ -55,12 +55,11 @@ The verify script in
 checks a whole release from the chain and IPFS: for mainnet release 1, all 3,676 records and 6,805
 files ([deployments.md](docs/deployments.md#how-to-check-the-mainnet-registry)).
 
-**Status:** release `v1.0.0` runs the Museum's registry on Ethereum mainnet. It has the code of
-`v1.0.0-beta.3`, which runs the Museum's test registry on Sepolia. It has not been audited, and no
-audit is planned:
-it moves no money, each registry has one owner, and an owner who finds a flaw moves to a fixed
-registry ([SECURITY.md](SECURITY.md)). The registries and their transactions are in
-[deployments.md](docs/deployments.md).
+**Status:** release `v1.0.0` runs the Museum's registry on Ethereum mainnet, owned by a 1-of-1 Safe.
+It has the code of `v1.0.0-beta.3`, which runs the Museum's test registry on Sepolia. It has not
+been audited, and no audit is planned: it moves no money, each registry has one owner, and an owner
+who finds a flaw moves to a fixed registry ([SECURITY.md](SECURITY.md)). The registries and their
+transactions are in [deployments.md](docs/deployments.md).
 
 ## Limits
 

@@ -50,7 +50,7 @@ An outside review attacked contract commit `a1b4e6f`, the `v1.0.0-beta.1` build.
 findings about this repository was still present on `main` after `v1.0.0-beta.2`, at commit
 `ce1a096`. The contract fix is in the build for `v1.0.0-beta.3`. The beta.1 Sepolia registry keeps
 its records and that build's rules. Since 4 December 2026 the Museum's catalog is on a registry of
-`v1.0.0-beta.3` ([deployments.md](../deployments.md)).
+`v1.0.0-beta.3` ([sepolia-registries.md](../sepolia-registries.md)).
 
 | Finding | Disposition |
 | --- | --- |

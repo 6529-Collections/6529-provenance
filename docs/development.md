@@ -11,7 +11,7 @@ checks below; [CONTRIBUTING.md](../CONTRIBUTING.md) has the rest of the workflow
 | `src/` | The contract, its interface and the `SSTORE2` library. [src/README.md](../src/README.md) is the code map. |
 | `test/` | Foundry tests, with the subdirectories `invariant/`, `symbolic/`, `medusa/`, `fork/`, `examples/`, `utils/`, `fixtures/` and `snapshots/`. [testing.md](testing.md) describes each layer. |
 | `script/` | `Deploy.s.sol`, the deployment script, and `GasBench.s.sol`, the gas benchmark. |
-| `deployments/` | The release record of each registry deployed from a release, as its operator wrote it: approvals, transactions and gas. [deployments.md](deployments.md) describes each registry. |
+| `deployments/` | The release record of each registry deployed from a release, as its operator wrote it: approvals, transactions and gas. [deployments.md](deployments.md) and [sepolia-registries.md](sepolia-registries.md) describe each registry. |
 | `tools/` | Python checkers and generators, standard library only except `make_vectors.py` and the Slither runs in `check_slither.py` and `check_mutants.py`. |
 | `halmos.toml`, `medusa.json` | Settings for Halmos and Medusa; [testing.md](testing.md) has the commands. |
 | `docs/` | Everything else; [docs/README.md](README.md) is the index. |

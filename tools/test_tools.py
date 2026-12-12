@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import decimal
 import io
 import collections
 import json
@@ -576,6 +577,9 @@ class ReleaseRecordTest(unittest.TestCase):
         for path in records:
             with self.subTest(path.name):
                 r = json.loads(path.read_text(encoding="utf-8"))
+                if "publisherKeyTransactions" in r:
+                    self._check_publisher_key_record(r)
+                    continue
                 steps = r["safeTransactions"]["steps"]
                 self.assertEqual(sum(s["gasUsed"] for s in steps), r["safeTransactions"]["gasUsedTotal"])
                 self.assertEqual(
@@ -616,6 +620,95 @@ class ReleaseRecordTest(unittest.TestCase):
                     subjects += release["newSubjects"]
                     self.assertEqual(release["after"]["sequenceCount"], sequences)
                     self.assertEqual(release["after"]["subjectCount"], subjects)
+
+    def _check_publisher_key_record(self, r):
+        # A registry the publisher key deployed and published, with one Safe transaction for the
+        # registrations: the key's nonces run without gaps, and its spans cover release 1.
+        sent = r["publisherKeyTransactions"]
+        steps = sent["steps"]
+        self.assertEqual(sum(s["gasUsed"] for s in steps), sent["gasUsedTotal"])
+        self.assertEqual([s["nonce"] for s in steps], list(range(sent["nonces"][0], sent["nonces"][1] + 1)))
+        self.assertEqual(len({s["transaction"] for s in steps}), len(steps))
+        blocks = [s["block"] for s in steps]
+        self.assertEqual(blocks, sorted(blocks))
+        self.assertEqual(steps[0]["transaction"], r["deployment"]["transaction"])
+        self.assertEqual(r["deployment"]["deployer"], sent["sender"])
+        self.assertEqual(r["publisher"]["address"], sent["sender"])
+        self.assertLess(r["deployment"]["block"], r["registrations"]["block"])
+        self.assertLess(r["registrations"]["block"], blocks[1])
+        first = 1
+        for s in steps:
+            span = re.match(r"records ([0-9]+) to ([0-9]+)$", s["step"])
+            if span:
+                self.assertEqual((int(span[1]), int(span[2])), (first, first + s["records"] - 1), s["step"])
+                first += s["records"]
+        release = r["release1"]
+        self.assertEqual(first - 1, release["records"])
+        self.assertEqual(sum(release["byRecordType"].values()), release["records"])
+        self.assertEqual(sum(release["byStatus"].values()), release["records"])
+        self.assertEqual(r["stateAfter"]["sequenceCount"], release["records"])
+        self.assertEqual(r["stateAfter"]["subjectCount"], release["newSubjects"])
+        # The cost is the exact sum of gas times price, in wei.
+        wei = sum(s["gasUsed"] * decimal.Decimal(s["effectiveGasPriceGwei"]) * 10**9 for s in steps)
+        self.assertEqual(wei, decimal.Decimal(sent["costEth"]) * 10**18)
+        # The deployment entry and the release times repeat their steps.
+        for field in ("transaction", "block", "time", "gasUsed", "gasLimit"):
+            self.assertEqual(r["deployment"][field], steps[0][field], field)
+        opened = [s for s in steps if s["step"].startswith("open release")]
+        sealed = [s for s in steps if s["step"].startswith("seal release")]
+        self.assertEqual([s["time"] for s in opened], [release["openedAt"]])
+        self.assertEqual([s["time"] for s in sealed], [release["sealedAt"]])
+        self.assertEqual(sent["time"], [steps[0]["time"], steps[-1]["time"]])
+        # Times never go back, and no transaction passes its limit or the EIP-7825 cap.
+        times = [s["time"] for s in steps]
+        self.assertEqual(times, sorted(times))
+        self.assertLess(r["deployment"]["time"], r["registrations"]["time"])
+        self.assertLessEqual(r["registrations"]["time"], release["openedAt"])
+        for s in steps + [r["registrations"]]:
+            self.assertLessEqual(s["gasUsed"], s["gasLimit"])
+            self.assertLessEqual(s["gasLimit"], 16_777_216)
+
+    def test_mainnet_record_agrees_with_deployments_md(self):
+        # The page's transaction table, totals and counts come from the record; a change to
+        # either one without the other fails here.
+        r = json.loads((self.ROOT / "deployments" / "mainnet-v1.0.0.json").read_text(encoding="utf-8"))
+        page = (self.ROOT / "docs" / "deployments.md").read_text(encoding="utf-8")
+        section = page[page.index("## Ethereum mainnet Museum registry") :]
+        section = section[: section.index("### How to check the mainnet registry")]
+        sent = r["publisherKeyTransactions"]
+        steps = sent["steps"]
+        by_hash = {s["transaction"]: s for s in steps}
+        by_hash[r["registrations"]["transaction"]] = r["registrations"]
+        rows = re.findall(r"^\| [^|]+ \| ([0-9,]+) \| `(0x[0-9a-f]{64})` \| ([0-9,]+) \|$", section, re.M)
+        self.assertEqual(len(rows), 6)
+        for block, tx, gas in rows:
+            self.assertIn(tx, by_hash)
+            self.assertEqual(int(block.replace(",", "")), by_hash[tx]["block"], tx)
+            self.assertEqual(int(gas.replace(",", "")), by_hash[tx]["gasUsed"], tx)
+        flat = " ".join(section.split())
+        prices = [decimal.Decimal(s["effectiveGasPriceGwei"]) for s in steps]
+        publish = [s for s in steps if "records" in s]
+        expected = [
+            f"the key sent {len(steps)} transactions",
+            f"They used {sent['gasUsedTotal']:,} gas",
+            f"cost {decimal.Decimal(sent['costEth']).quantize(decimal.Decimal('0.000001'))} ETH",
+            f"at {min(prices).quantize(decimal.Decimal('0.001'))} to {max(prices).quantize(decimal.Decimal('0.001'))} gwei",
+            f"The largest publish transaction used {max(s['gasUsed'] for s in publish):,} gas",
+            f"published its {r['release1']['records']:,} records in {len(publish)} transactions",
+        ]
+        words = {
+            "PRV_RELATION": "relations",
+            "PRV_ENTITY": "entities",
+            "PRV_DOCUMENT": "documents",
+            "PRV_OBSERVATION": "observations",
+            "PRV_RIGHTS": "rights statements",
+            "PRV_EVENT": "events",
+            "PRV_DECISION": "decisions",
+        }
+        expected += [f"{r['release1']['byRecordType'][k]:,} {w}" for k, w in words.items()]
+        expected += [f"{n:,} have the status `{k}`" if k == "active" else f"{n:,} `{k}`" for k, n in r["release1"]["byStatus"].items()]
+        for text in expected:
+            self.assertIn(text, flat)
 
 
 class RequirementsLockTest(unittest.TestCase):

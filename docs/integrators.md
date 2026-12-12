@@ -6,12 +6,14 @@ published, and rebuild the whole registry for an index. To fetch content you als
 gateway or node, or an Arweave gateway. You need nothing from the institution: no website, API or
 repository.
 
-The commands below use `$REGISTRY` and `$RPC_URL`. To try them, use the Museum's mainnet registry
-in [deployments.md](deployments.md#ethereum-mainnet-museum-registry) with a mainnet endpoint, or
-its Sepolia registry with a Sepolia endpoint. A read at an old block needs an endpoint that keeps
-that block's state ([deployments.md](deployments.md#how-to-check-it) names one for Sepolia). The ABI is in
-[`IProvenanceRegistry.sol`](../src/IProvenanceRegistry.sol), and after `forge build` the JSON ABI
-is `out/IProvenanceRegistry.sol/IProvenanceRegistry.json`. The [glossary](glossary.md) defines the
+The commands below use `$REGISTRY` and `$RPC_URL`. To try them, use the Museum's mainnet registry in
+[deployments.md](deployments.md#ethereum-mainnet-museum-registry) with a mainnet endpoint, or its
+Sepolia registry with a Sepolia endpoint. A read at an old block needs an endpoint that keeps that
+block's state ([sepolia-registries.md](sepolia-registries.md#how-to-check-it) names one for
+Sepolia). On 12 December 2026 the mainnet endpoint in deployments.md refused reads at old blocks, so
+a mainnet read at an old block needs an archive node, your own or a provider's. The ABI is in
+[`IProvenanceRegistry.sol`](../src/IProvenanceRegistry.sol), and after `forge build` the JSON ABI is
+`out/IProvenanceRegistry.sol/IProvenanceRegistry.json`. The [glossary](glossary.md) defines the
 terms.
 
 ## Check an address
@@ -188,7 +190,7 @@ The registry does not define the manifest's format; the institution does. The co
 defines one, "6529-provenance release manifest v1"
 ([release-manifest.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/release-manifest.md)),
 and its `reconcileRelease` runs these steps. The Sepolia Museum registry's release 1 was checked
-this way ([deployments.md](deployments.md#how-to-check-it)).
+this way ([sepolia-registries.md](sepolia-registries.md#how-to-check-it)).
 
 ## Frozen registries and successors
 

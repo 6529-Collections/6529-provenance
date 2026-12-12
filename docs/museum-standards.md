@@ -1,25 +1,25 @@
 # Museum standards
 
 6529 Provenance supports the cataloging conventions museums already share, all of them optional. A
-work can carry your accession number and its token. An artist or a place can carry a Getty ULAN,
-TGN or Wikidata ID, which helps readers find the same person or place across museum and library
-collections. Under profile V1.2, which the beta.1 Sepolia registry has registered, a work's type,
-materials and techniques and a creator's role can carry Getty AAT terms, and dates can use EDTF,
-seasons included. Labels carry language tags in the profile's subset of BCP 47. Because these names
-are shared, records connect to Getty and Wikidata data, and the toolkit's optional exports write a
-registry's records as Linked Art, LIDO, PREMIS or IIIF.
+work can carry your accession number and its token. An artist or a place can carry a Getty ULAN, TGN
+or Wikidata ID, which helps readers find the same person or place across museum and library
+collections. Under profiles V1.2 and V1.3, a work's type, materials and techniques and a creator's
+role can carry Getty AAT terms, and dates can use EDTF, seasons included. The Museum's mainnet
+registry has registered V1.3. Labels carry language tags in the profile's subset of BCP 47. Because
+these names are shared, records connect to Getty and Wikidata data, and the toolkit's optional
+exports write a registry's records as Linked Art, LIDO, PREMIS or IIIF.
 
 | Standard | What 6529 Provenance offers |
 | --- | --- |
 | [CIDOC CRM](#cidoc-crm) | A table of each family and kind against the CRM class that fits, and where none does ([Families and CIDOC CRM classes](#families-and-cidoc-crm-classes)). The optional [JSON-LD context](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/json-ld.md) reads a payload as CRM-based linked data. |
 | [Linked Art](#linked-art) | An optional export, `exportLinkedArt`, from `@6529-collections/provenance-core/linked-art` ([linked-art.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/linked-art.md)), whose output is checked against the official Linked Art schemas ([validation](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/linked-art.md#validation)) |
-| [Getty AAT, ULAN and TGN](#getty-vocabularies) | ULAN and TGN IDs and URIs in identifier and reference fields, and AAT terms in V1.2's `classified_as`, `materials`, `techniques` and `role_classified_as`. Optional checks against a vocabulary policy, `check.py --vocabulary POLICY` ([vocabularies.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/vocabularies.md)). |
+| [Getty AAT, ULAN and TGN](#getty-vocabularies) | ULAN and TGN IDs and URIs in identifier and reference fields, and AAT terms in the `classified_as`, `materials`, `techniques` and `role_classified_as` of V1.2 and V1.3. Optional checks against a vocabulary policy, `check.py --vocabulary POLICY` ([vocabularies.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/vocabularies.md)). |
 | [Wikidata](#wikidata) | IDs and URIs in identifier and reference fields, which the optional [vocabulary checks](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/vocabularies.md) recognize |
 | [LIDO](#lido) | An optional LIDO 1.1 export, `toLido`, from `@6529-collections/provenance-core/lido` ([lido.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/lido.md)) |
 | [Spectrum](#spectrum) | A guide from each Spectrum 5.1 procedure to the family that records its outcome ([spectrum.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/spectrum.md)) |
 | [PREMIS](#premis) | An optional PREMIS 3 export, `toPremis`, from `@6529-collections/provenance-core/premis` ([premis.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/premis.md)) |
 | [IIIF](#iiif) | Optional Presentation 3.0 manifests and collections, `buildIiif`, from `@6529-collections/provenance-core/iiif` ([iiif.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/iiif.md)), whose output is checked against the official IIIF schema ([validation](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/iiif.md#validation)) |
-| JSON-LD | Optional contexts for V1.1 and V1.2 payloads, which read a payload as linked data without changing its bytes ([json-ld.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/json-ld.md)) |
+| JSON-LD | Optional contexts for V1.1 to V1.3 payloads, which read a payload as linked data without changing its bytes ([json-ld.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/json-ld.md)) |
 | [EDTF](#edtf) | The schemas check the form of every date against the profile's subset of EDTF, and V1.2 adds seasons ([core.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/core.md#the-edtf-forms-v12-accepts)) |
 | [BCP 47](#language-tags) | The schemas check the form of every language tag against the profile's subset of BCP 47 ([core.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/core.md#language-tags)) |
 | [Dublin Core](#dublin-core) | The JSON-LD context maps a document's title, language and format to Dublin Core terms ([json-ld.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/json-ld.md)) |
@@ -31,7 +31,7 @@ registry's records as Linked Art, LIDO, PREMIS or IIIF.
 | Accession numbers, catalogue numbers | The institution mints one as each entity's `local_id` ([subject-ids.md](https://github.com/6529-Collections/6529-provenance-app/blob/main/profile/docs/subject-ids.md)) and can list it in `body.identifiers` |
 | [CAIP-19](https://chainagnostic.org/CAIPs/caip-19) | A token, as `eip155:1/erc721:0xa7d8d9ef8d8ce8992df33d8b8cf4aebabd5bd270/100000031`, in `body.identifiers` or in any reference |
 | Getty ULAN and TGN | An agent's or place's ID in `body.identifiers`, or its URI wherever a reference is allowed, such as `created_by`, an event's `participants` and `where` |
-| Getty AAT | Under V1.2, an entity's `classified_as`, `materials` and `techniques`, and an agent role's `role_classified_as`, each a list of terms such as `http://vocab.getty.edu/aat/300033618` |
+| Getty AAT | Under V1.2 and V1.3, an entity's `classified_as`, `materials` and `techniques`, and an agent role's `role_classified_as`, each a list of terms such as `http://vocab.getty.edu/aat/300033618` |
 | Wikidata | The same places as ULAN: a `Q` ID in `body.identifiers`, or the entity URI as a reference |
 | DOI, ISBN | `body.identifiers`, a reference (`doi:10.1000/182`), or a `local_id` where the subject is the published thing |
 | EDTF | Every date the record describes: an entity's `date`, an event's `when`, a relation's `when`, a rights record's `valid` |
@@ -119,7 +119,7 @@ this object:
 ```
 
 The toolkit's optional [Linked Art export](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/linked-art.md), `exportLinkedArt`
-from `@6529-collections/provenance-core/linked-art`, maps profile V1.1 and V1.2 records, and its
+from `@6529-collections/provenance-core/linked-art`, maps profile V1.1 to V1.3 records, and its
 output is checked against the official Linked Art schemas
 ([validation](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/linked-art.md#validation)). The latest version of each public
 work, object, artist, collection, text and decision becomes a JSON-LD document in the model's terms;
@@ -280,7 +280,7 @@ administrative part among them:
 
 The toolkit's optional [LIDO export](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/lido.md), `toLido` from
 `@6529-collections/provenance-core/lido`, writes one record per work, with its title,
-token, creators, accession, rights and images from profile V1.1 and V1.2 records. A V1.2 record's
+token, creators, accession, rights and images from profile V1.1 to V1.3 records. A V1.2 record's
 terms become LIDO's work types, materials and techniques, and actor roles. Its
 [field mapping](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/lido.md#field-mapping) leaves out exhibitions, condition
 reports and texts, which LIDO would hold in its relation sections. The export of the Museum's
@@ -416,7 +416,7 @@ on the Canvas. Labels are language maps, as the profile's are:
 
 The toolkit's optional [IIIF module](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/iiif.md), `buildIiif` from
 `@6529-collections/provenance-core/iiif`, builds Presentation 3.0 manifests and collections from
-profile V1.1 and V1.2 records, and its output is checked against the official IIIF schema
+profile V1.1 to V1.3 records, and its output is checked against the official IIIF schema
 ([validation](https://github.com/6529-Collections/6529-provenance-app/blob/main/docs/standards/iiif.md#validation)). It gives each image of the work itself a
 Canvas of its own, painted from its IPFS CID through a gateway, and writes no manifest for a record
 with no image to paint. The record's label, creators, identifiers and rights statements sit beside it, and a

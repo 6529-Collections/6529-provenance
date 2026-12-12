@@ -1,15 +1,19 @@
 # Gas
 
 Under the Osaka rules that mainnet runs today, publishing a new record in a batch costs about
-154,000 gas, or about 223,000 with a 55-byte label. A new version of an existing record costs
-about 117,000. The 6529 Network Museum's catalog went onto its Sepolia registry through a Safe:
-the deployment, the registrations and 3,467 records in release 1. Replayed under the Osaka rules,
+154,000 gas, or about 223,000 with a 55-byte label. A new version of an existing record costs about
+117,000. On Ethereum mainnet, the 47 publish transactions of the 6529 Network Museum's release 1
+used 183,388 gas a record on average. Its first 46 batches held 69 to 82 records each and used
+177,605 to 212,397 gas a record; the last held 11. With the deployment, the publisher key's 50
+transactions used 679,820,790 gas and cost 0.124613 ether, at 0.106 to 0.239 gwei
+([deployments.md](deployments.md#mainnet-transactions)).
+
+Before mainnet, the catalog went onto the Museum's Sepolia test registry through a Safe: the
+deployment, the registrations and 3,467 records in release 1. Replayed under the Osaka rules,
 those transactions used 651,500,645 gas, about 0.65 ether at a base fee of 1 gwei and 6.5 ether at
 10 gwei ([The Network Museum's catalog](#the-network-museums-catalog)). Under the Glamsterdam
 rules, which Sepolia runs, the same Safe transactions used 4.0 to 4.5 times as much
-([Under Glamsterdam](#under-glamsterdam)). On Ethereum mainnet, the Museum's release 1 used
-183,388 gas a record on average, and 177,605 to 212,397 a record in its batches of 69 to 82
-records ([deployments.md](deployments.md#mainnet-transactions)).
+([Under Glamsterdam](#under-glamsterdam)).
 
 ## How the figures were measured
 
@@ -91,10 +95,11 @@ From cold storage, with the CALL itself:
 | `registerSchema` with a 21,984-byte document stored on-chain | 4,896,632 | 5,000,000 |
 | `supportsInterface`, called from another account | 3,646 | 3,750 |
 
-Every row was measured on 6 December 2026 on the current code, with
-`forge test --match-path test/Gas.t.sol -vv` under Foundry 1.7.1, which prints each figure. The
-whole-transaction table was measured the same day on the same code, 23,573 bytes of runtime
-code.
+Every row was measured on 6 December 2026 on the current code, with `forge test --match-path
+test/Gas.t.sol -vv` under Foundry 1.7.1, which prints each figure. The whole-transaction table was
+measured the same day on the same code, 23,573 bytes of runtime code. Storing a schema document
+on-chain costs about 223 gas per byte, the rate the `registerSchema` row measures for its
+21,984-byte document.
 
 Each deletion row passes a non-zero reason digest, as a real deletion does, and the deletion
 record then writes its digest to a word of its own. With a zero digest the same calls cost about
@@ -148,9 +153,9 @@ through windows instead ([integrators.md](integrators.md#find-a-record)).
 
 ## The Network Museum's catalog
 
-The Museum's catalog went onto its Sepolia registry ([deployments.md](deployments.md)) in 105
-transactions: the deployment, then 104 Safe transactions. On 6 December 2026 each was sent again
-with its original input, to an Anvil node that forked Sepolia at block 12,271,231, the block
+The Museum's catalog went onto its Sepolia registry ([sepolia-registries.md](sepolia-registries.md))
+in 105 transactions: the deployment, then 104 Safe transactions. On 6 December 2026 each was sent
+again with its original input, to an Anvil node that forked Sepolia at block 12,271,231, the block
 before the deployment, and ran the Osaka rules:
 
 ```bash
@@ -183,19 +188,18 @@ Release 1's 45-record Safe transactions used about 8,076,000 gas each, under hal
 185,517 gas per record, about 81 records fit in 90% of the cap, and release 1 would need about 43
 transactions in place of 81.
 
-The catalog now has 3,476 subjects, 9 more than release 1 carried. Published as one first release
-on a new registry, at release 1's rate per record, it comes to about 653 million gas with the
-deployment and registrations. That is about 0.65 ether at a base fee of 1 gwei, and 6.5 ether at
-10 gwei. The figure is an estimate built on the measured 651,500,645. Storing a schema document
-on-chain adds about 223 gas per byte, the rate measured for the 21,984-byte document.
+Mainnet release 1 has since published the catalog's 3,676 subjects, sent by a publisher key
+directly, not through a Safe. With the deployment, the key's 50 transactions used 679,820,790 gas,
+and the Safe's registrations another 3,082,982
+([deployments.md](deployments.md#mainnet-transactions)).
 
 ## Under Glamsterdam
 
-Sepolia has run Glamsterdam since 6 October 2026. The Museum's Sepolia registry measured the
-first of these whole transactions there on 4 December 2026 ([deployments.md](deployments.md)). The
-beta.1 registry measured the next four on 28 November 2026
-([deployments.md](deployments.md#earlier-test-registries)), and an earlier test registry the last
-two on 22 November:
+Sepolia has run Glamsterdam since 6 October 2026. The Museum's Sepolia registry measured the first
+of these whole transactions there on 4 December 2026
+([sepolia-registries.md](sepolia-registries.md)). The beta.1 registry measured the next four on 28
+November 2026 ([sepolia-registries.md](sepolia-registries.md#earlier-test-registries)), and an
+earlier test registry the last two on 22 November:
 
 | Transaction on Sepolia | Gas used | Estimate below |
 | --- | ---: | ---: |
