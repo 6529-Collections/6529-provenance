@@ -1,2 +1,2 @@
 # Sigstore, which checks the Medusa download in the nightly workflow (docs/testing.md#second-fuzzer).
-sigstore==4.5.1
+sigstore==4.6.0
