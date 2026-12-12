@@ -9,9 +9,9 @@ The catalog was tested on Sepolia first, on a registry with the code of `v1.0.0`
 of earlier builds. [sepolia-registries.md](sepolia-registries.md) gives their addresses, releases,
 transactions and checks. Nothing here is audited, and no audit is planned.
 
-The content both registries point to is pinned on one service, 6529's IPFS node. The registries'
-hashes check a copy found anywhere else, but no copy is held outside 6529 yet, so the content stays
-fetchable only while that service keeps it.
+The content the mainnet and Sepolia Museum registries point to is pinned on one service, 6529's
+IPFS node. The registries' hashes check a copy found anywhere else, but no copy is held outside 6529
+yet, so the content stays fetchable only while that service keeps it.
 
 ## Ethereum mainnet Museum registry
 
