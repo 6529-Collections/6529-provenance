@@ -10,9 +10,11 @@ The commands below use `$REGISTRY` and `$RPC_URL`. To try them, use the Museum's
 [deployments.md](deployments.md#ethereum-mainnet-museum-registry) with a mainnet endpoint, or its
 Sepolia registry with a Sepolia endpoint. A read at an old block needs an endpoint that keeps that
 block's state ([sepolia-registries.md](sepolia-registries.md#how-to-check-it) names one for
-Sepolia). The ABI is in [`IProvenanceRegistry.sol`](../src/IProvenanceRegistry.sol), and after
-`forge build` the JSON ABI is `out/IProvenanceRegistry.sol/IProvenanceRegistry.json`. The
-[glossary](glossary.md) defines the terms.
+Sepolia). On 12 December 2026 the mainnet endpoint in deployments.md refused reads at old blocks, so
+a mainnet read at an old block needs an archive node, your own or a provider's. The ABI is in
+[`IProvenanceRegistry.sol`](../src/IProvenanceRegistry.sol), and after `forge build` the JSON ABI is
+`out/IProvenanceRegistry.sol/IProvenanceRegistry.json`. The [glossary](glossary.md) defines the
+terms.
 
 ## Check an address
 

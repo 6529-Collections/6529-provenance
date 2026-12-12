@@ -291,7 +291,7 @@ without an upgrade. 6529's contracts follow them. Each row says how `ProvenanceR
 | 13. Use plain legacy EVM, pinned to an EVM version every target chain runs | EOF is stagnant; `SELFDESTRUCT` is deprecated | `cancun`, no `SELFDESTRUCT` ([development.md](development.md#toolchain)) |
 | 14. Check the factory before a deterministic deployment | Presigned factory installs fail under EIP-8037 | The deploy script checks the deployer's code hash and stops with `DeployerCodeMismatch` |
 | 15. Leave a way forward | Without a proxy, a bug stays | Freeze and successor ([design.md](design.md#freeze-and-successor)) |
-| 16. Test on the public network that runs the next fork, with gas limits from `eth_estimateGas` | Local tools lag the fork | Deployed and published on Sepolia under Glamsterdam ([deployments.md](deployments.md)) |
+| 16. Test on the public network that runs the next fork, with gas limits from `eth_estimateGas` | Local tools lag the fork | Deployed and published on Sepolia under Glamsterdam ([sepolia-registries.md](sepolia-registries.md)) |
 
 The Ethereum Foundation lists eight assumptions that EIP-8037 and EIP-8038 break, with red flags
 and fixes, at [glamsterdam-gas-invariants](https://github.com/ethereum/glamsterdam-gas-invariants).

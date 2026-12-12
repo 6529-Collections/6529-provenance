@@ -151,9 +151,9 @@ through windows instead ([integrators.md](integrators.md#find-a-record)).
 
 ## The Network Museum's catalog
 
-The Museum's catalog went onto its Sepolia registry ([deployments.md](deployments.md)) in 105
-transactions: the deployment, then 104 Safe transactions. On 6 December 2026 each was sent again
-with its original input, to an Anvil node that forked Sepolia at block 12,271,231, the block
+The Museum's catalog went onto its Sepolia registry ([sepolia-registries.md](sepolia-registries.md))
+in 105 transactions: the deployment, then 104 Safe transactions. On 6 December 2026 each was sent
+again with its original input, to an Anvil node that forked Sepolia at block 12,271,231, the block
 before the deployment, and ran the Osaka rules:
 
 ```bash
@@ -186,19 +186,19 @@ Release 1's 45-record Safe transactions used about 8,076,000 gas each, under hal
 185,517 gas per record, about 81 records fit in 90% of the cap, and release 1 would need about 43
 transactions in place of 81.
 
-The catalog now has 3,476 subjects, 9 more than release 1 carried. Published as one first release
-on a new registry, at release 1's rate per record, it comes to about 653 million gas with the
-deployment and registrations. That is about 0.65 ether at a base fee of 1 gwei, and 6.5 ether at
-10 gwei. The figure is an estimate built on the measured 651,500,645. Storing a schema document
-on-chain adds about 223 gas per byte, the rate measured for the 21,984-byte document.
+Mainnet release 1 has since published the catalog's 3,676 subjects, sent by a publisher key
+directly, not through a Safe. With the deployment, the key's 50 transactions used 679,820,790 gas,
+and the Safe's registrations another 3,082,982
+([deployments.md](deployments.md#mainnet-transactions)). Storing a schema document on-chain adds
+about 223 gas per byte, the rate measured for the 21,984-byte document.
 
 ## Under Glamsterdam
 
-Sepolia has run Glamsterdam since 6 October 2026. The Museum's Sepolia registry measured the
-first of these whole transactions there on 4 December 2026 ([deployments.md](deployments.md)). The
-beta.1 registry measured the next four on 28 November 2026
-([sepolia-registries.md](sepolia-registries.md#earlier-test-registries)), and an earlier test registry the last
-two on 22 November:
+Sepolia has run Glamsterdam since 6 October 2026. The Museum's Sepolia registry measured the first
+of these whole transactions there on 4 December 2026
+([sepolia-registries.md](sepolia-registries.md)). The beta.1 registry measured the next four on 28
+November 2026 ([sepolia-registries.md](sepolia-registries.md#earlier-test-registries)), and an
+earlier test registry the last two on 22 November:
 
 | Transaction on Sepolia | Gas used | Estimate below |
 | --- | ---: | ---: |

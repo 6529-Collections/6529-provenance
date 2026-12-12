@@ -148,5 +148,7 @@ In scope: Solidity under `src/`, the deployment script under `script/`, and the 
   source, such as the institution's website.
 - The contract has not been audited. One registry runs on Ethereum mainnet, the 6529 Network
   Museum's; the other deployments are Sepolia test registries
-  ([docs/deployments.md](docs/deployments.md)).
-  [docs/testing.md](docs/testing.md#what-is-not-tested) lists what the tests do not cover.
+  ([docs/deployments.md](docs/deployments.md)). Its owner is a 1-of-1 Safe, so one signer controls
+  it, and the key that deployed it is its publisher. On 12 December 2026 `isPublisher` returned true
+  for that key. [docs/testing.md](docs/testing.md#what-is-not-tested) lists what the tests do not
+  cover.

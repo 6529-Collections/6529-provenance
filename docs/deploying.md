@@ -12,10 +12,10 @@ registry by chain ID and address, and check that its owner is the institution's 
 that chain ([integrators.md](integrators.md#check-an-address)).
 
 The steps below were run against a local Anvil node with the Osaka hardfork, and on Sepolia for the
-test registries in [deployments.md](deployments.md). The Museum's own release tool deployed its
-mainnet registry from the same creation code, and `Deploy.s.sol`'s four approvals did not run. By
-the operator's statement, the tool computed the address and init code hash before it sent the
-deployment and checked the code and owner after it. No second person recomputed them
+test registries in [sepolia-registries.md](sepolia-registries.md). The Museum's own release tool
+deployed its mainnet registry from the same creation code, and `Deploy.s.sol`'s four approvals did
+not run. By the operator's statement, the tool computed the address and init code hash before it
+sent the deployment and checked the code and owner after it. No second person recomputed them
 ([deployments.md](deployments.md#how-it-was-deployed-and-published)). For the current Sepolia
 registry, step 3 ran in two clones on one machine, with no second person
 ([sepolia-registries.md](sepolia-registries.md#how-it-was-deployed)).
@@ -302,7 +302,7 @@ longer matches that file, so the recorded hash is the hash of the committed sour
 Then check that each explorer you verified on shows the source. The build keeps the compiler's
 metadata hash, so Sourcify can report an exact match. For the Sepolia registries it did, and
 Blockscout shows them verified. None of them has been verified on Etherscan
-([deployments.md](deployments.md)).
+([sepolia-registries.md](sepolia-registries.md)).
 
 ## 7. Register names, from the Safe
 
