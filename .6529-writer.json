@@ -39,6 +39,10 @@
     {
       "claim": "\\bnot (deployed |live |running )?on (ethereum )?mainnet\\b|\\b(no (registry|registries|release|deployment)|nothing) (runs|is deployed|is live|is running|has been deployed) on (ethereum )?mainnet\\b|\\b(runs|deployed|deployments?|is) (only on sepolia|on sepolia only)\\b|\\bonly deployments (are|is)\\b[^.]{0,30}\\bsepolia\\b",
       "why": "The 6529 Network Museum's registry runs release v1.0.0 on Ethereum mainnet (docs/deployments.md)."
+    },
+    {
+      "claim": "\\bdraft (provenance |record )?profile\\b|\\bprofile (is|was) (a |still a )?draft\\b|\\bdraft v1\\.[0-9]\\b",
+      "why": "The provenance profile is in production use: the Museum's mainnet registry, release v1.0.0, holds its catalog under profile V1.3."
     }
   ],
   "raise": ["false-claim"]

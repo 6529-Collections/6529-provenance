@@ -2,7 +2,7 @@
 
 The 6529 Network Museum's catalog is on one Sepolia test registry of `v1.0.0-beta.3`, which has
 the code its [mainnet registry](deployments.md#ethereum-mainnet-museum-registry) runs, in
-sixteen releases of the draft profile V1.2. Release 1, sealed on 4 December 2026, holds the whole
+sixteen releases of profile V1.2. Release 1, sealed on 4 December 2026, holds the whole
 catalog: 3,467 records, each at version 1. [Releases 2 to 4](#release-2), all sealed on 5 December
 2026, hold 206, 728 and 13 records: later versions of the subjects that changed, and 9 new subjects.
 [Releases 5 to 9](#release-5), all sealed on 6 December 2026, hold 64, 65, 26, 14 and 21 records:
@@ -1156,7 +1156,7 @@ Block 12,310,634 was then the finalized block. At that block, run without `RELEA
 
 ### Profile V1.3 schemas
 
-On 5 December 2026 the owner Safe registered the nine `PRV_*_V1.3` schemas of the draft
+On 5 December 2026 the owner Safe registered the nine `PRV_*_V1.3` schemas of the
 provenance profile V1.3. One Safe transaction at Safe nonce 239 made nine `registerSchema` calls
 through MultiSendCallOnly:
 [`0x7037db0f9e8dea228e2ad095bc74aa0d2536a22c36ea2cf9cd98c5bdccac9313`](https://eth-sepolia.blockscout.com/tx/0x7037db0f9e8dea228e2ad095bc74aa0d2536a22c36ea2cf9cd98c5bdccac9313),

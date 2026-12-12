@@ -14,7 +14,7 @@
     "interfaceId": "0xbaf53c64"
   },
   "profile": {
-    "version": "PRV_PROFILE_V1.3 (draft)",
+    "version": "PRV_PROFILE_V1.3",
     "repository": "6529-Collections/6529-provenance-app",
     "releaseToolToolkit": {
       "tag": "v0.7.3",
@@ -82,7 +82,7 @@
     "signing": "The Safe's one owner signed and sent execTransaction."
   },
   "release1": {
-    "profile": "PRV_PROFILE_V1.3 (draft)",
+    "profile": "PRV_PROFILE_V1.3",
     "records": 3676,
     "sealed": true,
     "newSubjects": 3676,

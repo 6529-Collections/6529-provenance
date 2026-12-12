@@ -7,7 +7,7 @@ deployments are Sepolia test registries. It has not been audited, and no audit i
 
 Then read the pages in the order below, which takes about an hour and covers the contract, its
 tests and its claims. Each row links to the page that owns the fact. The TypeScript toolkit for
-reading and publishing, and the draft record profile, are reviewed in
+reading and publishing, and the record profile, are reviewed in
 [6529-provenance-app](https://github.com/6529-Collections/6529-provenance-app/blob/main/REVIEWING.md).
 
 ## Order

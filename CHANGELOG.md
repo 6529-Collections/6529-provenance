@@ -8,6 +8,9 @@ registries ([deployments.md](docs/deployments.md)).
 
 No change to the contract; the runtime code hash stays `0x8db7…b958`.
 
+- The provenance profile is no longer called a draft: the Museum's mainnet registry holds its
+  catalog under profile V1.3. The mainnet release record names `PRV_PROFILE_V1.3`, and 6529 Writer
+  flags "draft profile". The Sepolia release records keep the labels they had then.
 - `deployments/mainnet-v1.0.0.json`: the release record of the Museum's mainnet registry, read from
   the chain: the deployment, the Safe's registrations and the publisher key's 50 transactions, each
   with its block, time, gas and price, and release 1's header and counts. The release record test

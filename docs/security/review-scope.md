@@ -31,7 +31,7 @@ contracts for schema documents; the deploy script calls the canonical CREATE2 de
 - Tests, the checkers in `tools/`, the workflows and the docs, except where a finding shows a
   test or a doc states something the code does not do.
 - Safe, the CREATE2 deployer, IPFS, Arweave, and the content that records point to.
-- The TypeScript package and the draft record profile in
+- The TypeScript package and the record profile in
   [6529-provenance-app](https://github.com/6529-Collections/6529-provenance-app). They decide what a
   reader sees as verified and how signers see a transaction, so an institution should have them
   reviewed too, in their own engagement.

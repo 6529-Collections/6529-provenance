@@ -1,7 +1,7 @@
 # Deployments
 
 The 6529 Network Museum's catalog is on Ethereum mainnet, in one registry of release `v1.0.0`.
-Its release 1, sealed on 11 December 2026, holds the whole catalog under the draft provenance
+Its release 1, sealed on 11 December 2026, holds the whole catalog under the provenance
 profile V1.3: 3,676 records, one for each subject, each at version 1
 ([Ethereum mainnet Museum registry](#ethereum-mainnet-museum-registry)).
 
