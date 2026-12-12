@@ -146,5 +146,6 @@ OK: 1 of the registry's 1 releases checked
 
 `RPC_URL` points the script at your own Ethereum node and `IPFS_GATEWAYS` at your own IPFS node.
 `RELEASE` checks one release, and `CHAIN_ID=11155111` reads the Sepolia registry. Toolkit releases
-before `v0.8.0` name this build `v1.0.0-beta.3`, the first tag with this code, and need
-`CHAIN_ID=1` and an endpoint to read mainnet.
+before `v0.8.0` name this build `v1.0.0-beta.3`, the first tag with this code, and read their
+Sepolia registry by default. To read this one they need `CHAIN_ID=1`, `RPC_URL` set to a mainnet
+endpoint, and `REGISTRY=0x03412407fB9B9c38fFBA1046712a6d8cd9D52707`.
