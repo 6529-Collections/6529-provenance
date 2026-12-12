@@ -26,6 +26,7 @@ fetchable only while that service keeps it.
 | Salt | `keccak256("6529networkmuseum.mainnet.v1.0.0")`, `0x22067f963c6f1245a1ec6a0d7986216df65e441521f7243af348fb9f1c7383dc` |
 | Init code hash | `0x7a8f63c0e9fe3b4f2ab5301e8c9c9735580aaae228e02da675ae3e17d120a6f8`, for this owner |
 | Deployer | the publisher key, through the CREATE2 factory `0x4e59b44847b379578588920cA78FbF26c0B4956C` |
+| Release record | [`mainnet-v1.0.0.json`](../deployments/mainnet-v1.0.0.json) |
 
 The deployment transaction sent the CREATE2 factory this salt, then the 24,014 bytes of creation
 code, then the Safe as the owner word, and the registry is at the address they give. The
@@ -37,8 +38,9 @@ hash above. `owner()` was the Safe, `pendingOwner()` the zero address, `frozen()
 ### How it was deployed and published
 
 The Museum's own release tool sent the deployment and release 1, not
-[`Deploy.s.sol`](../script/Deploy.s.sol), and this repository holds no release record for it. The
-chain shows the transactions. How the tool was run is the operator's statement.
+[`Deploy.s.sol`](../script/Deploy.s.sol). Its release record,
+[`mainnet-v1.0.0.json`](../deployments/mainnet-v1.0.0.json), lists all 51 transactions with their
+blocks, times, gas and prices, read from the chain. How the tool was run is the operator's statement.
 
 The publisher key sent the deployment. The Safe then sent one transaction, a batch of 22 calls: 3
 canonicalizations, 9 record types, the 9 schemas of profile V1.3, and `setPublisher` for the key.
@@ -80,12 +82,12 @@ declaration names no predecessor, and the earlier versions on Sepolia stay there
 | Records 3,666 to 3,676 | 26,610,014 | `0xf26b3ac1a5093261a3183e457fc47ba48542a194a7eba6ec5ac520dd4cbdf1e2` | 2,036,987 |
 | Seal release 1 | 26,610,016 | `0xc43646565211cadfe447775a1c4aa557a2dc33874166407568736c1cd13cbadb` | 68,508 |
 
-The deployment was mined at 19:29:35 UTC on 11 December 2026, and the Safe's transaction, Safe
-nonce 0, at 22:23:11 UTC. The key opened release 1 at 22:23:23 UTC and sealed it at 22:39:11 UTC,
-in blocks 26,609,937 to 26,610,016. With the deployment, the key sent 50 transactions, nonces 0 to
-49, which an explorer lists under its address. They used 679,820,790 gas and cost 0.124613 ETH, at
-0.106 to 0.239 gwei. The largest publish transaction used 14,764,672 gas, under the cap of
-16,777,216 per transaction (EIP-7825).
+The deployment was mined at 19:29:35 UTC on 11 December 2026, and the Safe's transaction, Safe nonce
+0, at 22:23:11 UTC. The key opened release 1 at 22:23:23 UTC and sealed it at 22:39:11 UTC, in
+blocks 26,609,937 to 26,610,016. With the deployment, the key sent 50 transactions, nonces 0 to 49,
+each listed in the release record. They used 679,820,790 gas and cost 0.124613 ETH, at 0.106 to
+0.239 gwei. The largest publish transaction used 14,764,672 gas, under the cap of 16,777,216 per
+transaction (EIP-7825).
 
 ### How to check the mainnet registry
 

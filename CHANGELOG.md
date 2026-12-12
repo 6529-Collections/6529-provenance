@@ -8,6 +8,11 @@ registries ([deployments.md](docs/deployments.md)).
 
 No change to the contract; the runtime code hash stays `0x8db7…b958`.
 
+- `deployments/mainnet-v1.0.0.json`: the release record of the Museum's mainnet registry, read from
+  the chain: the deployment, the Safe's registrations and the publisher key's 50 transactions, each
+  with its block, time, gas and price, and release 1's header and counts. The release record test
+  checks a record the publisher key sent: nonces without gaps, record spans that cover release 1,
+  and totals that agree.
 - [deployments.md](docs/deployments.md) leads with the mainnet registry. The Sepolia test
   registries, with each of the Museum registry's sixteen releases, move to the new
   [sepolia-registries.md](docs/sepolia-registries.md), and links into those sections point there.

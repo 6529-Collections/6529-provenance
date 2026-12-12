@@ -576,6 +576,9 @@ class ReleaseRecordTest(unittest.TestCase):
         for path in records:
             with self.subTest(path.name):
                 r = json.loads(path.read_text(encoding="utf-8"))
+                if "publisherKeyTransactions" in r:
+                    self._check_publisher_key_record(r)
+                    continue
                 steps = r["safeTransactions"]["steps"]
                 self.assertEqual(sum(s["gasUsed"] for s in steps), r["safeTransactions"]["gasUsedTotal"])
                 self.assertEqual(
@@ -616,6 +619,34 @@ class ReleaseRecordTest(unittest.TestCase):
                     subjects += release["newSubjects"]
                     self.assertEqual(release["after"]["sequenceCount"], sequences)
                     self.assertEqual(release["after"]["subjectCount"], subjects)
+
+    def _check_publisher_key_record(self, r):
+        # A registry the publisher key deployed and published, with one Safe transaction for the
+        # registrations: the key's nonces run without gaps, and its spans cover release 1.
+        sent = r["publisherKeyTransactions"]
+        steps = sent["steps"]
+        self.assertEqual(sum(s["gasUsed"] for s in steps), sent["gasUsedTotal"])
+        self.assertEqual([s["nonce"] for s in steps], list(range(sent["nonces"][0], sent["nonces"][1] + 1)))
+        self.assertEqual(len({s["transaction"] for s in steps}), len(steps))
+        blocks = [s["block"] for s in steps]
+        self.assertEqual(blocks, sorted(blocks))
+        self.assertEqual(steps[0]["transaction"], r["deployment"]["transaction"])
+        self.assertEqual(r["deployment"]["deployer"], sent["sender"])
+        self.assertEqual(r["publisher"]["address"], sent["sender"])
+        self.assertLess(r["deployment"]["block"], r["registrations"]["block"])
+        self.assertLess(r["registrations"]["block"], blocks[1])
+        first = 1
+        for s in steps:
+            span = re.match(r"records ([0-9]+) to ([0-9]+)$", s["step"])
+            if span:
+                self.assertEqual((int(span[1]), int(span[2])), (first, first + s["records"] - 1), s["step"])
+                first += s["records"]
+        release = r["release1"]
+        self.assertEqual(first - 1, release["records"])
+        self.assertEqual(sum(release["byRecordType"].values()), release["records"])
+        self.assertEqual(sum(release["byStatus"].values()), release["records"])
+        self.assertEqual(r["stateAfter"]["sequenceCount"], release["records"])
+        self.assertEqual(r["stateAfter"]["subjectCount"], release["newSubjects"])
 
 
 class RequirementsLockTest(unittest.TestCase):
