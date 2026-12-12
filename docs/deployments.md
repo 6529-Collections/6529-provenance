@@ -118,31 +118,34 @@ The release is sealed, starts at sequence 1 and holds 3,676 records. The publish
 sealed it. The two CIDs are in binary: `0x017012201ae5…` is the manifest's `bafybeia24…`, and
 `0x01701220751e…` is the file index's `bafybeidvd…`. The Arweave ID is zero.
 
-To check the whole release, run the toolkit's verify script with the chain ID and a mainnet
-endpoint. It checks the same things as for the
+To check every sealed release, run the verify script of toolkit `v0.8.0`, which reads this registry
+by default through a public endpoint. It checks the same things as for the
 [Sepolia registry](sepolia-registries.md#how-to-check-it):
 
 ```bash
-git clone --branch v0.7.4 https://github.com/6529-Collections/6529-provenance-app.git
+git clone --branch v0.8.0 https://github.com/6529-Collections/6529-provenance-app.git
 cd 6529-provenance-app
 pnpm install --frozen-lockfile
 pnpm build
-CHAIN_ID=1 RPC_URL=https://ethereum-rpc.publicnode.com REGISTRY=0x03412407fB9B9c38fFBA1046712a6d8cd9D52707 RELEASE=1 node examples/verify-release.mjs --files
+node examples/verify-release.mjs --files
 ```
 
 On 12 December 2026 it printed:
 
 ```text
-registry 0x03412407fB9B9c38fFBA1046712a6d8cd9D52707 at block 26613536: build v1.0.0-beta.3
-releases: 1; checking release 1 only
+registry 0x03412407fB9B9c38fFBA1046712a6d8cd9D52707 on chain 1 through ethereum-rpc.publicnode.com at block 26614238: build v1.0.0
+releases: 1; checking every release that is sealed
 release 1: 3676 records, sealed true, manifest bafybeia24vcgvvgzfofl7qobout52tq36vd5hbhnvfrfs37raniajbizhy
 manifest: committed true, header CID match, reconciled true, 3676 member rows, 3676 matching locators, 0 problems
 versions: 3676 of 3676 match their digest, canonical form and CID
 pairs: 3676 of 3676 use the hash algorithm their canonicalization page names; manifest named
 index: verified (dag-pb CIDv1, raw leaves, 1 MiB chunks, 1650737 bytes, RFC 8785)
 files: 6805 of 6805 match their size, SHA-256 and CID (420076622 bytes)
-OK: release 1 checked, of the registry's 1
+OK: 1 of the registry's 1 releases checked
 ```
 
-The toolkit's list of builds names this code hash `v1.0.0-beta.3`, the first tag with this code;
-`v1.0.0` has the same bytes.
+`RPC_URL` points the script at your own Ethereum node and `IPFS_GATEWAYS` at your own IPFS node.
+`RELEASE` checks one release, and `CHAIN_ID=11155111` reads the Sepolia registry. Toolkit releases
+before `v0.8.0` name this build `v1.0.0-beta.3`, the first tag with this code, and read their
+Sepolia registry by default. To read this one they need `CHAIN_ID=1`, `RPC_URL` set to a mainnet
+endpoint, and `REGISTRY=0x03412407fB9B9c38fFBA1046712a6d8cd9D52707`.
