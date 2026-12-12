@@ -13,10 +13,11 @@ follows its schema. Your release tooling makes those checks before anyone signs.
 is published, only a later version or a deletion can undo it, and both stay visible.
 
 The Museum's Sepolia registry took its release 1, 3,467 records, through a 2-of-3 Safe in 81
-transactions of 6 to 45 records ([deployments.md](deployments.md#transactions)). Deletion, key
-changes and ownership transfer have not been sent on a live network, and no registry runs on
-mainnet. Run a full release on a test network through your own Safe before your first mainnet
-release.
+transactions of 6 to 45 records ([deployments.md](deployments.md#transactions)). Its mainnet
+registry took release 1, 3,676 records, from a publisher key in 47 transactions of 11 to 82
+records ([deployments.md](deployments.md#mainnet-transactions)). Deletion, key revocation and
+ownership transfer have not been sent on a live network. Run a full release on a test network
+through your own Safe before your first mainnet release.
 
 ## What one release contains
 

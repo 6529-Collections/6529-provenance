@@ -9,10 +9,11 @@ below as well.
   `tools/`. Do not add exporters, viewers, web code or record tooling.
 - The contract's behavior is the [specification](docs/specification.md). Do not change behavior,
   storage layout, events or errors without an issue that the maintainers have agreed to.
-- **Maturity: not audited, no audit planned, not on mainnet.** The contract moves no money, each
-  registry has one owner, and an owner can move to a fixed registry ([SECURITY.md](SECURITY.md)).
-  The only deployments are Sepolia test registries ([deployments.md](docs/deployments.md)). Never
-  write that the contract is audited or deployed on mainnet, or that an audit is coming. <!-- writing: allow false-claim: the sentence forbids these claims -->
+- **Maturity: not audited, no audit planned.** The contract moves no money, each registry has one
+  owner, and an owner can move to a fixed registry ([SECURITY.md](SECURITY.md)). Release `v1.0.0`
+  runs one registry on Ethereum mainnet, the 6529 Network Museum's; the other deployments are
+  Sepolia test registries ([deployments.md](docs/deployments.md)). Never write that the contract is
+  audited, or that an audit is coming. <!-- writing: allow false-claim: the sentence forbids these claims -->
 
 ## Rules for code
 

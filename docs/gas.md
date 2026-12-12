@@ -7,7 +7,9 @@ the deployment, the registrations and 3,467 records in release 1. Replayed under
 those transactions used 651,500,645 gas, about 0.65 ether at a base fee of 1 gwei and 6.5 ether at
 10 gwei ([The Network Museum's catalog](#the-network-museums-catalog)). Under the Glamsterdam
 rules, which Sepolia runs, the same Safe transactions used 4.0 to 4.5 times as much
-([Under Glamsterdam](#under-glamsterdam)).
+([Under Glamsterdam](#under-glamsterdam)). On Ethereum mainnet, the Museum's release 1 used
+183,388 gas a record on average, and 177,605 to 212,397 a record in its batches of 69 to 82
+records ([deployments.md](deployments.md#mainnet-transactions)).
 
 ## How the figures were measured
 
@@ -189,7 +191,7 @@ on-chain adds about 223 gas per byte, the rate measured for the 21,984-byte docu
 
 ## Under Glamsterdam
 
-Sepolia has run Glamsterdam since 6 October 2026. The Museum's current registry measured the
+Sepolia has run Glamsterdam since 6 October 2026. The Museum's Sepolia registry measured the
 first of these whole transactions there on 4 December 2026 ([deployments.md](deployments.md)). The
 beta.1 registry measured the next four on 28 November 2026
 ([deployments.md](deployments.md#earlier-test-registries)), and an earlier test registry the last

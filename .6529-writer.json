@@ -37,8 +37,8 @@
       "why": "No audit of ProvenanceRegistry is planned."
     },
     {
-      "claim": "\\b(registry|registries|contract|ProvenanceRegistry|release|it) (is|was|are|were|has been|have been|now) (deployed|live|running|launched|released) (on|to) (ethereum )?mainnet\\b|\\b(registry|registries|contract|ProvenanceRegistry) runs? on (ethereum )?mainnet\\b|\\bdeployed (on|to) (ethereum )?mainnet\\b",
-      "why": "The only deployments are Sepolia test registries; no release is deployed on Ethereum mainnet."
+      "claim": "\\bnot (deployed |live |running )?on (ethereum )?mainnet\\b|\\b(no (registry|registries|release|deployment)|nothing) (runs|is deployed|is live|is running|has been deployed) on (ethereum )?mainnet\\b|\\b(runs|deployed|deployments?|is) (only on sepolia|on sepolia only)\\b|\\bonly deployments (are|is)\\b[^.]{0,30}\\bsepolia\\b",
+      "why": "The 6529 Network Museum's registry runs release v1.0.0 on Ethereum mainnet (docs/deployments.md)."
     }
   ],
   "raise": ["false-claim"]

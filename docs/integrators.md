@@ -6,10 +6,10 @@ published, and rebuild the whole registry for an index. To fetch content you als
 gateway or node, or an Arweave gateway. You need nothing from the institution: no website, API or
 repository.
 
-No registry is deployed on mainnet. The commands below use `$REGISTRY` and `$RPC_URL`. To try
-them, use the Sepolia Museum registry in [deployments.md](deployments.md) with a Sepolia
-endpoint. A read at an old block needs an endpoint that keeps that block's state
-([deployments.md](deployments.md#how-to-check-it) names one). The ABI is in
+The commands below use `$REGISTRY` and `$RPC_URL`. To try them, use the Museum's mainnet registry
+in [deployments.md](deployments.md#ethereum-mainnet-museum-registry) with a mainnet endpoint, or
+its Sepolia registry with a Sepolia endpoint. A read at an old block needs an endpoint that keeps
+that block's state ([deployments.md](deployments.md#how-to-check-it) names one for Sepolia). The ABI is in
 [`IProvenanceRegistry.sol`](../src/IProvenanceRegistry.sol), and after `forge build` the JSON ABI
 is `out/IProvenanceRegistry.sol/IProvenanceRegistry.json`. The [glossary](glossary.md) defines the
 terms.
