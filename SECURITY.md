@@ -23,8 +23,8 @@ The contract has not been audited, and no audit is planned. What it is keeps the
 
 A flaw can still let someone write to, block or misreport a registry they do not own, until its
 owner moves to a successor. Against that stand the tests, the symbolic proofs, the mutation
-campaign and static analysis in [testing.md](docs/testing.md). Release `v1.0.0` runs the 6529
-Network Museum's registry on Ethereum mainnet, and test registries on Sepolia
+campaign and static analysis in [testing.md](docs/testing.md). The 6529 Network Museum's registry
+runs release `v1.0.0` on Ethereum mainnet; the other deployments are Sepolia test registries
 ([deployments.md](docs/deployments.md)).
 [docs/security/review-scope.md](docs/security/review-scope.md) gives what a security review
 covers. Static analysis findings and their reasons are in
@@ -148,5 +148,5 @@ In scope: Solidity under `src/`, the deployment script under `script/`, and the 
   source, such as the institution's website.
 - The contract has not been audited. One registry runs on Ethereum mainnet, the 6529 Network
   Museum's; the other deployments are Sepolia test registries
-  ([docs/deployments.md](docs/deployments.md)). [docs/testing.md](docs/testing.md#what-is-not-tested)
-  lists what the tests do not cover.
+  ([docs/deployments.md](docs/deployments.md)).
+  [docs/testing.md](docs/testing.md#what-is-not-tested) lists what the tests do not cover.

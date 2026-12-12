@@ -1,8 +1,8 @@
 # Reviewing 6529 Provenance
 
 Start with [README.md](README.md): what the registry stores, who can write to it, and its status.
-Release `v1.0.0` runs one registry on Ethereum mainnet, the 6529 Network Museum's, and test
-registries on Sepolia. It has not been audited, and no audit is planned;
+The 6529 Network Museum's registry runs release `v1.0.0` on Ethereum mainnet; the other
+deployments are Sepolia test registries. It has not been audited, and no audit is planned;
 [SECURITY.md](SECURITY.md) gives why the risk stays small.
 
 Then read the pages in the order below, which takes about an hour and covers the contract, its

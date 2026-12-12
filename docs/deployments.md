@@ -5,8 +5,8 @@ Its release 1, sealed on 11 December 2026, holds the whole catalog under the dra
 profile V1.3: 3,676 records, one for each subject, each at version 1
 ([Ethereum mainnet Museum registry](#ethereum-mainnet-museum-registry)).
 
-The same catalog is on one Sepolia test registry of release `v1.0.0-beta.3`, which has the same
-code, in sixteen releases of the draft profile V1.2. Release 1, sealed on 4 December 2026, holds the whole
+The same catalog is on one Sepolia test registry of `v1.0.0-beta.3`, with the same code, in
+sixteen releases of the draft profile V1.2. Release 1, sealed on 4 December 2026, holds the whole
 catalog: 3,467 records, each at version 1. [Releases 2 to 4](#release-2), all sealed on 5 December
 2026, hold 206, 728 and 13 records: later versions of the subjects that changed, and 9 new subjects.
 [Releases 5 to 9](#release-5), all sealed on 6 December 2026, hold 64, 65, 26, 14 and 21 records:
@@ -24,10 +24,11 @@ registry reader and record verifier of its own. It copies the toolkit's code for
 CID parsing and the IIIF, LIDO and Linked Art exports. The 6529.io server builds the pages from
 records it has checked against the chain. The visitor's browser checks each image against the
 release's file index before showing it, and checks each subject's current version against the
-chain when the visitor presses Verify. Since 5 December 2026 the page reads the Sepolia registry. On
-7 December 2026 its `version` meta tag named
+chain when the visitor presses Verify. Since 5 December 2026 the page reads the Sepolia registry.
+On 7 December 2026 its `version` meta tag named
 [`6529seize-frontend` commit `db40c97`](https://github.com/6529-Collections/6529seize-frontend/blob/db40c97ff9adb2331ecfa5716ebf260705740f07/lib/museum/onchain/constants.ts),
-whose reader names this registry. At 19:08 UTC on 10 December 2026, after release 16, the tag named
+whose reader names the Sepolia registry. At 19:08 UTC on 10 December 2026, after release 16, the
+tag named
 [`6529seize-frontend` commit `ea573de`](https://github.com/6529-Collections/6529seize-frontend/blob/ea573de63ef5a2e13806873af18fec0410762352/lib/museum/onchain/constants.ts),
 whose reader names the same registry. The page's Verify then read "Verified 3,676 of 3,676 records
 in 12 seconds", one record for each subject.
@@ -42,9 +43,9 @@ fetchable only while that service keeps it.
 | --- | --- |
 | Chain | Ethereum mainnet, chain ID 1 |
 | Registry | [`0x03412407fB9B9c38fFBA1046712a6d8cd9D52707`](https://eth.blockscout.com/address/0x03412407fB9B9c38fFBA1046712a6d8cd9D52707) |
-| Owner | Safe v1.5.0 [`0x10edE0205ce1b09271a269cD562722c513CB1e6F`](https://eth.blockscout.com/address/0x10edE0205ce1b09271a269cD562722c513CB1e6F), threshold 1 |
+| Owner | 1-of-1 Safe v1.5.0 [`0x10edE0205ce1b09271a269cD562722c513CB1e6F`](https://eth.blockscout.com/address/0x10edE0205ce1b09271a269cD562722c513CB1e6F): one owner and a threshold of 1, so one signer controls the registry |
 | Publisher | [`0xf818498eC7067363E44831d3BC3a8560778D4bb1`](https://eth.blockscout.com/address/0xf818498eC7067363E44831d3BC3a8560778D4bb1), a key the Safe approved with `setPublisher`. It can open releases, publish versions to them and seal them, and nothing else. |
-| Source | release `v1.0.0`, which has the code of `v1.0.0-beta.3`: the runtime and creation code hashes in [`ProvenanceRegistry.code.json`](../test/snapshots/ProvenanceRegistry.code.json), `0x8db79d74b0818f766048928187d7d186a7688f0e1c3494bc6db122830207b958` (23,573 bytes) and `0x8122d59ae0291703e9dedcd72b949a77145bc68e56cad8e16f5f69a8344441ed` (24,014 bytes) |
+| Source | release `v1.0.0`, commit `9874d94`, which has the code of `v1.0.0-beta.3`: the runtime and creation code hashes in [`ProvenanceRegistry.code.json`](../test/snapshots/ProvenanceRegistry.code.json), `0x8db79d74b0818f766048928187d7d186a7688f0e1c3494bc6db122830207b958` (23,573 bytes) and `0x8122d59ae0291703e9dedcd72b949a77145bc68e56cad8e16f5f69a8344441ed` (24,014 bytes) |
 | Source verification | [Sourcify, exact match](https://repo.sourcify.dev/1/0x03412407fB9B9c38fFBA1046712a6d8cd9D52707) of the creation and runtime code; [Blockscout, verified](https://eth.blockscout.com/address/0x03412407fB9B9c38fFBA1046712a6d8cd9D52707?tab=contract); Etherscan: not verified |
 | Salt | `keccak256("6529networkmuseum.mainnet.v1.0.0")`, `0x22067f963c6f1245a1ec6a0d7986216df65e441521f7243af348fb9f1c7383dc` |
 | Init code hash | `0x7a8f63c0e9fe3b4f2ab5301e8c9c9735580aaae228e02da675ae3e17d120a6f8`, for this owner |
@@ -63,21 +64,34 @@ The Museum's own release tool sent the deployment and release 1, not
 [`Deploy.s.sol`](../script/Deploy.s.sol), and this repository holds no release record for it. The
 chain shows the transactions. How the tool was run is the operator's statement.
 
-The publisher key sent the deployment. The Safe then sent one transaction, a batch of 22 calls:
-3 canonicalizations, 9 record types, the 9 schemas of profile V1.3, and `setPublisher` for the
-key. The key then opened release 1, published its 3,676 records in 47 transactions of 11 to 82
-records, and sealed it with an expected count of 3,676. Before it sent anything, the tool read the
-7,356 items release 1 writes: each record's payload and label, the manifest, the file index, the
-call data and the Safe's batch. None names Sepolia.
+The publisher key sent the deployment. The Safe then sent one transaction, a batch of 22 calls: 3
+canonicalizations, 9 record types, the 9 schemas of profile V1.3, and `setPublisher` for the key.
+The key then opened release 1, published its 3,676 records in 47 transactions of 11 to 82 records,
+and sealed it with an expected count of 3,676. By the operator's statement, before it sent anything
+the tool read the 7,356 items release 1 writes: each record's payload and label, the manifest, the
+file index, the call data and the Safe's batch. None names Sepolia.
 
-### What it holds
+### What the mainnet registry holds
 
 Release 1 is the Museum's catalog at Museum commit `f27c987`: every subject the catalog publishes,
 at its state at that commit, as version 1 under profile V1.3. The mainnet record starts here. Its
-declaration names no predecessor, and the earlier versions on Sepolia stay there. Release 1's
-manifest is `bafybeia24vcgvvgzfofl7qobout52tq36vd5hbhnvfrfs37raniajbizhy`, and its file index
-`bafybeidvdyo6hx6ddviruvncyygdq26lpxrpbfaobbogvwv4ccstwpeiha` lists 6,805 files, 420,076,622
-bytes.
+declaration names no predecessor, and the earlier versions on Sepolia stay there.
+
+- The profile's registrations: the canonicalizations `RFC8785_JCS`, `RAW_BYTES_LF` and
+  `RAW_BYTES`, the 9 record types, and the 9 `PRV_*_V1.3` schemas.
+- Release 1, sealed with 3,676 records, each with the revision reason `initial`: the registry
+  declaration, 1,441 relations, 824 entities, 760 documents, 282 observations, 198 rights
+  statements, 113 events and 57 decisions. 3,460 have the status `active`, 206 `superseded` and
+  10 `withdrawn`. The payloads come to 16,746,391 bytes.
+- The release header. The manifest is
+  `bafybeia24vcgvvgzfofl7qobout52tq36vd5hbhnvfrfs37raniajbizhy`, a 1,168,503-byte JCS document
+  (Keccak-256 `0xeb7a055b433e0559081435100fb1cc0c41c131d6b8751cfff1f962d025ef92f1`, the digest the
+  header holds). The source commit is `f27c98700c154a17a06322733e4d49fc67d5b5e2`.
+- The file index, named in the header's `rootCid`:
+  `bafybeidvdyo6hx6ddviruvncyygdq26lpxrpbfaobbogvwv4ccstwpeiha`. It maps 6,805 paths to their
+  `sha256`, size and IPFS `cid`, 420,076,622 bytes counted path by path, and names 6,559 distinct
+  CIDs. The index is 1,650,737 bytes, a UnixFS file under a dag-pb root with raw leaves and 1 MiB
+  chunks.
 
 ### Mainnet transactions
 
@@ -92,9 +106,10 @@ bytes.
 
 The deployment was mined at 19:29:35 UTC on 11 December 2026, and the Safe's transaction, Safe
 nonce 0, at 22:23:11 UTC. The key opened release 1 at 22:23:23 UTC and sealed it at 22:39:11 UTC,
-in blocks 26,609,937 to 26,610,016. With the deployment, the key sent 50 transactions. They used
-679,820,790 gas and cost 0.124613 ETH, at 0.106 to 0.239 gwei. The largest publish transaction used
-14,764,672 gas, under the cap of 16,777,216 per transaction (EIP-7825).
+in blocks 26,609,937 to 26,610,016. With the deployment, the key sent 50 transactions, nonces 0 to
+49, which an explorer lists under its address. They used 679,820,790 gas and cost 0.124613 ETH, at
+0.106 to 0.239 gwei. The largest publish transaction used 14,764,672 gas, under the cap of
+16,777,216 per transaction (EIP-7825).
 
 ### How to check the mainnet registry
 
@@ -108,7 +123,7 @@ cast call $REGISTRY "pendingOwner()(address)" --rpc-url $RPC_URL
 cast call $REGISTRY "isPublisher(address)(bool)" 0xf818498eC7067363E44831d3BC3a8560778D4bb1 --rpc-url $RPC_URL
 ```
 
-They print `true`, the runtime code hash
+On 12 December 2026 they printed `true`, the runtime code hash
 `0x8db79d74b0818f766048928187d7d186a7688f0e1c3494bc6db122830207b958`, the Safe, the zero address
 and `true`. Read release 1's header:
 

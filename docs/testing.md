@@ -327,10 +327,14 @@ The prefix-only comparison of a 36-byte CID survived that check at first.
 
 ## What is not tested
 
-- On Ethereum mainnet, the Museum's release tool deployed its registry of `v1.0.0` from a
-  publisher key. The owner Safe sent it one transaction with 21 registrations and `setPublisher`,
-  and the key then sent 49 more: `openRelease`, 47 with release 1's 3,676 records, up to 82 per
-  transaction, and `sealRelease` ([deployments.md](deployments.md#mainnet-transactions)).
+- On Ethereum mainnet, the Museum's release tool deployed its registry of `v1.0.0` from the key
+  the Safe then made its publisher. The owner Safe sent it one transaction with 21 registrations
+  and `setPublisher`, and the key then sent 49 more: `openRelease`, 47 with release 1's 3,676
+  records, up to 82 per transaction, and `sealRelease`
+  ([deployments.md](deployments.md#mainnet-transactions)). That run was under the Osaka rules
+  mainnet runs, and its owner is a Safe v1.5.0. The [Safe fork test](#safe-fork-test) and the
+  `safeTxGas` analysis in [publishing.md](publishing.md) cover Safe v1.4.1 only, and no release
+  has been published through a Safe on mainnet.
 - On Sepolia, under the Glamsterdam rules, the deployment script
   deployed the Museum's registry of `v1.0.0-beta.3` ([deployments.md](deployments.md)). A 2-of-3
   Safe sent it 83 transactions: 2 with 21 registrations, and 81 with release 1's 3,467 records, up

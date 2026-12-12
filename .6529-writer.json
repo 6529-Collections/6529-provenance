@@ -35,6 +35,10 @@
     {
       "claim": "\\baudit (is|was) (planned|scheduled|booked|coming|underway|in progress)\\b|\\b(upcoming|planned|scheduled|pending) audit\\b",
       "why": "No audit of ProvenanceRegistry is planned."
+    },
+    {
+      "claim": "\\bnot (deployed |live |running )?on (ethereum )?mainnet\\b|\\b(no (registry|registries|release|deployment)|nothing) (runs|is deployed|is live|is running|has been deployed) on (ethereum )?mainnet\\b|\\b(runs|deployed|deployments?|is) (only on sepolia|on sepolia only)\\b|\\bonly deployments (are|is)\\b[^.]{0,30}\\bsepolia\\b",
+      "why": "The 6529 Network Museum's registry runs release v1.0.0 on Ethereum mainnet (docs/deployments.md)."
     }
   ],
   "raise": ["false-claim"]
