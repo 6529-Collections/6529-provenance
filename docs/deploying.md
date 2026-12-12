@@ -292,7 +292,10 @@ cannot answer for itself. Then complete the release record. The records in
 | `deployment.checkedAfter` | The owner and code hash read at that block, and the endpoints that answered |
 
 The record of `v1.0.0-beta.1` predates `contract.creationCodeHash`, `deployment.initCodeHash` and
-`deployment.secondCheck`.
+`deployment.secondCheck`. The mainnet record,
+[`mainnet-v1.0.0.json`](../deployments/mainnet-v1.0.0.json), has no `deployment.approvals`,
+since `Deploy.s.sol` did not run, and lists the publisher key's transactions under
+`publisherKeyTransactions`.
 
 The code hash must equal `runtimeCodeHash` in
 [`test/snapshots/ProvenanceRegistry.code.json`](../test/snapshots/ProvenanceRegistry.code.json) at

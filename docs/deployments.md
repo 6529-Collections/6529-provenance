@@ -5,9 +5,9 @@ Its release 1, sealed on 11 December 2026, holds the whole catalog under the dra
 profile V1.3: 3,676 records, one for each subject, each at version 1
 ([Ethereum mainnet Museum registry](#ethereum-mainnet-museum-registry)).
 
-The catalog was tested on Sepolia first, on a registry with the code of `v1.0.0` and on four
-registries of earlier builds. [sepolia-registries.md](sepolia-registries.md) gives their
-addresses, releases, transactions and checks.
+The catalog was tested on Sepolia first, on a registry with the code of `v1.0.0` and on registries
+of earlier builds. [sepolia-registries.md](sepolia-registries.md) gives their addresses, releases,
+transactions and checks. Nothing here is audited, and no audit is planned.
 
 The content both registries point to is pinned on one service, 6529's IPFS node. The registries'
 hashes check a copy found anywhere else, but no copy is held outside 6529 yet, so the content stays
@@ -40,7 +40,8 @@ hash above. `owner()` was the Safe, `pendingOwner()` the zero address, `frozen()
 The Museum's own release tool sent the deployment and release 1, not
 [`Deploy.s.sol`](../script/Deploy.s.sol). Its release record,
 [`mainnet-v1.0.0.json`](../deployments/mainnet-v1.0.0.json), lists all 51 transactions with their
-blocks, times, gas and prices, read from the chain. How the tool was run is the operator's statement.
+blocks, times, gas and prices, read from the chain. How the tool was run is the operator's
+statement.
 
 The publisher key sent the deployment. The Safe then sent one transaction, a batch of 22 calls: 3
 canonicalizations, 9 record types, the 9 schemas of profile V1.3, and `setPublisher` for the key.

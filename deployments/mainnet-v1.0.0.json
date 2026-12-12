@@ -39,7 +39,7 @@
     "salt": "0x22067f963c6f1245a1ec6a0d7986216df65e441521f7243af348fb9f1c7383dc",
     "saltPreimage": "6529networkmuseum.mainnet.v1.0.0",
     "initCodeHash": "0x7a8f63c0e9fe3b4f2ab5301e8c9c9735580aaae228e02da675ae3e17d120a6f8",
-    "address": "0x03412407fB9B9c38fFBA1046712a6d8cd9D52707",
+    "predictedAddress": "0x03412407fB9B9c38fFBA1046712a6d8cd9D52707",
     "deployer": "0xf818498eC7067363E44831d3BC3a8560778D4bb1",
     "tool": "The 6529 Network Museum's release tool, not script/Deploy.s.sol, so the script's four approvals did not run.",
     "secondCheck": {
@@ -53,6 +53,17 @@
     "time": "2026-12-11T19:29:35Z",
     "gasUsed": 5237447,
     "gasLimit": 6387500,
+    "checkedAfter": {
+      "atBlock": 26613863,
+      "time": "2026-12-12T11:30:11Z",
+      "owner": "0x10edE0205ce1b09271a269cD562722c513CB1e6F",
+      "pendingOwner": "0x0000000000000000000000000000000000000000",
+      "runtimeCodeHash": "0x8db79d74b0818f766048928187d7d186a7688f0e1c3494bc6db122830207b958",
+      "frozen": false,
+      "successor": "0x0000000000000000000000000000000000000000",
+      "supportsInterface": "true for 0x01ffc9a7 and 0xbaf53c64, false for 0xffffffff",
+      "endpoint": "https://ethereum-rpc.publicnode.com, which serves recent state only, so these reads are at a block after release 1 rather than at the deployment block"
+    },
     "sourceVerification": {
       "sourcify": "exact match of the creation and runtime code",
       "blockscout": "verified",
@@ -64,6 +75,8 @@
     "block": 26609936,
     "time": "2026-12-11T22:23:11Z",
     "gasUsed": 3082982,
+    "gasLimit": 4771532,
+    "effectiveGasPriceGwei": "1.55484285",
     "safeNonce": 0,
     "calls": "22 in one batch: 3 canonicalizations (RFC8785_JCS, RAW_BYTES_LF, RAW_BYTES), 9 record types, the 9 PRV_*_V1.3 schemas, and setPublisher for the publisher key",
     "signing": "The Safe's one owner signed and sent execTransaction."
@@ -101,7 +114,7 @@
     "openedAt": "2026-12-11T22:23:23Z",
     "sealedAt": "2026-12-11T22:39:11Z",
     "pinning": "By the operator's statement, 6529's IPFS service pins the 3,676 payloads, the manifest, the file index and its files, and the tool read each back before sending anything.",
-    "check": "On 12 December 2026, toolkit v0.7.4's scripts/verify-release.mjs --files with CHAIN_ID=1 printed OK at block 26,613,536: 3,676 of 3,676 versions and 6,805 of 6,805 files match."
+    "check": "On 12 December 2026, toolkit v0.7.4's examples/verify-release.mjs --files with CHAIN_ID=1 printed OK at block 26,613,536: 3,676 of 3,676 versions and 6,805 of 6,805 files match."
   },
   "publisherKeyTransactions": {
     "sender": "0xf818498eC7067363E44831d3BC3a8560778D4bb1",

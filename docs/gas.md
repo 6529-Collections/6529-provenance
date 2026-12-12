@@ -2,10 +2,11 @@
 
 Under the Osaka rules that mainnet runs today, publishing a new record in a batch costs about
 154,000 gas, or about 223,000 with a 55-byte label. A new version of an existing record costs about
-117,000. On Ethereum mainnet, the 6529 Network Museum's release 1 used 183,388 gas a record on
-average. Its first 46 batches held 69 to 82 records each and used 177,605 to 212,397 gas a record;
-the last held 11. With the deployment, the publisher key's 50 transactions used 679,820,790 gas and
-cost 0.124613 ether, at 0.106 to 0.239 gwei ([deployments.md](deployments.md#mainnet-transactions)).
+117,000. On Ethereum mainnet, the 47 publish transactions of the 6529 Network Museum's release 1
+used 183,388 gas a record on average. Its first 46 batches held 69 to 82 records each and used
+177,605 to 212,397 gas a record; the last held 11. With the deployment, the publisher key's 50
+transactions used 679,820,790 gas and cost 0.124613 ether, at 0.106 to 0.239 gwei
+([deployments.md](deployments.md#mainnet-transactions)).
 
 Before mainnet, the catalog went onto the Museum's Sepolia test registry through a Safe: the
 deployment, the registrations and 3,467 records in release 1. Replayed under the Osaka rules,
@@ -94,10 +95,11 @@ From cold storage, with the CALL itself:
 | `registerSchema` with a 21,984-byte document stored on-chain | 4,896,632 | 5,000,000 |
 | `supportsInterface`, called from another account | 3,646 | 3,750 |
 
-Every row was measured on 6 December 2026 on the current code, with
-`forge test --match-path test/Gas.t.sol -vv` under Foundry 1.7.1, which prints each figure. The
-whole-transaction table was measured the same day on the same code, 23,573 bytes of runtime
-code.
+Every row was measured on 6 December 2026 on the current code, with `forge test --match-path
+test/Gas.t.sol -vv` under Foundry 1.7.1, which prints each figure. The whole-transaction table was
+measured the same day on the same code, 23,573 bytes of runtime code. Storing a schema document
+on-chain costs about 223 gas per byte, the rate the `registerSchema` row measures for its
+21,984-byte document.
 
 Each deletion row passes a non-zero reason digest, as a real deletion does, and the deletion
 record then writes its digest to a word of its own. With a zero digest the same calls cost about
@@ -189,8 +191,7 @@ transactions in place of 81.
 Mainnet release 1 has since published the catalog's 3,676 subjects, sent by a publisher key
 directly, not through a Safe. With the deployment, the key's 50 transactions used 679,820,790 gas,
 and the Safe's registrations another 3,082,982
-([deployments.md](deployments.md#mainnet-transactions)). Storing a schema document on-chain adds
-about 223 gas per byte, the rate measured for the 21,984-byte document.
+([deployments.md](deployments.md#mainnet-transactions)).
 
 ## Under Glamsterdam
 

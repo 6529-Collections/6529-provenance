@@ -12,14 +12,15 @@ No change to the contract; the runtime code hash stays `0x8db7…b958`.
   the chain: the deployment, the Safe's registrations and the publisher key's 50 transactions, each
   with its block, time, gas and price, and release 1's header and counts. The release record test
   checks a record the publisher key sent: nonces without gaps, record spans that cover release 1,
-  and totals that agree.
+  gas and cost totals exact to the wei, times in order, gas within each limit, and deployments.md's
+  mainnet table, totals and counts against the record.
 - [deployments.md](docs/deployments.md) leads with the mainnet registry. The Sepolia test
   registries, with each of the Museum registry's sixteen releases, move to the new
   [sepolia-registries.md](docs/sepolia-registries.md), and links into those sections point there.
-  gas.md and museum-standards.md give the mainnet figures and profile first, and gas.md replaces
-  its estimate for a whole-catalog release with mainnet release 1's measured gas. README.md and
-  SECURITY.md say the mainnet owner is a 1-of-1 Safe and the deploying key its publisher, and
-  integrators.md that a mainnet read at an old block needs an archive node.
+  gas.md and museum-standards.md give the mainnet figures and profile first, and gas.md replaces its
+  estimate for a whole-catalog release with mainnet release 1's measured gas. README.md and
+  SECURITY.md say the mainnet owner is a 1-of-1 Safe, SECURITY.md that the deploying key is its
+  publisher, and integrators.md that a mainnet read at an old block needs an archive node.
 - [deployments.md](docs/deployments.md), README.md, SECURITY.md, REVIEWING.md, AGENTS.md,
   deploying.md, gas.md, integrators.md, publishing.md and testing.md: the 6529 Network Museum's
   registry of `v1.0.0` on Ethereum mainnet, `0x03412407fB9B9c38fFBA1046712a6d8cd9D52707`, deployed
