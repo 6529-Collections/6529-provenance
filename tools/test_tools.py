@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import datetime
 import decimal
 import io
 import collections
@@ -667,6 +668,27 @@ class ReleaseRecordTest(unittest.TestCase):
         for s in steps + [r["registrations"]]:
             self.assertLessEqual(s["gasUsed"], s["gasLimit"])
             self.assertLessEqual(s["gasLimit"], 16_777_216)
+        # Mainnet makes at most one block per 12-second slot, counted from the beacon chain's
+        # genesis. So a block's time is on a slot, the same block has the same time, and two
+        # blocks are at least 12 seconds apart for each block between them.
+        checked = r["deployment"]["checkedAfter"]
+        points = sorted(
+            {(s["block"], s["time"]) for s in steps + [r["deployment"], r["registrations"]]}
+            | {(checked["atBlock"], checked["time"])}
+        )
+        seconds = [
+            (block, int(datetime.datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp()))
+            for block, t in points
+        ]
+        for _, t in seconds:
+            self.assertEqual((t - 1_606_824_023) % 12, 0, t)
+        for (b1, t1), (b2, t2) in zip(seconds, seconds[1:]):
+            self.assertNotEqual(b1, b2, f"block {b1} has two times")
+            self.assertLessEqual((b2 - b1) * 12, t2 - t1, (b1, b2))
+        # The state read after the release names the recorded owner and code.
+        self.assertEqual(checked["owner"], r["owner"]["address"])
+        self.assertEqual(checked["runtimeCodeHash"], r["contract"]["runtimeCodeHash"])
+        self.assertEqual(checked["pendingOwner"], "0x" + "0" * 40)
 
     def test_mainnet_record_agrees_with_deployments_md(self):
         # The page's transaction table, totals and counts come from the record; a change to

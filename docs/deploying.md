@@ -295,7 +295,8 @@ The record of `v1.0.0-beta.1` predates `contract.creationCodeHash`, `deployment.
 `deployment.secondCheck`. The mainnet record,
 [`mainnet-v1.0.0.json`](../deployments/mainnet-v1.0.0.json), has no `deployment.approvals`,
 since `Deploy.s.sol` did not run, and lists the publisher key's transactions under
-`publisherKeyTransactions`.
+`publisherKeyTransactions`. Its `deployment.checkedAfter` was read at a block after release 1,
+because the endpoint serves recent state only.
 
 The code hash must equal `runtimeCodeHash` in
 [`test/snapshots/ProvenanceRegistry.code.json`](../test/snapshots/ProvenanceRegistry.code.json) at
