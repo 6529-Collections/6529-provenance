@@ -346,7 +346,7 @@ The prefix-only comparison of a 36-byte CID survived that check at first.
   it sent 1 with release 14's 2 and 1 with release 15's 1. On 10 December 2026 it sent 14 with
   release 16's 725. The beta.1 registry and the earlier test registries took the same path. The
   beta.1 registry's owner froze it on 4 December 2026 by declaring a successor
-  ([deployments.md](deployments.md#earlier-test-registries)). No deletion, key revocation or
+  ([sepolia-registries.md](sepolia-registries.md#earlier-test-registries)). No deletion, key revocation or
   ownership transfer has been sent on a live network.
 - The beta.3 registry runs the current rules, but its releases hold only first to fourth versions,
   with labels of at most 113 bytes. PUB-4's and REL-3's 256-byte labels, PUB-6's record

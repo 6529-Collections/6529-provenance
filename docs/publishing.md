@@ -13,7 +13,7 @@ follows its schema. Your release tooling makes those checks before anyone signs.
 is published, only a later version or a deletion can undo it, and both stay visible.
 
 The Museum's Sepolia registry took its release 1, 3,467 records, through a 2-of-3 Safe in 81
-transactions of 6 to 45 records ([deployments.md](deployments.md#transactions)). Its mainnet
+transactions of 6 to 45 records ([sepolia-registries.md](sepolia-registries.md#transactions)). Its mainnet
 registry took release 1, 3,676 records, from a publisher key in 47 transactions of 11 to 82
 records ([deployments.md](deployments.md#mainnet-transactions)). Deletion, key revocation and
 ownership transfer have not been sent on a live network. Run a full release on a test network
@@ -47,7 +47,7 @@ point to. The index is a JCS document that maps each file's path to its SHA-256 
 every file and the index on IPFS first. A reader fetches the index by `rootCid`, then any file by
 its CID, and checks the file's SHA-256. IPFS chunks a file over 1 MiB, so its CID differs from its
 SHA-256, and the index is how a reader finds it. The Sepolia Museum registry's release 1 names one
-([deployments.md](deployments.md#what-it-holds)).
+([sepolia-registries.md](sepolia-registries.md#what-it-holds)).
 
 ## Prepare each record
 
@@ -111,7 +111,7 @@ also funds state gas up front. In a simulation on Sepolia, a Safe batch publishi
 used 30,514,576 gas. It reverted with a 40 million limit and succeeded with 60 million. The table
 above sizes the gas a batch uses. The gas limit comes from `eth_estimateGas`, which returns the
 limit that succeeds. The Sepolia Museum registry's release 1 was published with that estimate
-plus 30% ([deployments.md](deployments.md#transactions)).
+plus 30% ([sepolia-registries.md](sepolia-registries.md#transactions)).
 
 To size batches, pick a per-transaction budget well under the block gas limit of the network you
 publish on. Size each batch so the limit `eth_estimateGas` returns stays under the budget. Never

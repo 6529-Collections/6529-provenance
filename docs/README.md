@@ -35,6 +35,7 @@ Each fact has one owner page. Other pages link to it instead of repeating it.
 | What a security review covers | [security/review-scope.md](security/review-scope.md) |
 | External review findings and what changed for each | [security/review-dispositions.md](security/review-dispositions.md) |
 | Deployed registries, their addresses and transactions | [deployments.md](deployments.md) |
+| The Sepolia test registries, their releases and transactions | [sepolia-registries.md](sepolia-registries.md) |
 | The deployment steps and the fields of a release record | [deploying.md](deploying.md) |
 | Test layers and coverage | [testing.md](testing.md) |
 | Compiler, EVM version and tool versions | [development.md](development.md#toolchain) |

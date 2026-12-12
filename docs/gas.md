@@ -1,15 +1,18 @@
 # Gas
 
 Under the Osaka rules that mainnet runs today, publishing a new record in a batch costs about
-154,000 gas, or about 223,000 with a 55-byte label. A new version of an existing record costs
-about 117,000. The 6529 Network Museum's catalog went onto its Sepolia registry through a Safe:
-the deployment, the registrations and 3,467 records in release 1. Replayed under the Osaka rules,
+154,000 gas, or about 223,000 with a 55-byte label. A new version of an existing record costs about
+117,000. On Ethereum mainnet, the 6529 Network Museum's release 1 used 183,388 gas a record on
+average. Its first 46 batches held 69 to 82 records each and used 177,605 to 212,397 gas a record;
+the last held 11. With the deployment, the publisher key's 50 transactions used 679,820,790 gas and
+cost 0.124613 ether, at 0.106 to 0.239 gwei ([deployments.md](deployments.md#mainnet-transactions)).
+
+Before mainnet, the catalog went onto the Museum's Sepolia test registry through a Safe: the
+deployment, the registrations and 3,467 records in release 1. Replayed under the Osaka rules,
 those transactions used 651,500,645 gas, about 0.65 ether at a base fee of 1 gwei and 6.5 ether at
 10 gwei ([The Network Museum's catalog](#the-network-museums-catalog)). Under the Glamsterdam
 rules, which Sepolia runs, the same Safe transactions used 4.0 to 4.5 times as much
-([Under Glamsterdam](#under-glamsterdam)). On Ethereum mainnet, the Museum's release 1 used
-183,388 gas a record on average, and 177,605 to 212,397 a record in its batches of 69 to 82
-records ([deployments.md](deployments.md#mainnet-transactions)).
+([Under Glamsterdam](#under-glamsterdam)).
 
 ## How the figures were measured
 
@@ -194,7 +197,7 @@ on-chain adds about 223 gas per byte, the rate measured for the 21,984-byte docu
 Sepolia has run Glamsterdam since 6 October 2026. The Museum's Sepolia registry measured the
 first of these whole transactions there on 4 December 2026 ([deployments.md](deployments.md)). The
 beta.1 registry measured the next four on 28 November 2026
-([deployments.md](deployments.md#earlier-test-registries)), and an earlier test registry the last
+([sepolia-registries.md](sepolia-registries.md#earlier-test-registries)), and an earlier test registry the last
 two on 22 November:
 
 | Transaction on Sepolia | Gas used | Estimate below |

@@ -1,13 +1,13 @@
 # Museum standards
 
 6529 Provenance supports the cataloging conventions museums already share, all of them optional. A
-work can carry your accession number and its token. An artist or a place can carry a Getty ULAN,
-TGN or Wikidata ID, which helps readers find the same person or place across museum and library
-collections. Under profile V1.2, which the beta.1 Sepolia registry has registered, a work's type,
-materials and techniques and a creator's role can carry Getty AAT terms, and dates can use EDTF,
-seasons included. Labels carry language tags in the profile's subset of BCP 47. Because these names
-are shared, records connect to Getty and Wikidata data, and the toolkit's optional exports write a
-registry's records as Linked Art, LIDO, PREMIS or IIIF.
+work can carry your accession number and its token. An artist or a place can carry a Getty ULAN, TGN
+or Wikidata ID, which helps readers find the same person or place across museum and library
+collections. Under profiles V1.2 and V1.3, a work's type, materials and techniques and a creator's
+role can carry Getty AAT terms, and dates can use EDTF, seasons included. The Museum's mainnet
+registry has registered V1.3. Labels carry language tags in the profile's subset of BCP 47. Because
+these names are shared, records connect to Getty and Wikidata data, and the toolkit's optional
+exports write a registry's records as Linked Art, LIDO, PREMIS or IIIF.
 
 | Standard | What 6529 Provenance offers |
 | --- | --- |

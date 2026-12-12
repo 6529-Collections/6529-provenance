@@ -155,7 +155,7 @@ above that reverts with `GS010` whatever gas the outer transaction carries. With
 and `gasPrice` 0, the Safe forwards `gasleft() - 2500` (line 203), the reservoir passes through,
 and a failed call reverts the whole transaction (`GS013`, line 207). The Sepolia registry's
 release transactions were signed this way and carried about 35 million gas each through the
-reservoir ([deployments.md](deployments.md#transactions)). The failure path,
+reservoir ([sepolia-registries.md](sepolia-registries.md#transactions)). The failure path,
 `GS013` under these rules, has not been run.
 
 ## Schema documents in data contracts
