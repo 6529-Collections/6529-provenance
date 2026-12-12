@@ -8,6 +8,9 @@ registries ([deployments.md](docs/deployments.md)).
 
 No change to the contract; the runtime code hash stays `0x8db7…b958`.
 
+- [deployments.md](docs/deployments.md) checks the mainnet registry with toolkit `v0.8.0`, which
+  reads it by default and names its build `v1.0.0`. The release record test requires chain ID 1
+  before its slot check, which uses mainnet's beacon genesis.
 - The provenance profile is no longer called a draft: the Museum's mainnet registry holds its
   catalog under profile V1.3. The mainnet release record names `PRV_PROFILE_V1.3`, and 6529 Writer
   flags "draft profile". The Sepolia release records keep the labels they had then.

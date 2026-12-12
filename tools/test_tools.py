@@ -670,7 +670,9 @@ class ReleaseRecordTest(unittest.TestCase):
             self.assertLessEqual(s["gasLimit"], 16_777_216)
         # Mainnet makes at most one block per 12-second slot, counted from the beacon chain's
         # genesis. So a block's time is on a slot, the same block has the same time, and two
-        # blocks are at least 12 seconds apart for each block between them.
+        # blocks are at least 12 seconds apart for each block between them. The genesis time is
+        # mainnet's, so a record from another chain fails here first, by its chain ID.
+        self.assertEqual(r["chainId"], 1, "the slot check below uses mainnet's beacon genesis")
         checked = r["deployment"]["checkedAfter"]
         points = sorted(
             {(s["block"], s["time"]) for s in steps + [r["deployment"], r["registrations"]]}
