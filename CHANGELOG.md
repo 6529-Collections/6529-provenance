@@ -1,13 +1,19 @@
 # Changelog
 
-`ProvenanceRegistry` has not been audited, and no audit is planned. It is deployed only on Sepolia,
-as test registries ([deployments.md](docs/deployments.md)); no release is deployed on Ethereum
-mainnet.
+`ProvenanceRegistry` has not been audited, and no audit is planned. Release `v1.0.0` runs one
+registry on Ethereum mainnet, the 6529 Network Museum's, and test registries on Sepolia
+([deployments.md](docs/deployments.md)).
 
 ## Unreleased
 
 No change to the contract; the runtime code hash stays `0x8db7…b958`.
 
+- [deployments.md](docs/deployments.md), README.md, SECURITY.md, REVIEWING.md, AGENTS.md,
+  deploying.md, integrators.md, publishing.md and testing.md: the 6529 Network Museum's registry of
+  `v1.0.0` on Ethereum mainnet, `0x03412407fB9B9c38fFBA1046712a6d8cd9D52707`, deployed on
+  11 December 2026. Its release 1 holds the whole catalog, 3,676 records, and the page gives the
+  transactions and the commands that check it. `.6529-writer.json` drops the rule that flagged a
+  mainnet deployment as a false claim.
 - [deployments.md](docs/deployments.md), `deployments/sepolia-v1.0.0-beta.3.json`, README.md and
   testing.md: release 16 of the Museum's catalog, 725 records sealed on 10 December 2026. They add
   the history of RAW DAO, a DAO of collectors and photographers, to The Assembly Collection's texts,

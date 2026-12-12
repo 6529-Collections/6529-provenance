@@ -35,10 +35,6 @@
     {
       "claim": "\\baudit (is|was) (planned|scheduled|booked|coming|underway|in progress)\\b|\\b(upcoming|planned|scheduled|pending) audit\\b",
       "why": "No audit of ProvenanceRegistry is planned."
-    },
-    {
-      "claim": "\\b(registry|registries|contract|ProvenanceRegistry|release|it) (is|was|are|were|has been|have been|now) (deployed|live|running|launched|released) (on|to) (ethereum )?mainnet\\b|\\b(registry|registries|contract|ProvenanceRegistry) runs? on (ethereum )?mainnet\\b|\\bdeployed (on|to) (ethereum )?mainnet\\b",
-      "why": "The only deployments are Sepolia test registries; no release is deployed on Ethereum mainnet."
     }
   ],
   "raise": ["false-claim"]

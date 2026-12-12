@@ -41,22 +41,24 @@ them using [CIDOC CRM](https://cidoc-crm.org/) or [Linked Art](https://linked.ar
 
 ## See it
 
-The 6529 Network Museum's catalog is the first record: 5,469 versions of 3,676 subjects, in
-sixteen releases of a registry on the Sepolia test network.
+The 6529 Network Museum's catalog is the first record. On Ethereum mainnet, release 1 of its
+registry holds the whole catalog: 3,676 records, one for each subject, sealed on 11 December 2026
+([deployments.md](docs/deployments.md#ethereum-mainnet-museum-registry)). Before that, a registry
+on the Sepolia test network took the same subjects in sixteen releases, 5,469 versions in all.
 [6529.io/museum/network](https://6529.io/museum/network) shows the catalog with a reader of its
 own. The 6529.io server builds the pages from records it has checked against the chain. Your
 browser checks each image against its hash before showing it, and checks each subject's current
-version against the chain when you press Verify. Since 5 December 2026 the page reads this
+version against the chain when you press Verify. Since 5 December 2026 the page reads the Sepolia
 registry.
 The verify script in
 [6529-provenance-app](https://github.com/6529-Collections/6529-provenance-app#check-the-live-release-yourself)
-checks a whole release from the chain and IPFS: for release 12, all 25 records and 6,631 files
-([deployments.md](docs/deployments.md#release-12)).
+checks a whole release from the chain and IPFS: for mainnet release 1, all 3,676 records and 6,805
+files ([deployments.md](docs/deployments.md#how-to-check-the-mainnet-registry)).
 
-**Status:** release `v1.0.0` has the code of `v1.0.0-beta.3`, which runs on Sepolia only, while
-the community tests it. It has not been audited, and no audit is planned: it moves no money, each
-registry has one owner, and an owner who finds a flaw moves to a fixed registry
-([SECURITY.md](SECURITY.md)). The registry and its transactions are in
+**Status:** release `v1.0.0`, which has the code of `v1.0.0-beta.3`, runs the Museum's registry on
+Ethereum mainnet, and test registries on Sepolia. It has not been audited, and no audit is planned:
+it moves no money, each registry has one owner, and an owner who finds a flaw moves to a fixed
+registry ([SECURITY.md](SECURITY.md)). The registries and their transactions are in
 [deployments.md](docs/deployments.md).
 
 ## Limits
