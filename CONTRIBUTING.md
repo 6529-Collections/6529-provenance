@@ -88,18 +88,12 @@ that author to sign it off.
 - `main` has two rule sets. The first, `main: required checks, no bypass`, requires the CI checks
   and the DCO app's check to pass on a branch that is up to date with `main`. It has no bypass,
   so nobody can merge before every check passes, maintainers and administrators included.
-- The second, `main: maintainer review and merge`, asks for one approval from a member of the
-  `6529provenance-maintainers` team, every review conversation resolved, and a new approval after
-  a later push. It lets only maintainers update `main`, with a squash merge.
-- The maintainers team can bypass the second rule set when it merges a pull request. The bypass
-  covers the whole rule set: the approval, the resolved conversations, the new approval after a
-  push and the limit on who updates `main`. Only the team can update `main`, so every merge goes
-  through the bypass and shows as one in the rule history, reviewed or not. The first rule set
-  still applies to every merge.
-- GitHub does not let the author of a pull request approve it, and the team has one active
-  reviewer today, so maintainers merge their own pull requests through the bypass. Every update of
-  `main` in the rule history up to 29 November 2026 used it. A maintainer reviews a pull request
-  from anyone else before merging it.
+- Only the `6529provenance-maintainers` team can update `main`, through a
+  squash merge. One member can merge their own pull request. A maintainer
+  reviews contributions from others before merging them.
+- Resolve all review conversations before merging. GitHub records the
+  maintainer's permission to update the branch as a bypass. The checks
+  and conversation rules still apply to every merge.
 - For a question about a change, open an issue or comment on the pull request; the maintainers
   read both.
 - Release tags (`v*`) are created by maintainers and never moved or deleted. A registry deployed
