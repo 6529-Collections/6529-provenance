@@ -88,9 +88,12 @@ that author to sign it off.
 - `main` has two rule sets. The first, `main: required checks, no bypass`, requires the CI checks
   and the DCO app's check to pass on a branch that is up to date with `main`. It has no bypass,
   so nobody can merge before every check passes, maintainers and administrators included.
-- Only the `6529provenance-maintainers` team can update `main`, through a
-  squash merge. One member can merge their own pull request. A maintainer
-  reviews contributions from others before merging them.
+- GitHub asks `6529provenance-maintainers` for reviews through
+  `.github/CODEOWNERS`. That request is advisory.
+- Only members of `6529-maintainers` can merge into `main`. One member
+  can squash and merge their own pull request. For other contributions,
+  a member of this team must review and approve the change before merging.
+  GitHub records who merged it and requires no separate approval event.
 - Resolve all review conversations before merging. GitHub records the
   maintainer's permission to update the branch as a bypass. The checks
   and conversation rules still apply to every merge.
