@@ -35,6 +35,37 @@ issues labelled
 3. Add tests that cover the change, as
    [Tests come with the code](#tests-come-with-the-code) describes.
 
+## Check the specification with an AI agent
+
+Use this example when a [help wanted issue](https://github.com/6529-Collections/6529-provenance/labels/help%20wanted)
+asks for a record walkthrough. Follow the [claim instructions](#pull-requests-from-outside-the-team)
+above. If no issue matches, you can try the exercise locally. For a new idea,
+follow [Reporting a bug](#reporting-a-bug) before preparing a change.
+
+### Explain what a registry record proves
+
+Choose a record type from the issue and [specification](docs/specification.md) and describe one fictional example. Trace the record from
+publication to a later change. Compare what a reader can establish at each step with
+what the specification says. Distinguish the identity of the publisher from the truth of
+the claim.
+
+Have a second reader reconstruct the sequence from the example alone. Record the
+passages and local tests that support each conclusion. If an example and a test
+disagree, report the first difference. Keep the proposal separate from any change to the
+contract.
+
+You can give an AI agent this starting prompt.
+
+> Check whether a reader can tell what a published record establishes. Identify the
+> relevant source and one counterexample to try. Give me a plan, the expected result and
+> what remains unverified. Use only public material. Do not post, push or take any live
+> action.
+
+Check each suggestion yourself. Add one comment to the claimed issue with the
+revision, example, expected result and the passages you verified. Say where
+you found a discrepancy or where the account holds up. Combine duplicate
+findings. Use [SECURITY.md](SECURITY.md) for sensitive reports.
+
 ## Before you start
 
 1. Read the [specification](docs/specification.md) for the area you are changing. Each rule has
