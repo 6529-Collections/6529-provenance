@@ -88,7 +88,7 @@ that author to sign it off.
 - `main` has two rule sets. The first, `main: required checks, no bypass`, requires the CI checks
   and the DCO app's check to pass on a branch that is up to date with `main`. It has no bypass,
   so nobody can merge before every check passes, maintainers and administrators included.
-- GitHub asks `6529provenance-maintainers` for reviews through
+- GitHub asks `6529-maintainers` for reviews through
   `.github/CODEOWNERS`. That request is advisory.
 - Only members of `6529-maintainers` can merge into `main`. One member
   can squash and merge their own pull request. For other contributions,
